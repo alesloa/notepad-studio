@@ -39,7 +39,7 @@ pub(crate) fn rich_doc_link_bar(
             div()
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child("Hyperlink URL"),
+                .child(crate::i18n::tr("Hyperlink URL")),
         )
         .child(
             div()
@@ -134,7 +134,7 @@ where
         .text_size(rems(11. / 16.))
         .cursor(CursorStyle::PointingHand)
         .hover(move |s| s.bg(rgb(hover_bg)))
-        .child(label)
+        .child(crate::i18n::tr(label))
         .on_mouse_down(MouseButton::Left, move |_e, window, cx| {
             handler(window, cx);
         })

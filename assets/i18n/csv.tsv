@@ -1,0 +1,54 @@
+Delimiter:	Delimitador:	Delimitador:
+Comma (,)	Coma (,)	Vírgula (,)
+Semicolon (;)	Punto y coma (;)	Ponto e vírgula (;)
+Tab	Tabulación	Tabulação
+Pipe (|)	Barra vertical (|)	Barra vertical (|)
++ Row	+ Fila	+ Linha
++ Column	+ Columna	+ Coluna
+Column {}	Columna {}	Coluna {}
+Delete Row	Eliminar fila	Excluir linha
+Delete {} Rows	Eliminar {} filas	Excluir {} linhas
+Delete Column	Eliminar columna	Excluir coluna
+Delete {} Columns	Eliminar {} columnas	Excluir {} colunas
+Insert Row Above	Insertar fila arriba	Inserir linha acima
+Insert Row Below	Insertar fila abajo	Inserir linha abaixo
+Insert Column Left	Insertar columna a la izquierda	Inserir coluna à esquerda
+Insert Column Right	Insertar columna a la derecha	Inserir coluna à direita
+Clear Contents	Borrar contenido	Limpar conteúdo
+Sort Ascending	Ordenar de menor a mayor	Ordenar em ordem crescente
+Sort Descending	Ordenar de mayor a menor	Ordenar em ordem decrescente
+Auto-fit Column	Ajustar ancho de columna	Ajustar largura da coluna
+Auto-fit All Columns	Ajustar ancho de todas las columnas	Ajustar largura de todas as colunas
+Clear Filter	Quitar filtro	Limpar filtro
+Clear All Filters	Quitar todos los filtros	Limpar todos os filtros
+Toggle Filter Row	Mostrar u ocultar la fila de filtros	Mostrar ou ocultar a linha de filtros
+Filter Row	Fila de filtros	Linha de filtros
+(Select All)	(Seleccionar todo)	(Selecionar tudo)
+(Blanks)	(En blanco)	(Em branco)
+Prev	Anterior	Anterior
+Next	Siguiente	Próxima
+Whole	Celda completa	Célula inteira
+Replaced {} match	Se reemplazó {} coincidencia	{} ocorrência substituída
+Replaced {} matches	Se reemplazaron {} coincidencias	{} ocorrências substituídas
+Source View	Vista de código fuente	Exibir código-fonte
+CSV source is still loading	El archivo CSV aún se está cargando	O arquivo CSV ainda está sendo carregado
+Preparing CSV grid…	Preparando la tabla CSV…	Preparando a tabela CSV…
+CSV grid preparation cancelled	Se canceló la preparación de la tabla CSV	Preparação da tabela CSV cancelada
+Invalid CSV delimiter	Delimitador CSV no válido	Delimitador CSV inválido
+CSV grid is too large; use Source View	La tabla CSV es demasiado grande. Usa la vista de código fuente.	A tabela CSV é muito grande. Use a opção Exibir código-fonte.
+CSV could not be parsed; use Source View	No se pudo leer la tabla CSV. Usa la vista de código fuente.	Não foi possível ler a tabela CSV. Use a opção Exibir código-fonte.
+Empty CSV — add a column to get started.	El archivo CSV está vacío. Añade una columna para empezar.	O arquivo CSV está vazio. Adicione uma coluna para começar.
+Recovered cell draft — copy or edit the text before cancelling	Se recuperó el borrador de la celda. Copia o edita el texto antes de cancelar.	Rascunho da célula recuperado. Copie ou edite o texto antes de cancelar.
+Cancel draft	Cancelar borrador	Cancelar rascunho
+row	fila	linha
+rows	filas	linhas
+column	columna	coluna
+columns	columnas	colunas
+{} hidden	Sin mostrar: {}	Ocultas: {}
+Editing header {}	Editando el encabezado {}	Editando o cabeçalho {}
+Editing {}{}	Editando {}{}	Editando {}{}
+{} row selected	{} fila seleccionada	{} linha selecionada
+{} rows selected	{} filas seleccionadas	{} linhas selecionadas
+{} column selected	{} columna seleccionada	{} coluna selecionada
+{} columns selected	{} columnas seleccionadas	{} colunas selecionadas
+Sum: {}  Avg: {}  Count: {}	Suma: {}  Media: {}  Recuento: {}	Soma: {}  Média: {}  Contagem: {}

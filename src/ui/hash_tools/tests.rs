@@ -27,6 +27,41 @@ fn gate(source: &mut VisualTestContext) -> futures::channel::oneshot::Sender<()>
     let (tx, rx) = futures::channel::oneshot::channel(); source.update(|_, cx| cx.default_global::<jobs::TestGate>().0 = Some(rx)); tx
 }
 fn clipboard(visual: &VisualTestContext) -> Option<String> { visual.read_from_clipboard().and_then(|item| item.text()) }
+
+#[test]
+fn translated_dialog_titles_follow_the_interface_while_hash_input_remains_literal() {
+    use crate::i18n::{Language, with_language};
+    with_editor(|_, source| {
+        let (dialog, mut visual) = dialog(source, ToolsSha256Generate);
+        commit(&mut visual, "Save");
+        for (language, expected) in [
+            (Language::Spanish, "Generar hash SHA-256"),
+            (Language::PortugueseBrazil, "Gerar hash SHA-256"),
+            (Language::English, "Generate SHA-256 digest"),
+        ] {
+            with_language(language, || {
+                visual.update(|window, cx| {
+                    window.refresh();
+                    let _ = window.draw(cx);
+                    assert_eq!(dialog.read(cx).fields[0].data.rope.to_string(), "Save");
+                });
+                assert_eq!(visual.window_title().as_deref(), Some(expected));
+            });
+        }
+    });
+}
+
+#[test]
+fn hash_failure_keeps_the_original_path_in_the_translated_message() {
+    let temp = Temp::new();
+    let missing = temp.0.join("Save {} ñ.txt");
+    let result = files::prepare(vec![missing.clone()], Algorithm::Md5,
+        &AtomicBool::new(false), &AtomicU64::new(0), i18n::Language::PortugueseBrazil);
+    let error = result.err().unwrap();
+    assert!(error.starts_with("Não foi possível calcular o hash de "));
+    assert!(error.contains(&*missing.to_string_lossy()));
+}
+
 #[test]
 fn hash_tools_dialog_actual_input_copy_cut_undo_output_copy_and_close_reopen_preserve_editor() {
     with_editor(|workspace, source| {

@@ -31,6 +31,7 @@ use gpui::{
     div, prelude::*, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings;
 use crate::theme::Theme;
 
@@ -117,7 +118,7 @@ pub(super) fn render(
         .text_color(rgb(theme.chrome_text))
         .text_size(rems(11. / 16.))
         .child(SharedString::from(
-            "Trigger: Ctrl + double-click inside a delimiter pair.",
+            tr("Trigger: Ctrl + double-click inside a delimiter pair."),
         ));
 
     body.child(render_group_box(
@@ -143,7 +144,7 @@ fn cycle_pair(weak: &WeakEntity<PreferencesDialog>, current_idx: usize, cx: &mut
         next.delimiter_left = l.to_string();
         next.delimiter_right = r.to_string();
         settings::replace_and_save(next);
-        this.last_action = Some(format!("Delimiter pair: {l}  {r}"));
+        this.last_action = Some(i18n::format("Delimiter pair: {}  {}", &[&l, &r]));
         cx.notify();
     });
 }
@@ -181,6 +182,6 @@ where
 fn label(theme: &Theme, text: &'static str) -> gpui::AnyElement {
     div()
         .text_color(rgb(theme.text))
-        .child(SharedString::from(text))
+        .child(SharedString::from(tr(text)))
         .into_any_element()
 }

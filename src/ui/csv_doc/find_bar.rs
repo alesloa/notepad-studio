@@ -18,6 +18,7 @@ use gpui::{
     Styled, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::theme::Theme;
 use crate::workspace::Workspace;
 
@@ -28,6 +29,11 @@ use super::grid::CsvGridSnapshot;
 /// row). The bar's outer height is one row in find-only mode, two
 /// rows when find+replace is active.
 pub(crate) const FIND_BAR_HEIGHT_PX: f32 = 28.0;
+
+fn replace_summary(count: usize) -> String {
+    let template = if count == 1 { "Replaced {} match" } else { "Replaced {} matches" };
+    i18n::format(template, &[&count])
+}
 
 /// Render the find bar. Returns an empty element when the bar is
 /// closed so the caller can mount unconditionally and the bar appears
@@ -43,15 +49,15 @@ pub(crate) fn csv_find_bar(
     let handle = snap.find_input_handle.as_ref()?;
 
     let total = snap.find_match_count;
-    let current = snap.find_current_match.map(|i| i + 1).unwrap_or(0);
-    let counter: SharedString = if let Some(summary) = snap.replace_summary.as_ref() {
-        SharedString::from(summary.clone())
+    let current = snap.find_current_match.map_or(0, |i| i.saturating_add(1));
+    let counter: SharedString = if let Some(count) = snap.replace_summary {
+        SharedString::from(replace_summary(count))
     } else if total == 0 && !snap.find_query.is_empty() {
-        SharedString::from("No matches")
+        SharedString::from(tr("No matches"))
     } else if total == 0 {
         SharedString::from("")
     } else {
-        SharedString::from(format!("{current} of {total}"))
+        SharedString::from(i18n::format("{} of {}", &[&current, &total]))
     };
 
     let ws_for_prev = workspace.clone();
@@ -88,6 +94,7 @@ pub(crate) fn csv_find_bar(
         let txt = if active { theme.bg } else { theme.chrome_text };
         div()
             .h_full()
+            .flex_shrink_0()
             .px(rems(8. / 16.))
             .flex()
             .items_center()
@@ -98,7 +105,7 @@ pub(crate) fn csv_find_bar(
             .text_size(rems(11. / 16.))
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(theme.toggle_active)).text_color(rgb(theme.bg)))
-            .child(SharedString::from(label))
+            .child(SharedString::from(tr(label)))
     };
 
     let find_row = div()
@@ -112,6 +119,7 @@ pub(crate) fn csv_find_bar(
         .child(
             div()
                 .min_w(rems(64. / 16.))
+                .truncate()
                 .text_color(rgb(theme.chrome_text))
                 .text_size(rems(11. / 16.))
                 .child(counter),
@@ -251,4 +259,26 @@ pub(crate) fn csv_find_bar(
     }
 
     Some(bar.into_any_element())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn replace_summary_tracks_language_after_replace_all() {
+        let mut model = crate::ui::csv_doc::CsvModel::empty(b',');
+        model.rebuild_from_source("name\nCopy\nCopy\n", 1);
+        model.update_find_query("Copy".to_owned());
+        model.replace_text = "Paste".to_owned();
+        assert_eq!(model.replace_all(), 2);
+        let count = CsvGridSnapshot::from_model(&model).replace_summary.unwrap();
+        i18n::with_language(i18n::Language::Spanish, || {
+            assert_eq!(replace_summary(count), "Se reemplazaron 2 coincidencias");
+        });
+        i18n::with_language(i18n::Language::PortugueseBrazil, || {
+            assert_eq!(replace_summary(count), "2 ocorrências substituídas");
+        });
+        assert_eq!(model.cell(0, 0), "Paste");
+    }
 }

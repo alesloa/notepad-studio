@@ -10,6 +10,7 @@ use gpui::{
     Styled, WeakEntity, Window, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n;
 use crate::theme::Theme;
 use crate::workspace::{
     PREVIEW_PANE_HANDLE_HEIGHT, PreviewPaneDrag, PreviewPaneState, Workspace,
@@ -48,7 +49,7 @@ pub(crate) fn text_tools_preview_panel(
             .text_size(rems(11. / 16.))
             .px(px(10.))
             .py(px(8.))
-            .child(SharedString::from(
+            .child(i18n::tr(
                 "Preview will appear here as you type. Apply to Tab writes the preview to the active tab.",
             ))
             .into_any_element()
@@ -99,11 +100,10 @@ pub(crate) fn text_tools_preview_panel(
             div()
                 .text_color(rgb(theme.chrome_text))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from(format!(
-                    "{} line{}",
-                    line_count,
-                    if line_count == 1 { "" } else { "s" }
-                ))),
+                .child(i18n::format(
+                    if line_count == 1 { "{} line" } else { "{} lines" },
+                    &[&line_count],
+                )),
         )
         .child(close_btn);
 

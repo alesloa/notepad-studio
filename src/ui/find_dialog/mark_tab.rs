@@ -73,7 +73,7 @@ pub(super) fn render(
             mark_handle,
             InputFocus::MarkQuery,
             state.error.is_some(),
-            state.query.is_empty().then(|| "Search…".to_string()),
+            state.query.is_empty().then(|| crate::i18n::tr("Search…").to_string()),
         ),
     );
 

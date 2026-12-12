@@ -13,6 +13,7 @@ use std::collections::BTreeSet;
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, div, px, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::theme::Theme;
 
 use super::grid::CsvGridSnapshot;
@@ -109,30 +110,33 @@ fn compose_status(
     selected_cols: usize,
     hidden_rows: usize,
 ) -> String {
-    let visible_rows = row_count.saturating_sub(hidden_rows);
+    let rows = tr(if row_count == 1 { "row" } else { "rows" });
+    let cols = tr(if col_count == 1 { "column" } else { "columns" });
+    let dimensions = format!("{row_count} {rows} × {col_count} {cols}");
     let base = if hidden_rows > 0 {
-        format!(
-            "{visible_rows} of {row_count} rows × {col_count} columns  ·  {hidden_rows} hidden"
-        )
+        let visible = row_count.saturating_sub(hidden_rows);
+        let hidden = i18n::format("{} hidden", &[&hidden_rows]);
+        let counts = i18n::format("{} of {}", &[&visible, &dimensions]);
+        format!("{counts}  ·  {hidden}")
     } else {
-        format!("{row_count} rows × {col_count} columns")
+        dimensions
     };
     // Header rename uses the row == usize::MAX sentinel — surface it as
     // the header cell coordinate rather than a body row reference.
     let detail = if let Some((row, col)) = editing_cell {
         if row == usize::MAX {
-            Some(format!("Editing header {}", col_letter(col)))
+            Some(i18n::format("Editing header {}", &[&col_letter(col)]))
         } else {
-            Some(format!("Editing {}{}", col_letter(col), row + 1))
+            Some(i18n::format("Editing {}{}", &[&col_letter(col), &row.saturating_add(1)]))
         }
-    } else if let Some((row, col)) = active_cell {
-        Some(format!("{}{}", col_letter(col), row + 1))
+    } else if let Some((row, col)) = active_cell.filter(|&(r, c)| r < row_count && c < col_count) {
+        Some(format!("{}{}", col_letter(col), row.saturating_add(1)))
     } else if selected_rows > 0 {
-        let label = if selected_rows == 1 { "row" } else { "rows" };
-        Some(format!("{selected_rows} {label} selected"))
+        let label = if selected_rows == 1 { "{} row selected" } else { "{} rows selected" };
+        Some(i18n::format(label, &[&selected_rows]))
     } else if selected_cols > 0 {
-        let label = if selected_cols == 1 { "column" } else { "columns" };
-        Some(format!("{selected_cols} {label} selected"))
+        let label = if selected_cols == 1 { "{} column selected" } else { "{} columns selected" };
+        Some(i18n::format(label, &[&selected_cols]))
     } else {
         None
     };
@@ -146,11 +150,9 @@ fn compose_status(
 /// Returns empty string when the aggregate is `None`.
 pub(crate) fn format_aggregate(agg: Option<&AggregateSummary>) -> String {
     match agg {
-        Some(a) => format!(
+        Some(a) => i18n::format(
             "Sum: {}  Avg: {}  Count: {}",
-            format_aggregate_number(a.sum),
-            format_aggregate_number(a.avg),
-            a.count
+            &[&format_aggregate_number(a.sum), &format_aggregate_number(a.avg), &a.count],
         ),
         None => String::new(),
     }
@@ -187,7 +189,7 @@ pub(crate) fn csv_status_bar(theme: &Theme, snap: &CsvGridSnapshot) -> impl Into
         .border_color(rgb(border))
         .text_size(rems(11.5 / 16.))
         .text_color(rgb(text))
-        .child(div().flex_grow().child(SharedString::from(text_value)));
+        .child(div().flex_grow().min_w_0().truncate().child(SharedString::from(text_value)));
     if !agg_text.is_empty() {
         bar = bar.child(
             div()
@@ -203,6 +205,30 @@ pub(crate) fn csv_status_bar(theme: &Theme, snap: &CsvGridSnapshot) -> impl Into
 mod tests {
     use super::*;
     use crate::ui::csv_doc::model::CellRange;
+
+    #[test]
+    fn translated_status_preserves_coordinates_and_counts() {
+        i18n::with_language(i18n::Language::Spanish, || {
+            assert_eq!(
+                compose_status(5, 1, None, Some((1, 0)), 0, 0, 2),
+                "3 de 5 filas × 1 columna  ·  Sin mostrar: 2  ·  Editando A2"
+            );
+        });
+        i18n::with_language(i18n::Language::PortugueseBrazil, || {
+            assert_eq!(
+                compose_status(1, 2, None, None, 0, 2, 0),
+                "1 linha × 2 colunas  ·  2 colunas selecionadas"
+            );
+            let agg = AggregateSummary { sum: 8., avg: 4., count: 2 };
+            assert_eq!(format_aggregate(Some(&agg)), "Soma: 8  Média: 4  Contagem: 2");
+        });
+    }
+
+    #[test]
+    fn stale_active_row_does_not_overflow_when_displayed() {
+        let status = compose_status(0, 0, Some((usize::MAX, 0)), None, 0, 0, 0);
+        assert_eq!(status, "0 rows × 0 columns");
+    }
 
     #[test]
     fn base_string_when_no_state() {

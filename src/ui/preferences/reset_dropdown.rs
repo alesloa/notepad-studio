@@ -14,6 +14,7 @@ use gpui::{
     Styled, div, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::settings;
 use crate::theme::{SLOT_COUNT, Theme, TonePalette};
 
@@ -101,7 +102,7 @@ fn menu_row(
         .text_color(rgb(theme.text))
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
-        .child(SharedString::from(label))
+        .child(SharedString::from(tr(label)))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             action(cx);
             let _ = weak.update(cx, |this, cx| {

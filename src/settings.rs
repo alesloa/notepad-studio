@@ -382,6 +382,10 @@ pub(crate) fn push_find_history(slot: FindHistorySlot, value: &str) {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub(crate) struct Settings {
+    /// Interface locale, independent of document syntax and text encoding.
+    #[serde(default)]
+    pub(crate) ui_language: crate::i18n::Language,
+
     /// Spaces inserted by the Tab key. NPP `Indentation ▸ Indent Settings ▸
     /// Indent size:`. Migrated from the `TAB_SPACES` const default.
     #[serde(default = "default_tab_width")]
@@ -1336,6 +1340,7 @@ fn default_autocompletion_from_chars() -> u32 {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            ui_language: Default::default(),
             tab_width: TAB_SPACES,
             split_lines_edge_column: DEFAULT_SPLIT_LINES_EDGE_COLUMN,
             datetime_custom_format: DEFAULT_DATETIME_CUSTOM_FORMAT.to_string(),
@@ -1616,18 +1621,14 @@ fn clamp_indent_widths(s: &mut Settings) {
     }
 }
 
-fn save_to_disk(s: &Settings) {
+fn save_to_disk(s: &Settings) -> std::io::Result<()> {
     #[cfg(test)]
-    if persistence_fixture::intercept() { return; }
-    let Some(path) = settings_path() else {
-        return;
-    };
-    match save_to_path(&path, s) {
-        // Capture the post-write mtime so the cross-process watcher
-        // doesn't treat our own save as an external change.
-        Ok(()) => record_seen_mtime(&path),
-        Err(err) => eprintln!("[settings] couldn't save {}: {err}", path.display()),
-    }
+    if persistence_fixture::intercept() { return Ok(()); }
+    let path = settings_path().ok_or_else(|| std::io::Error::other("configuration directory is unavailable"))?;
+    save_to_path(&path, s)?;
+    // Don't treat our own save as an external change.
+    record_seen_mtime(&path);
+    Ok(())
 }
 
 fn save_to_path(path: &Path, s: &Settings) -> std::io::Result<()> {
@@ -1769,7 +1770,14 @@ pub(crate) fn indent_for_lang(lang_key: Option<&str>) -> (bool, usize) {
 /// window propagate to every other open window (Preferences, Style
 /// Configurator, sibling editor windows) without each call site having
 /// to thread `cx` through manually.
-pub(crate) fn replace_and_save(mut next: Settings) {
+pub(crate) fn replace_and_save(next: Settings) {
+    if let Err(err) = try_replace_and_save(next) {
+        eprintln!("[settings] couldn't save settings.toml: {err}");
+    }
+}
+
+/// Apply immediately, even when the caller needs to report a disk error.
+pub(crate) fn try_replace_and_save(mut next: Settings) -> std::io::Result<()> {
     clamp_indent_widths(&mut next);
     #[cfg(test)]
     if TEST_SETTINGS.with(|settings| {
@@ -1778,13 +1786,14 @@ pub(crate) fn replace_and_save(mut next: Settings) {
             if previous.untitled_uses_first_line != next.untitled_uses_first_line { TEST_TITLE_REVISION.with(|revision| *revision.borrow_mut() = Default::default()); }
             *current = Some(next.clone()); true
         } else { false }
-    }) { return; }
+    }) { return Ok(()); }
     if let Ok(mut g) = global().lock() {
         if g.untitled_uses_first_line != next.untitled_uses_first_line { advance_title_policy(); }
         *g = next.clone();
     }
-    save_to_disk(&next);
+    let saved = save_to_disk(&next);
     SETTINGS_DIRTY.store(true, std::sync::atomic::Ordering::Release);
+    saved
 }
 
 /// Set on every `replace_and_save`; cleared by the refresh poller after
@@ -1810,7 +1819,12 @@ pub(crate) fn start_settings_refresh_poller(cx: &mut gpui::App) {
             if SETTINGS_DIRTY
                 .swap(false, std::sync::atomic::Ordering::Acquire)
             {
-                let _ = cx.update(|cx| cx.refresh_windows());
+                cx.update(|cx| {
+                    if let Ok(language) = global().lock().map(|s| s.ui_language) {
+                        crate::i18n::apply(language, cx);
+                    }
+                    cx.refresh_windows();
+                });
             }
         }
     })

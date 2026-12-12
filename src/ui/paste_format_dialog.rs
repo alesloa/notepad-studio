@@ -20,7 +20,7 @@ use gpui::{
 use crate::theme::Theme;
 use crate::workspace::Workspace;
 
-const PANEL_WIDTH_PX: f32 = 460.;
+const PANEL_WIDTH_PX: f32 = 520.;
 const PANEL_HEIGHT_PX: f32 = 220.;
 const BUTTON_HEIGHT_PX: f32 = 28.;
 const BUTTON_MIN_WIDTH_PX: f32 = 130.;
@@ -98,16 +98,16 @@ fn panel_body(theme: &Theme) -> impl IntoElement {
                 .text_color(rgb(theme.text))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_size(rems(14. / 16.))
-                .child("Paste with formatting?"),
+                .child(crate::i18n::tr("Paste with formatting?")),
         )
         .child(
             div()
                 .text_color(rgb(theme.chrome_text))
-                .child(
+                .child(crate::i18n::tr(
                     "The clipboard contains formatted content from another app. \
                      Keep the original formatting (fonts, bold, links, lists) or \
                      paste as plain text and adopt this document's style?",
-                ),
+                )),
         )
 }
 
@@ -181,5 +181,5 @@ where
         .hover(|s| s.bg(rgb(hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
         .on_mouse_down(MouseButton::Left, on_click)
-        .child(label)
+        .child(crate::i18n::tr(label))
 }

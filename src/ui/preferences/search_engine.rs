@@ -6,6 +6,7 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, SearchEngineChoice};
 use crate::theme::Theme;
 
@@ -43,7 +44,7 @@ pub(super) fn render(
         .text_size(rems(11. / 16.))
         .text_color(rgb(if is_custom { theme.chrome_text } else { theme.disabled_text }))
         .child(SharedString::from(
-            "Use $(CURRENT_WORD) as a placeholder for the searched term.",
+            tr("Use $(CURRENT_WORD) as a placeholder for the searched term."),
         ));
 
     let mut children: Vec<gpui::AnyElement> = radios;
@@ -68,7 +69,7 @@ fn engine_radio(
             let mut next = settings::snapshot();
             next.search_engine = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!("Search engine: {}", radio_status(target)));
+            this.last_action = Some(i18n::format("Search engine: {}", &[&tr(radio_status(target))]));
             cx.notify();
         });
     })

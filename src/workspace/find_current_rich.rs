@@ -329,7 +329,7 @@ impl Workspace {
     pub(super) fn start_rich_find_current(&mut self, cx: &mut Context<Self>) {
         if self.window_closed { return; }
         if !self.cancel_rich_find_current() {
-            self.find_state.status = Some("Search cleanup is in progress; try again".into()); cx.notify(); return;
+            self.find_state.status = Some(crate::i18n::tr("Search cleanup is in progress; try again").into()); cx.notify(); return;
         }
         let captured = (|| {
             self.ensure_rich_find_driver(cx)?;
@@ -363,8 +363,8 @@ impl Workspace {
                 self.rich_find_current.pending = Some(job);
                 self.find_in_files.searching = true;
                 self.find_in_files.open = true;
-                self.find_state.status = Some("Searching current document…".into());
-                self.find_in_files.status = Some("Searching current document…".into());
+                self.find_state.status = Some(crate::i18n::tr("Searching current document…").into());
+                self.find_in_files.status = Some(crate::i18n::tr("Searching current document…").into());
                 self.find_in_files.error = None;
                 self.step_rich_find_current(cx, Instant::now(), false);
                 if let Some(notices) = &self.rich_find_current.notices { let _ = send(notices, Notice::Wake); }
@@ -503,8 +503,7 @@ impl Workspace {
         self.find_in_files.last_search_mode = super::find_in_files::describe_search_mode(self.find_state.regex, self.find_state.extended);
         self.find_in_files.last_search_files_searched = 1;
         let total = self.find_in_files.results.len();
-        let message = if total == 0 { "No matches in current document".into() }
-            else { format!("{total} match{} in current document{}", if total == 1 { "" } else { "es" }, if publication.truncated { " (truncated)" } else { "" }) };
+        let message = super::find::current_matches(total, publication.truncated);
         self.find_in_files.status = Some(message);
         self.find_state.status = self.find_in_files.status.clone();
         self.rich_find_current.visible = Some(publication.visible);

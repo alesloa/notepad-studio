@@ -30,6 +30,7 @@ use gpui::{
     prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::theme::Theme;
 use crate::workspace::{TabContextMenuState, TabSubmenu, Workspace};
 
@@ -108,9 +109,7 @@ pub(crate) fn tab_context_menu(
 
     let main_panel = main_menu_panel(theme, &state, &flags, workspace.clone());
 
-    // Submenus cascade to the right of the main panel. We pin the cascade's
-    // x to the right edge of the main panel — `submenu_anchor.x = main.x +
-    // panel_width`. Y matches the row that opened it.
+    // Each submenu opens at the painted right edge of its parent row.
     let submenu = state.open_submenu.map(|which| {
         submenu_panel(theme, which, state, &flags, workspace.clone())
     });
@@ -314,7 +313,17 @@ fn main_menu_panel(
     workspace: Entity<Workspace>,
 ) -> gpui::Div {
     let items = main_items(flags);
-    let mut panel = panel_base(theme, MENU_WIDTH_REM);
+    // Translated labels can widen the panel. Use the final row positions
+    // after zoom and snapping rather than assuming a fixed width and height.
+    let rows = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let mut panel = panel_base(theme, MENU_WIDTH_REM).on_children_prepainted({
+        let rows = rows.clone();
+        move |bounds, _, _| {
+            if let Ok(mut rows) = rows.try_borrow_mut() {
+                *rows = bounds;
+            }
+        }
+    });
 
     // Close any open submenu when the cursor enters a non-submenu row so
     // the cascade doesn't linger over a row that no longer wants it.
@@ -357,9 +366,7 @@ fn main_menu_panel(
                 which,
                 enabled,
             } => {
-                let row_y = px(4.) + px(idx as f32 * (ROW_HEIGHT_REM * 16.));
-                let anchor_x = state.position.x + rems(MENU_WIDTH_REM).to_pixels(px(16.));
-                let anchor_y = state.position.y + row_y;
+                let rows = rows.clone();
                 panel = panel.child(submenu_row(
                     theme,
                     label,
@@ -369,17 +376,16 @@ fn main_menu_panel(
                         let ws = workspace.clone();
                         let painted = *state;
                         move |_w, cx| {
+                            let Some(anchor) = rows.try_borrow().ok()
+                                .and_then(|rows| rows.get(idx).map(|row| row.top_right()))
+                            else { return };
                             ws.update(cx, |w, cx| {
                                 if resolve_popup_target(w, painted, cx).is_none() { return; }
-                                w.open_tab_submenu(
-                                    which,
-                                    Point::new(anchor_x, anchor_y),
-                                    cx,
-                                );
+                                w.open_tab_submenu(which, anchor, cx);
                             });
                         }
                     },
-                ));
+                ).debug_selector(|| format!("tab-submenu-{which:?}")));
             }
         }
     }
@@ -506,7 +512,7 @@ fn open_into_panel(
                         .and_then(|t| t.buffer.file_path.clone())
                     {
                         if let Err(err) = crate::shell::reveal_in_file_manager(&path) {
-                            w.set_status(format!("Reveal failed: {err}"));
+                            w.set_status(i18n::format("Reveal failed: {}", &[&err]));
                         }
                     }
                 });
@@ -532,7 +538,7 @@ fn open_into_panel(
                     {
                         let dir = path.parent().unwrap_or_else(|| std::path::Path::new(".")).to_path_buf();
                         if let Err(err) = crate::shell::open_terminal_at(&dir) {
-                            w.set_status(format!("Open terminal failed: {err}"));
+                            w.set_status(i18n::format("Open terminal failed: {}", &[&err]));
                         }
                     }
                 });
@@ -562,9 +568,9 @@ fn open_into_panel(
                     {
                         let n = crate::ui::folder_panel::add_root(parent.clone());
                         crate::ui::folder_panel::set_visible(true);
-                        w.set_status(format!(
-                            "Added '{}' as workspace root ({n} total)",
-                            parent.display()
+                        w.set_status(i18n::format(
+                            "Added '{}' as workspace root ({} total)",
+                            &[&parent.display(), &n],
                         ));
                         cx.notify();
                     }
@@ -591,7 +597,7 @@ fn open_into_panel(
                         .and_then(|t| t.buffer.file_path.clone())
                     {
                         if let Err(err) = crate::shell::open_with_default_viewer(&path) {
-                            w.set_status(format!("Open in default viewer failed: {err}"));
+                            w.set_status(i18n::format("Open in default viewer failed: {}", &[&err]));
                         }
                     }
                 });
@@ -630,7 +636,7 @@ fn copy_panel(
                         crate::clipboard_ownership::write_now(cx, gpui::ClipboardItem::new_string(
                             p.display().to_string(),
                         ));
-                        w.set_status("Copied full path");
+                        w.set_status(tr("Copied full path"));
                     }
                 });
             }
@@ -658,7 +664,7 @@ fn copy_panel(
                             crate::clipboard_ownership::write_now(cx, gpui::ClipboardItem::new_string(
                                 name.to_string_lossy().into_owned(),
                             ));
-                            w.set_status("Copied filename");
+                            w.set_status(tr("Copied filename"));
                         }
                     }
                 });
@@ -687,7 +693,7 @@ fn copy_panel(
                             crate::clipboard_ownership::write_now(cx, gpui::ClipboardItem::new_string(
                                 parent.display().to_string(),
                             ));
-                            w.set_status("Copied directory path");
+                            w.set_status(tr("Copied directory path"));
                         }
                     }
                 });
@@ -891,7 +897,7 @@ fn run_leaf_action(
             LeafAction::MoveToTrash => w.move_tab_to_trash(target, window, cx),
             LeafAction::Reload => w.reload_tab(target, window, cx),
             LeafAction::Print => {
-                w.set_status("Print not yet implemented");
+                w.set_status(tr("Print not yet implemented"));
             }
             LeafAction::ToggleReadOnly => {
                 let cur = w
@@ -940,7 +946,7 @@ fn move_tab_to_new_window(
         return;
     };
     if tab.buffer.loading.is_some() {
-        workspace.set_status("Cannot transfer a tab whose file is still loading");
+        workspace.set_status(tr("Cannot transfer a tab whose file is still loading"));
         return;
     }
 
@@ -952,7 +958,7 @@ fn move_tab_to_new_window(
         workspace.settle_after_tab_removal(idx, window, cx);
         if let Some((tab, error)) = crate::app::window::open_tab_in_new_window(tab, cx) {
             workspace.adopt_transferred_tab(tab, cx);
-            workspace.set_status(format!("Document kept in this window: {error}"));
+            workspace.set_status(i18n::format("Document kept in this window: {}", &[&error]));
         }
         return;
     }
@@ -961,7 +967,7 @@ fn move_tab_to_new_window(
     let Some(buffer) = workspace.tabs.get(idx).map(|tab| &tab.buffer) else { return; };
     if let Some(path) = buffer.file_path.clone() {
         if let Err(error) = crate::app::window::open_editor_window_with_initial_path(path, cx) {
-            workspace.set_status(format!("Could not open a destination window: {error}. Try Open in New Instance again."));
+            workspace.set_status(i18n::format("Could not open a destination window: {}. Try Open in New Instance again.", &[&error]));
         }
     } else {
         let cloned_buffer = buffer.clone_for_transfer();
@@ -969,7 +975,7 @@ fn move_tab_to_new_window(
         new_tab.buffer = cloned_buffer;
         if let Some((tab, error)) = crate::app::window::open_tab_in_new_window(new_tab, cx) {
             workspace.adopt_transferred_tab(tab, cx);
-            workspace.set_status(format!("Document copy kept in this window: {error}"));
+            workspace.set_status(i18n::format("Document copy kept in this window: {}", &[&error]));
         }
     }
 }
@@ -1012,7 +1018,7 @@ pub(crate) fn leaf_row(
     let bg = theme.bg;
     let mark = if checkmark { "✓" } else { " " };
     let row_text = if enabled { text } else { chrome_text };
-    let label = label.to_string();
+    let label = tr(label).to_string();
 
     let mut row = div()
         .flex()
@@ -1062,7 +1068,7 @@ fn color_row(
     let hover = theme.toggle_active;
     let bg = theme.bg;
     let mark = if checkmark { "✓" } else { " " };
-    let label = label.to_string();
+    let label = tr(label).to_string();
 
     let mut row = div()
         .flex()
@@ -1106,7 +1112,7 @@ fn submenu_row(
     let hover = theme.toggle_active;
     let bg = theme.bg;
     let row_text = if enabled { text } else { chrome_text };
-    let label = label.to_string();
+    let label = tr(label).to_string();
     let on_click_or_hover = std::rc::Rc::new(on_click_or_hover);
     let on_click = on_click_or_hover.clone();
     let on_hover = on_click_or_hover.clone();

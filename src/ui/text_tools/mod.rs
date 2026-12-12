@@ -38,6 +38,7 @@ use crate::actions::{
 };
 use crate::consts::{ZOOM_DEFAULT, ZOOM_REM_BASE};
 use crate::edit_ops::util::floor_str_boundary;
+use crate::i18n::tr;
 use crate::text::utf16::{
     input_selection_range_utf16, replace_input_utf16, slice_str_chars_utf16,
 };
@@ -68,7 +69,7 @@ pub(super) enum Tool {
 
 impl Tool {
     fn title(self) -> &'static str {
-        match self {
+        tr(match self {
             Tool::AddPrefixSuffix => "Add Prefix/Suffix",
             Tool::JoinMerge => "Join/Merge Text",
             Tool::ColumnExtractor => "Column Extractor",
@@ -77,11 +78,11 @@ impl Tool {
             Tool::RemoveLinesContaining => "Remove Lines Containing",
             Tool::ListsComparison => "Lists Comparison",
             Tool::ReverseText => "Reverse Lines",
-        }
+        })
     }
 
     fn description(self) -> &'static str {
-        match self {
+        tr(match self {
             Tool::AddPrefixSuffix => "Wrap each line.",
             Tool::JoinMerge => "Row-merge columns.",
             Tool::ColumnExtractor => "Pick delimited cols.",
@@ -90,7 +91,7 @@ impl Tool {
             Tool::RemoveLinesContaining => "Drop matching lines.",
             Tool::ListsComparison => "Diff/intersect lists.",
             Tool::ReverseText => "Flip line order.",
-        }
+        })
     }
 
     fn all() -> [Tool; 8] {
@@ -1191,7 +1192,7 @@ pub(crate) fn open_or_focus(cx: &mut App) {
             is_resizable: true,
             window_min_size: Some(size(px(760.), px(520.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Text Tools".into()),
+                title: Some(tr("Text Tools").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -1269,7 +1270,7 @@ fn active_workspace_buffer_text(cx: &mut App) -> Option<String> {
 // --- render --------------------------------------------------------------
 
 impl Render for TextToolsDialog {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = self.theme();
         let entity = cx.entity().clone();
         let weak = entity.downgrade();
@@ -1315,7 +1316,7 @@ impl Render for TextToolsDialog {
             .flex()
             .flex_col();
 
-        root.child(
+        let root = root.child(
             div()
                 .id("tt-body-scroll")
                 .flex_grow()
@@ -1325,7 +1326,8 @@ impl Render for TextToolsDialog {
                 .py(rems(1.))
                 .child(body),
         )
-        .child(footer)
+        .child(footer);
+        crate::ui::window_frame::dialog(window, cx, theme, "Text Tools", true, root)
     }
 }
 
@@ -1390,7 +1392,7 @@ fn render_landing(theme: &Theme, weak: &WeakEntity<TextToolsDialog>) -> gpui::An
                 .text_color(rgb(theme.text))
                 .text_size(rems(13. / 16.))
                 .font_weight(gpui::FontWeight::SEMIBOLD)
-                .child(SharedString::from("Text Tools")),
+                .child(tr("Text Tools")),
         )
         .child(label_text(
             theme,
@@ -1424,7 +1426,7 @@ fn render_tool_body(
         .cursor(gpui::CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child("← Back")
+        .child(tr("← Back"))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             let _ = weak_back.update(cx, |this, cx| {
                 this.exit_tool(cx);
@@ -1543,7 +1545,7 @@ fn render_footer(
         .cursor(gpui::CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child("Close")
+        .child(tr("Close"))
         .on_mouse_down(MouseButton::Left, move |_e, window, _cx| {
             close_current_window(window);
         })
@@ -1553,13 +1555,16 @@ fn render_footer(
         Some(s) => div()
             .text_color(rgb(theme.chrome_text))
             .text_size(rems(11. / 16.))
-            .child(s.clone())
+            .child(widgets::guidance(s))
             .into_any_element(),
         None => div().into_any_element(),
     };
 
     let mut row = div()
-        .h(rems(48. / 16.))
+        .min_h(rems(48. / 16.))
+        .py(rems(6. / 16.))
+        .flex_none()
+        .flex_wrap()
         .border_t_1()
         .border_color(rgb(theme.border))
         .px(rems(20. / 16.))
@@ -1578,6 +1583,42 @@ fn render_footer(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn language_changes_tool_labels_without_changing_the_input_or_output() {
+        use crate::i18n::{Language, with_language};
+
+        let input = "Save\r\nCmd+Z\r\nCafé";
+        let mut cx = gpui::TestAppContext::single();
+        let dialog = cx.new(|cx| {
+            let mut dialog = TextToolsDialog::new(
+                ThemeMode::Dark, WindowAppearance::Dark, input.into(), cx,
+            );
+            dialog.enter_tool(Tool::ReverseText, cx);
+            dialog
+        });
+        for (language, title) in [
+            (Language::Spanish, "Invertir líneas"),
+            (Language::PortugueseBrazil, "Inverter linhas"),
+            (Language::English, "Reverse Lines"),
+        ] {
+            with_language(language, || {
+                assert_eq!(Tool::ReverseText.title(), title);
+                if language != Language::English {
+                    for tool in Tool::all() {
+                        assert_ne!(tool.title(), with_language(Language::English, || tool.title()));
+                        assert_ne!(tool.description(), with_language(Language::English, || tool.description()));
+                    }
+                    assert_ne!(widgets::guidance(eol::MERGED_LINES), eol::MERGED_LINES);
+                }
+                dialog.update(&mut cx, |dialog, _| {
+                    assert_eq!(dialog.input_text_str(), input);
+                    assert_eq!(dialog.compute(None).unwrap(), "Café\r\nCmd+Z\r\nSave");
+                });
+            });
+        }
+        cx.quit();
+    }
 
     fn field(text: &str, cursor: usize, anchor: usize) -> FieldState {
         FieldState { text: text.to_string(), cursor, anchor }

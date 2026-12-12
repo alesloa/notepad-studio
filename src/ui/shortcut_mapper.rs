@@ -23,6 +23,7 @@ use gpui::{
     prelude::*, px, rems, rgb, size,
 };
 
+use crate::i18n::{self, tr};
 use crate::shortcuts::{self, ActionEntry, Overrides, catalog};
 use crate::theme::{Theme, ThemeMode};
 
@@ -136,7 +137,7 @@ pub(crate) fn open_or_focus(cx: &mut App) {
             is_resizable: true,
             window_min_size: Some(size(px(640.), px(400.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Shortcut Mapper".into()),
+                title: Some(tr("Shortcut Mapper").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -189,7 +190,7 @@ fn current_theme_mode(cx: &mut App) -> ThemeMode {
 }
 
 impl Render for ShortcutMapper {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = self.theme();
         let entries = catalog();
         let entity = cx.entity().clone();
@@ -236,7 +237,7 @@ impl Render for ShortcutMapper {
                     .border_color(rgb(theme.toggle_active))
                     .text_size(rems(11.5 / 16.))
                     .text_color(rgb(theme.text))
-                    .child("Main menu"),
+                    .child(tr("Main menu")),
             );
 
         // Column header row.
@@ -254,8 +255,8 @@ impl Render for ShortcutMapper {
                     .flex()
                     .items_center()
                     .px(rems(10. / 16.))
-                    .w(rems(280. / 16.))
-                    .child("Action"),
+                    .w(gpui::relative(0.64))
+                    .child(tr("Action")),
             )
             .child(
                 div()
@@ -263,7 +264,7 @@ impl Render for ShortcutMapper {
                     .flex_1()
                     .items_center()
                     .px(rems(10. / 16.))
-                    .child("Shortcut"),
+                    .child(tr("Shortcut")),
             );
 
         // List body — one row per catalog entry.
@@ -282,12 +283,12 @@ impl Render for ShortcutMapper {
         let footer = self.render_footer(&theme, &entity);
         let status_bar = self.render_status_bar(&theme);
 
-        root.child(header)
+        let root = root.child(header)
             .child(columns)
             .child(list)
             .child(status_bar)
-            .child(footer)
-            .into_any_element()
+            .child(footer);
+        crate::ui::window_frame::dialog(window, cx, theme, "Shortcut Mapper", true, root)
     }
 }
 
@@ -315,7 +316,7 @@ impl ShortcutMapper {
         };
         let hover_bg = theme.button_hover_bg;
         let chord_text = if capturing {
-            "Press a key…".to_string()
+            tr("Press a key…").to_string()
         } else {
             format_chord_list(&shortcuts::effective_keys(entry, &self.overrides))
         };
@@ -326,7 +327,8 @@ impl ShortcutMapper {
             .debug_selector(|| format!("row::{}", entry.id))
             .flex()
             .flex_row()
-            .h(rems(24. / 16.))
+            .min_h(rems(24. / 16.))
+            .flex_none()
             .bg(rgb(row_bg))
             .text_color(rgb(row_fg))
             .text_size(rems(11.5 / 16.))
@@ -345,8 +347,8 @@ impl ShortcutMapper {
                     .flex()
                     .items_center()
                     .px(rems(10. / 16.))
-                    .w(rems(280. / 16.))
-                    .child(entry.label),
+                    .w(gpui::relative(0.64))
+                    .child(tr(entry.label)),
             )
             .child(
                 div()
@@ -497,10 +499,9 @@ impl ShortcutMapper {
     fn render_status_bar(&self, theme: &Theme) -> AnyElement {
         let (text, color) = match (&self.status, self.pending_conflict.as_ref()) {
             (_, Some(conflict)) => (
-                format!(
+                i18n::format(
                     "{} is already mapped to {}. Override?",
-                    pretty_chord(&conflict.chord),
-                    label_for(conflict.owner_id),
+                    &[&pretty_chord(&conflict.chord), &label_for(conflict.owner_id)],
                 ),
                 theme.error,
             ),
@@ -511,7 +512,8 @@ impl ShortcutMapper {
         div()
             .flex()
             .items_center()
-            .h(rems(22. / 16.))
+            .min_h(rems(22. / 16.))
+            .flex_none()
             .px(rems(10. / 16.))
             .bg(rgb(theme.chrome))
             .border_t_1()
@@ -537,7 +539,7 @@ impl ShortcutMapper {
     fn start_capture(&mut self, cx: &mut Context<Self>) {
         let Some(idx) = self.selected else { return };
         self.capturing = Some(idx);
-        self.status = Some("Press a key combination… (Esc to cancel)".to_string());
+        self.status = Some(tr("Press a key combination… (Esc to cancel)").to_string());
         self.is_error = false;
         // Install the global keystroke interceptor. The handler checks
         // the calling window against our cached handle so the editor
@@ -589,7 +591,7 @@ impl ShortcutMapper {
         // list, persisting that decision as an override so a future load
         // doesn't reintroduce the default.
         let Some(prev_owner) = catalog().iter().find(|e| e.id == conflict.owner_id) else {
-            self.status = Some("Conflict owner no longer in catalog; aborted.".to_string());
+            self.status = Some(tr("Conflict owner no longer in catalog; aborted.").to_string());
             self.is_error = true;
             cx.notify();
             return;
@@ -605,9 +607,9 @@ impl ShortcutMapper {
         // for v1 — overwrites any previous chord on that row).
         self.overrides
             .insert(catalog()[conflict.row].id.to_string(), vec![conflict.chord]);
-        self.status = Some(format!(
+        self.status = Some(i18n::format(
             "Overrode {}. Click Save to persist.",
-            label_for(conflict.owner_id)
+            &[&label_for(conflict.owner_id)],
         ));
         self.is_error = false;
         cx.notify();
@@ -619,7 +621,7 @@ impl ShortcutMapper {
         // Empty Vec = explicitly unbound. Distinct from Reset (which drops
         // the override entry entirely so the default re-applies).
         self.overrides.insert(entry.id.to_string(), vec![]);
-        self.status = Some(format!("{} unbound. Click Save to persist.", entry.label));
+        self.status = Some(i18n::format("{} unbound. Click Save to persist.", &[&tr(entry.label)]));
         self.is_error = false;
         cx.notify();
     }
@@ -628,9 +630,9 @@ impl ShortcutMapper {
         let Some(idx) = self.selected else { return };
         let entry = &catalog()[idx];
         self.overrides.remove(entry.id);
-        self.status = Some(format!(
+        self.status = Some(i18n::format(
             "Reset {} to default. Click Save to persist.",
-            entry.label
+            &[&tr(entry.label)],
         ));
         self.is_error = false;
         cx.notify();
@@ -639,7 +641,7 @@ impl ShortcutMapper {
     fn reset_all(&mut self, cx: &mut Context<Self>) {
         self.overrides.clear();
         self.selected = None;
-        self.status = Some("All shortcuts reset to defaults. Click Save to persist.".to_string());
+        self.status = Some(tr("All shortcuts reset to defaults. Click Save to persist.").to_string());
         self.is_error = false;
         cx.notify();
     }
@@ -667,7 +669,7 @@ impl ShortcutMapper {
         // back, the binder would panic on registration. Refuse the chord
         // and prompt the user to try again.
         if gpui::Keystroke::parse(&chord).is_err() {
-            self.status = Some(format!("Cannot record {chord}. Try a different chord."));
+            self.status = Some(i18n::format("Cannot record {}. Try a different chord.", &[&chord]));
             self.is_error = true;
             self.capturing = None;
             self._capture_interceptor = None;
@@ -692,9 +694,9 @@ impl ShortcutMapper {
 
         // No conflict — single-key model: replace the row's chord list.
         self.overrides.insert(row_id.to_string(), vec![chord.clone()]);
-        self.status = Some(format!(
+        self.status = Some(i18n::format(
             "Captured {}. Click Save to persist.",
-            pretty_chord(&chord)
+            &[&pretty_chord(&chord)],
         ));
         self.is_error = false;
         cx.notify();
@@ -704,11 +706,11 @@ impl ShortcutMapper {
         match shortcuts::save_overrides(&self.overrides) {
             Ok(()) => {
                 shortcuts::reload_keymap(cx, &self.overrides);
-                self.status = Some("Saved.".to_string());
+                self.status = Some(tr("Saved.").to_string());
                 self.is_error = false;
             }
             Err(err) => {
-                self.status = Some(format!("Save failed: {err}"));
+                self.status = Some(i18n::format("Save failed: {}", &[&err]));
                 self.is_error = true;
             }
         }
@@ -784,7 +786,7 @@ fn pretty_chord(chord: &str) -> String {
 
 fn format_chord_list(keys: &[String]) -> String {
     if keys.is_empty() {
-        return "(none)".to_string();
+        return tr("(none)").to_string();
     }
     keys.iter()
         .map(|k| pretty_chord(k))
@@ -796,8 +798,8 @@ fn label_for(action_id: &str) -> &'static str {
     catalog()
         .iter()
         .find(|e| e.id == action_id)
-        .map(|e| e.label)
-        .unwrap_or("(unknown)")
+        .map(|e| tr(e.label))
+        .unwrap_or_else(|| tr("(unknown)"))
 }
 
 /// Footer button — small, square, Notepad++-style. Inline copy of the
@@ -843,7 +845,7 @@ where
         .items_center()
         .justify_center()
         .h(rems(24. / 16.))
-        .min_w(rems(96. / 16.))
+        .min_w(rems(68. / 16.))
         .px(rems(10. / 16.))
         .bg(rgb(bg))
         .border_1()
@@ -851,7 +853,7 @@ where
         .text_size(rems(11.5 / 16.))
         .text_color(rgb(fg))
         .cursor(cursor)
-        .child(label);
+        .child(tr(label));
     if enabled {
         node.hover(move |s| s.bg(rgb(hover_bg)))
             .active(move |s| s.bg(rgb(pressed_bg)))
@@ -871,6 +873,23 @@ mod catalog_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn localized_action_labels_preserve_the_shortcut_id_and_chord() {
+        use crate::i18n::{Language, with_language};
+
+        for (language, save, none) in [
+            (Language::Spanish, "Guardar", "(ninguno)"),
+            (Language::PortugueseBrazil, "Salvar", "(nenhum)"),
+            (Language::English, "Save", "(none)"),
+        ] {
+            with_language(language, || {
+                assert_eq!(label_for("FileSave"), save);
+                assert_eq!(format_chord_list(&[]), none);
+                assert_eq!(pretty_chord("ctrl-s"), "Ctrl+S");
+            });
+        }
+    }
 
     #[test]
     fn pretty_chord_handles_dash_key() {

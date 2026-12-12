@@ -17,6 +17,7 @@ use gpui::{
     Styled, WeakEntity, div, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings;
 use crate::text::encoding::Encoding;
 use crate::text::line_ending::LineEnding;
@@ -85,7 +86,7 @@ fn line_ending_radio(
         next.default_line_ending = Some(target);
         settings::replace_and_save(next);
         let _ = weak.update(cx, |this, cx| {
-            this.last_action = Some(format!("Default EOL: {}", target.status_label()));
+            this.last_action = Some(i18n::format("Default EOL: {}", &[&target.status_label()]));
             cx.notify();
         });
     })
@@ -120,7 +121,7 @@ fn encoding_radio(
         next.default_encoding = Some(target);
         settings::replace_and_save(next);
         let _ = weak.update(cx, |this, cx| {
-            this.last_action = Some(format!("Default encoding: {}", target.label()));
+            this.last_action = Some(i18n::format("Default encoding: {}", &[&target.label()]));
             cx.notify();
         });
     })
@@ -141,7 +142,7 @@ fn default_language_row(
     let current = snap.default_language;
     let label_text: SharedString = match current {
         Some(lang) => lang.label().into(),
-        None => "(auto-detect by extension)".into(),
+        None => tr("(auto-detect by extension)").into(),
     };
 
     let weak_btn = weak.clone();
@@ -188,7 +189,7 @@ fn default_language_row(
         .cursor(gpui::CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from("Clear"))
+        .child(SharedString::from(tr("Clear")))
         .on_mouse_down(gpui::MouseButton::Left, move |_e, _w, cx| {
             let mut next = settings::snapshot();
             next.default_language = None;
@@ -219,7 +220,7 @@ fn default_language_row(
                 .min_w(rems(140. / 16.))
                 .text_color(rgb(theme.text))
                 .text_size(rems(12. / 16.))
-                .child(SharedString::from("Default language:")),
+                .child(SharedString::from(tr("Default language:"))),
         )
         .child(picker_box)
         .child(clear_btn)

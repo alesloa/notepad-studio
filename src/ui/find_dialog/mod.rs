@@ -236,7 +236,7 @@ fn open_new_dialog_window(
             window_background: WindowBackgroundAppearance::Transparent,
             window_min_size: Some(size(px(720.), px(450.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Find".into()),
+                title: Some(crate::i18n::tr("Find").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -311,7 +311,7 @@ fn focus_initial_input(
 }
 
 impl Render for FindDialog {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         // Resolve the live workspace state. If the editor went away, render
         // an empty body — the dialog window will close itself shortly via
         // observe_release.
@@ -351,7 +351,7 @@ impl Render for FindDialog {
         let next_ws = workspace.clone();
         let prev_ws = workspace.clone();
 
-        div()
+        let root = div()
             .key_context("FindDialog")
             .track_focus(&self.focus)
             // Default the dialog chrome/background to the normal pointer.
@@ -589,8 +589,8 @@ impl Render for FindDialog {
                     .min_h(px(0.))
                     .child(body),
             )
-            .child(footer)
-            .into_any_element()
+            .child(footer);
+        crate::ui::window_frame::dialog(window, cx, theme, "Find", true, root)
     }
 }
 
@@ -684,7 +684,7 @@ fn tab_button(
         .text_size(rems(11.5 / 16.))
         .text_color(rgb(fg))
         .cursor(CursorStyle::PointingHand)
-        .child(label)
+        .child(crate::i18n::tr(label))
         .hover(move |s| s.bg(rgb(hover_bg)))
         .active(move |s| s.bg(rgb(pressed_bg)))
         .on_mouse_down(MouseButton::Left, move |_e, window, cx| {
@@ -725,11 +725,11 @@ fn find_footer_text(workspace: &Workspace, theme: &Theme) -> (String, u32) {
         return (String::new(), theme.chrome_text);
     }
     if workspace.find_state.matches.is_empty() {
-        return ("No matches".to_string(), theme.chrome_text);
+        return (crate::i18n::tr("No matches").to_string(), theme.chrome_text);
     }
     let total = workspace.find_state.matches.len();
     let pos = workspace.find_state.current.map(|i| i + 1).unwrap_or(1);
-    (format!("{pos} of {total}"), theme.chrome_text)
+    (crate::i18n::format("{} of {}", &[&pos, &total]), theme.chrome_text)
 }
 
 fn fif_footer_text(workspace: &Workspace, theme: &Theme) -> (String, u32) {

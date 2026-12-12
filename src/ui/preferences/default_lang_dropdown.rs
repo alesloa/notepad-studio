@@ -18,6 +18,7 @@ use gpui::{
     StatefulInteractiveElement, Styled, WeakEntity, deferred, div, px, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings;
 use crate::syntax::LanguageId;
 use crate::theme::Theme;
@@ -89,7 +90,7 @@ fn row(
     let selected = target == current;
     let label: SharedString = match target {
         Some(lang) => lang.label().into(),
-        None => "(auto-detect by extension)".into(),
+        None => tr("(auto-detect by extension)").into(),
     };
     let id = match target {
         Some(lang) => SharedString::from(format!("prefs-newdoc-lang-row::{}", lang.label())),
@@ -129,7 +130,7 @@ fn row(
         let _ = weak.update(cx, |this, cx| {
             this.close_default_lang_dropdown(cx);
             this.last_action = Some(match target {
-                Some(lang) => format!("Default language: {}", lang.label()),
+                Some(lang) => i18n::format("Default language: {}", &[&lang.label()]),
                 None => "Default language: (auto-detect)".to_string(),
             });
             cx.notify();

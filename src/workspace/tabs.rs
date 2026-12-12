@@ -14,6 +14,60 @@ use crate::tab::{CLOSED_TAB_LIMIT, ClosedTab, CloseDecision, Tab};
 use crate::workspace::Workspace;
 use crate::io::{save_tab_for_close, show_dirty_close_dialog};
 
+/// A localized draft name can collide with a real file or a first-line
+/// title. Collect only possible collisions once per render, never per tab.
+pub(super) struct TabCaptions(HashSet<String>);
+
+impl TabCaptions {
+    pub(super) fn new(tabs: &[Tab]) -> Self {
+        let mut reserved = HashSet::new();
+        let prefix = crate::i18n::tr("new");
+        if prefix != "new" {
+            for tab in tabs {
+                let buffer = &tab.buffer;
+                let name = if let Some(path) = &buffer.file_path {
+                    path.file_name().and_then(|name| name.to_str())
+                } else if !buffer.new_label_is_numbered {
+                    buffer.new_label.as_ref().map(|label| label.as_ref())
+                } else {
+                    None
+                };
+                if let Some(name) = name.filter(|name| name.len() <= 64 && name.starts_with(prefix)) {
+                    reserved.insert(name.to_owned());
+                }
+            }
+        }
+        Self(reserved)
+    }
+
+    pub(super) fn label(&self, tab: &Tab) -> gpui::SharedString {
+        let label = tab.buffer.tab_caption();
+        if tab.buffer.new_label_is_numbered && !self.0.is_empty() && self.0.contains(label.as_ref()) {
+            return tab.buffer.display_short_name();
+        }
+        label
+    }
+}
+
+#[test]
+fn translated_draft_does_not_shadow_a_real_document() {
+    crate::i18n::with_language(crate::i18n::Language::Spanish, || {
+        let mut draft = Tab::empty();
+        draft.buffer.new_label = Some("new 1".into());
+        draft.buffer.new_label_is_numbered = true;
+        let mut other = Tab::empty();
+        other.buffer.new_label = Some("nuevo 1".into());
+        let mut tabs = [draft, other];
+        let captions = TabCaptions::new(&tabs);
+        assert_eq!(captions.label(&tabs[0]).as_ref(), "new 1");
+        assert_eq!(captions.label(&tabs[1]).as_ref(), "nuevo 1");
+        tabs[1].buffer.file_path = Some("nuevo 1".into());
+        assert_eq!(TabCaptions::new(&tabs).label(&tabs[0]).as_ref(), "new 1");
+        tabs[1].buffer.file_path = Some("sample.txt".into());
+        assert_eq!(TabCaptions::new(&tabs).label(&tabs[0]).as_ref(), "nuevo 1");
+    });
+}
+
 struct ClosePrompts {
     #[cfg(test)]
     responses: Option<close_async_tests::PromptSource>,
@@ -102,6 +156,7 @@ impl Workspace {
         );
         let mut tab = Tab::empty();
         tab.buffer.new_label = Some(label);
+        tab.buffer.new_label_is_numbered = true;
         self.tabs.push(tab);
         self.close_autocomplete(cx);
         self.close_function_hint(cx);
@@ -131,7 +186,7 @@ impl Workspace {
         // `idx` goes stale across the await. Re-find the tab by its id.
         let Some(tab) = self.tabs.get(idx) else { return };
         let id = tab.session_id;
-        let name = tab.buffer.display_short_name().to_string();
+        let name = TabCaptions::new(&self.tabs).label(tab).to_string();
         let snapshot = DocumentSnapshot::capture(tab);
         let confirmation = ClosePrompts::capture().confirm(name);
         cx.spawn_in(window, async move |this, cx| {
@@ -355,7 +410,7 @@ impl Workspace {
                         if tab_index_of(&w.tabs, id).is_none() { return Ok(None); }
                         crate::ui::csv_doc::actions::commit_cell_edit_for_tab(w, id, cx)?;
                         let tab = w.tabs.iter().find(|tab| tab.session_id == id).ok_or("tab gone")?;
-                        let name = tab.buffer.display_short_name().to_string();
+                        let name = TabCaptions::new(&w.tabs).label(tab).to_string();
                         Ok::<_, String>(Some((tab.buffer.dirty, name, DocumentSnapshot::capture(tab))))
                     });
                 let Some((dirty, name, snapshot)) = (match next { Ok(Ok(next)) => next, _ => return }) else { continue };
@@ -795,7 +850,7 @@ impl Workspace {
         match self.write_active_to_disk() {
             Ok(()) => {
                 let name = self.tabs[idx].buffer.display_short_name().to_string();
-                self.set_status(format!("Saved {name}"));
+                self.set_status(crate::i18n::format("Saved {}", &[&name]));
             }
             Err(err) => {
                 self.set_status(format!("Save failed: {err}"));

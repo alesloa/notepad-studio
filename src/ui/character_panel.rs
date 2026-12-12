@@ -24,6 +24,7 @@ use gpui::{
     WindowKind, WindowOptions, div, point, prelude::*, px, rems, rgb, size,
 };
 
+use crate::i18n::{self, tr};
 use crate::theme::{Theme, ThemeMode};
 use crate::workspace::Workspace;
 
@@ -93,7 +94,7 @@ impl CharacterPanel {
     /// user can insert several characters in sequence.
     fn insert_char(&mut self, value: u32, cx: &mut Context<Self>) {
         let Some(ch) = char::from_u32(value) else {
-            self.status = Some(format!("Codepoint U+{value:04X} is not valid."));
+            self.status = Some(i18n::format("Codepoint U+{} is not valid.", &[&format_args!("{value:04X}")]));
             cx.notify();
             return;
         };
@@ -110,7 +111,7 @@ impl CharacterPanel {
             .unwrap_or(false);
         self.status = Some(if inserted {
             let glyph = display_glyph(value, ch);
-            format!("Inserted {glyph} (U+{value:04X}, decimal {value}).")
+            i18n::format("Inserted {} (U+{}, decimal {}).", &[&glyph, &format_args!("{value:04X}"), &value])
         } else {
             "Active tab can't accept a character insertion right now.".into()
         });
@@ -164,7 +165,7 @@ pub(crate) fn open_or_focus(cx: &mut App) {
             is_resizable: true,
             window_min_size: Some(size(px(380.), px(260.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Character Panel".into()),
+                title: Some(tr("Character Panel").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -211,7 +212,7 @@ fn active_workspace(cx: &mut App) -> Option<WindowHandle<Workspace>> {
 }
 
 impl Render for CharacterPanel {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = self.theme();
         let entity = cx.entity().clone();
         let entries = build_entries(self.show_extended);
@@ -240,11 +241,7 @@ impl Render for CharacterPanel {
             .border_color(rgb(theme.border))
             .text_size(rems(11.5 / 16.))
             .text_color(rgb(theme.chrome_text))
-            .child(format!(
-                "Click a row to insert at caret — {} character{}",
-                entries.len(),
-                if entries.len() == 1 { "" } else { "s" },
-            ));
+            .child(i18n::format("Click a row to insert at caret — {} characters", &[&entries.len()]));
 
         // Column headings — fixed widths matching render_row.
         let column_head = div()
@@ -261,8 +258,8 @@ impl Render for CharacterPanel {
             .text_size(rems(11. / 16.))
             .child(div().w(rems(40. / 16.)).child("Dec"))
             .child(div().w(rems(48. / 16.)).child("Hex"))
-            .child(div().w(rems(48. / 16.)).child("Char"))
-            .child(div().flex_1().child("HTML name"));
+            .child(div().w(rems(48. / 16.)).child(tr("Char")))
+            .child(div().flex_1().child(tr("HTML name")));
 
         let list = {
             let mut list = div()
@@ -281,12 +278,12 @@ impl Render for CharacterPanel {
         let status_bar = self.render_status_bar(&theme);
         let footer = self.render_footer(&theme, &entity);
 
-        root.child(header)
+        let root = root.child(header)
             .child(column_head)
             .child(list)
             .child(status_bar)
-            .child(footer)
-            .into_any_element()
+            .child(footer);
+        crate::ui::window_frame::dialog(window, cx, theme, "Character Panel", true, root)
     }
 }
 
@@ -341,7 +338,7 @@ impl CharacterPanel {
     }
 
     fn render_status_bar(&self, theme: &Theme) -> gpui::AnyElement {
-        let status = self.status.clone().unwrap_or_default();
+        let status = tr(self.status.as_deref().unwrap_or_default()).to_owned();
         div()
             .h(rems(20. / 16.))
             .px(rems(12. / 16.))
@@ -398,7 +395,7 @@ impl CharacterPanel {
                             let _ = toggle.update(cx, |this, cx| this.toggle_extended(cx));
                         });
                     })
-                    .child(toggle_label),
+                    .child(tr(toggle_label)),
             )
             .child(
                 div()
@@ -416,7 +413,7 @@ impl CharacterPanel {
                         let _ = entity_close.clone();
                         _window.remove_window();
                     })
-                    .child("Close"),
+                    .child(tr("Close")),
             )
             .into_any_element()
     }

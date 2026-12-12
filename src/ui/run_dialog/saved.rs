@@ -7,6 +7,7 @@ use super::{
     RunDialog,
     input::{CommandInput, InputElement},
 };
+use crate::i18n::{self, tr};
 use crate::run_command;
 use crate::theme::Theme;
 
@@ -60,9 +61,9 @@ impl RunDialog {
         } else {
             self.editing_id = Some(saved.id.clone());
             self.input.touched = true;
-            self.status = format!(
+            self.status = i18n::format(
                 "Selected {}. Use Save... to rename, update, copy or delete it.",
-                saved.name
+                &[&saved.name],
             );
         }
         window.focus(&self.focus, cx);
@@ -92,7 +93,7 @@ impl RunDialog {
                             dialog.editing_id = Some(saved.id);
                             dialog.history = history;
                             dialog.save_name = None;
-                            dialog.status = format!("Saved {} in the Run menu.", saved.name);
+                            dialog.status = i18n::format("Saved {} in the Run menu.", &[&saved.name]);
                             window.focus(&dialog.focus, cx);
                         }
                         Err(err) => dialog.status = err,
@@ -154,7 +155,7 @@ impl RunDialog {
             .child(
                 div()
                     .p(rems(0.3))
-                    .child("Saved commands — select to edit or remove"),
+                    .child(tr("Saved commands — select to edit or remove")),
             );
         for (index, saved) in self.history.saved.iter().enumerate() {
             let selected = self.editing_id.as_deref() == Some(saved.id.as_str());
@@ -193,11 +194,12 @@ impl RunDialog {
                 .hover(|s| s.bg(rgb(theme.button_hover_bg)))
                 .focus(|s| s.border_color(rgb(theme.text)))
                 .cursor(gpui::CursorStyle::PointingHand)
-                .child(label)
+                .child(tr(label))
                 .on_click(cx.listener(move |this, _, window, cx| this.button(index, window, cx)))
         };
         let mut buttons = div()
             .flex()
+            .flex_wrap()
             .justify_center()
             .gap(rems(0.4))
             .child(button(4, "OK", cx))
@@ -223,13 +225,13 @@ impl RunDialog {
             .text_color(rgb(theme.text))
             .text_size(rems(0.8))
             .on_key_down(cx.listener(Self::key_down))
-            .child("Save Run Command")
+            .child(tr("Save Run Command"))
             .child(
                 div()
                     .flex()
                     .items_center()
                     .gap(rems(0.4))
-                    .child("Name:")
+                    .child(tr("Name:"))
                     .child(
                         div()
                             .id("run-name-input")
@@ -248,14 +250,14 @@ impl RunDialog {
             )
             .child(
                 div().text_color(rgb(theme.disabled_text)).child(
-                    "No keyboard shortcut is assigned. Launch this command from the Run menu.",
+                    tr("No keyboard shortcut is assigned. Launch this command from the Run menu."),
                 ),
             )
             .child(buttons)
             .child(
                 div()
                     .text_color(rgb(theme.disabled_text))
-                    .child(SharedString::from(self.status.clone())),
+                    .child(SharedString::from(tr(&self.status).to_owned())),
             )
     }
 }

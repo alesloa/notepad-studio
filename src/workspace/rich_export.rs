@@ -302,7 +302,7 @@ impl Workspace {
                             .file_name()
                             .map(|name| name.to_string_lossy().into_owned())
                             .unwrap_or_default();
-                        w.set_status(format!("Saved {name}"));
+                        w.set_status(crate::i18n::format("Saved {}", &[&name]));
                         if !w.window_closed {
                             w.open_path(destination, cx);
                         }

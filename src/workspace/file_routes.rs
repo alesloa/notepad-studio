@@ -232,6 +232,7 @@ impl Workspace {
         }
         self.automatic_name_context_changed(cx);
         let Some(tab) = self.tabs.get_mut(index) else { return; };
+        tab.buffer.new_label_is_numbered = false;
         tab.buffer.new_label = Some(name.to_owned().into()); tab.buffer.new_label_is_custom = true; tab.buffer.file_path = None;
         self.set_status(format!("Renamed tab to {name}")); self.save_session(cx); cx.notify();
     }

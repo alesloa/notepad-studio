@@ -84,7 +84,7 @@ pub(super) fn render(
         CompareResult::OnlyInB,
         CompareResult::InBoth,
     ] {
-        let label = target_label(target);
+        let label = crate::i18n::tr(target_label(target));
         let selected = active_target == target;
         let dot_color = if selected { theme.checkbox_fill } else { theme.bg };
         let weak_click = weak.clone();

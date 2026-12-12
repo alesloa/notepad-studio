@@ -6,17 +6,15 @@ use gpui::{
     SharedString, Styled, anchored, deferred, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 use crate::workspace::Workspace;
 
 fn delimiter_label(delim: u8) -> &'static str {
-    match delim {
-        b',' => "Comma (,)",
-        b';' => "Semicolon (;)",
-        b'\t' => "Tab",
-        b'|' => "Pipe (|)",
-        _ => "Comma (,)",
-    }
+    let label = DELIMITER_CHOICES.iter()
+        .find_map(|&(value, label)| (value == delim).then_some(label))
+        .unwrap_or("Comma (,)");
+    tr(label)
 }
 
 const DELIMITER_CHOICES: &[(u8, &str)] = &[
@@ -68,7 +66,7 @@ pub(crate) fn csv_format_bar(
         .cursor(CursorStyle::PointingHand)
         .text_color(rgb(text))
         .hover(|s| s.bg(rgb(hover_bg)))
-        .child(SharedString::from("+ Row"))
+        .child(SharedString::from(tr("+ Row")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             ws_add_row.update(cx, |w, cx| {
                 if !super::actions::commit_cell_edit(w, cx) { return; }
@@ -101,7 +99,7 @@ pub(crate) fn csv_format_bar(
         .cursor(CursorStyle::PointingHand)
         .text_color(rgb(text))
         .hover(|s| s.bg(rgb(hover_bg)))
-        .child(SharedString::from("+ Column"))
+        .child(SharedString::from(tr("+ Column")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             ws_add_col.update(cx, |w, cx| {
                 if !super::actions::commit_cell_edit(w, cx) { return; }
@@ -150,7 +148,7 @@ pub(crate) fn csv_format_bar(
                 .items_center()
                 .gap(px(2.))
                 .text_color(rgb(theme.disabled_text))
-                .child(SharedString::from("Delimiter:")),
+                .child(SharedString::from(tr("Delimiter:"))),
         )
         .child(delim_trigger)
         .child(separator(theme.toolbar_separator))
@@ -192,7 +190,7 @@ pub(crate) fn csv_delimiter_menu(
         .flex()
         .flex_col()
         .py(rems(4. / 16.))
-        .min_w(rems(160. / 16.))
+        .min_w(rems(190. / 16.))
         .bg(rgb(bg))
         .border_1()
         .border_color(rgb(border))
@@ -211,7 +209,7 @@ pub(crate) fn csv_delimiter_menu(
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(hover)).text_color(rgb(theme.bg)))
             .child(SharedString::from(if is_current { "✓" } else { " " }))
-            .child(SharedString::from(label))
+            .child(SharedString::from(tr(label)))
             .on_mouse_down(MouseButton::Left, move |_e, window, cx| {
                 row_ws.update(cx, |w, cx| {
                     w.hide_csv_delimiter_menu(cx);

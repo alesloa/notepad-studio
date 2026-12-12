@@ -1,6 +1,7 @@
 // MISC/md5/md5Dlgs.cpp:134-261 — chosen order, full paths, digest + basename.
 use std::{fmt::Write, fs::File, path::PathBuf, sync::atomic::{AtomicBool, AtomicU64, Ordering}};
 use crate::hash_tools::{self, Algorithm};
+use crate::i18n::{Language, tr_for};
 pub(super) const MAX_FILES: usize = 4096;
 pub(super) const MAX_METADATA: usize = 16 * 1024 * 1024;
 pub(super) struct ResultText { pub(super) paths: String, pub(super) hashes: String, pub(super) status: String }
@@ -10,7 +11,7 @@ fn append(output: &mut String, text: &str, used: &mut usize) -> Result<(), Strin
     output.try_reserve(text.len()).map_err(|_| "Not enough memory for hash file results".to_string())?;
     output.push_str(text); Ok(())
 }
-pub(super) fn prepare(paths: Vec<PathBuf>, algorithm: Algorithm, cancel: &AtomicBool, progress: &AtomicU64) -> Result<ResultText, String> {
+pub(super) fn prepare(paths: Vec<PathBuf>, algorithm: Algorithm, cancel: &AtomicBool, progress: &AtomicU64, language: Language) -> Result<ResultText, String> {
     if paths.len() > MAX_FILES { return Err("Choose at most 4,096 files to hash".into()); }
     let mut used = paths.len().checked_mul(std::mem::size_of::<PathBuf>()).ok_or("Too many file paths")?;
     for path in &paths {
@@ -49,7 +50,7 @@ pub(super) fn prepare(paths: Vec<PathBuf>, algorithm: Algorithm, cancel: &Atomic
                 if cancel.load(Ordering::Relaxed) { return Err("Hash cancelled; previous results retained".into()); }
                 let path: String = path.to_string_lossy().chars().take(512).collect();
                 let error: String = error.chars().take(512).collect();
-                let _ = write!(&mut output.status, "Could not hash {path}: {error}");
+                let _ = write!(&mut output.status, "{} {path}: {}", tr_for(language, "Could not hash"), tr_for(language, &error));
                 if output.hashes.is_empty() { return Err(output.status); }
                 return Ok(output);
             }

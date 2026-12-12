@@ -14,6 +14,7 @@ use gpui::{
     rgb, size,
 };
 
+use crate::i18n::{self, tr};
 use crate::run_command::{self, Platform, RunContext, RunHistory};
 use crate::text::utf16::{
     input_selection_range_utf16, slice_str_chars_utf16, str_byte_to_utf16, str_utf16_to_byte,
@@ -185,9 +186,9 @@ impl RunDialog {
                     let _ = workspace.update(cx, |workspace, cx| {
                         workspace.set_status(match warning {
                             Some(err) => {
-                                format!("Command launched; Run history could not be saved: {err}")
+                                i18n::format("Command launched; Run history could not be saved: {}", &[&tr(&err)])
                             }
-                            None => "Command launched.".into(),
+                            None => tr("Command launched.").into(),
                         });
                         cx.notify();
                     });
@@ -209,7 +210,7 @@ impl RunDialog {
     fn browse(&mut self, cx: &mut Context<Self>) {
         cx.spawn(async move |this, cx| {
             let file = rfd::AsyncFileDialog::new()
-                .set_title("The Program to Run")
+                .set_title(tr("The Program to Run"))
                 .pick_file()
                 .await;
             if let Some(file) = file {
@@ -401,7 +402,8 @@ impl Render for RunDialog {
         self.appearance = window.appearance();
         let theme = self.theme();
         if self.save_name.is_some() {
-            return self.render_saved_prompt(theme, cx).into_any_element();
+            let prompt = self.render_saved_prompt(theme, cx);
+            return crate::ui::window_frame::dialog(window, cx, theme, "Run...", true, prompt);
         }
         let button = |index: usize, label: &'static str, cx: &mut Context<Self>| {
             let focus = self.buttons.get(index).unwrap_or(&self.focus).clone();
@@ -416,7 +418,7 @@ impl Render for RunDialog {
                 .hover(|s| s.bg(rgb(theme.button_hover_bg)))
                 .focus(|s| s.border_color(rgb(theme.text)))
                 .cursor(gpui::CursorStyle::PointingHand)
-                .child(label)
+                .child(tr(label))
                 .on_click(cx.listener(move |this, _, window, cx| this.button(index, window, cx)))
         };
         let mut root = div()
@@ -443,7 +445,7 @@ impl Render for RunDialog {
                     .p(rems(0.6))
                     .border_1()
                     .border_color(rgb(theme.group_box_border))
-                    .child("The Program to Run")
+                    .child(tr("The Program to Run"))
                     .child(
                         div()
                             .flex()
@@ -498,7 +500,7 @@ impl Render for RunDialog {
                 );
             }
             if self.history.commands.is_empty() {
-                list = list.child("No recent commands");
+                list = list.child(tr("No recent commands"));
             }
             root = root.child(list);
         }
@@ -531,12 +533,12 @@ impl Render for RunDialog {
         if !self.history.saved.is_empty() {
             root = root.child(self.render_saved_list(theme, cx));
         }
-        root.child(
+        let root = root.child(
             div()
                 .text_color(rgb(theme.disabled_text))
-                .child(SharedString::from(self.status.clone())),
-        )
-        .into_any_element()
+                .child(SharedString::from(tr(&self.status).to_owned())),
+        );
+        crate::ui::window_frame::dialog(window, cx, theme, "Run...", true, root)
     }
 }
 
@@ -667,7 +669,7 @@ pub(crate) fn open_or_focus(
                 is_resizable: true,
                 window_min_size: Some(size(px(480.), px(220.))),
                 titlebar: Some(TitlebarOptions {
-                    title: Some("Run...".into()),
+                    title: Some(tr("Run...").into()),
                     ..Default::default()
                 }),
                 ..Default::default()
@@ -700,7 +702,7 @@ pub(crate) fn open_or_focus(
                 })
             },
         )
-        .map_err(|err| format!("Could not open Run dialog: {err}"))?;
+        .map_err(|err| i18n::format("Could not open Run dialog: {}", &[&err]))?;
     OPEN_WINDOW.with(|cell| *cell.borrow_mut() = Some(handle));
     if let Ok(entity) = handle.entity(cx) {
         cx.observe_release(&entity, move |_, _| {

@@ -1,20 +1,31 @@
-// General panel — matches the user-supplied NPP screenshot. Localization
-// and Menu groups are omitted (no i18n, native menus across platforms).
-// Toolbar group ships only the Hide checkbox; NPP's icon-set radios and
-// colorization rows are skipped because Notepad Studio ships a single icon theme
-// with theme-driven coloring (no alternate sets to switch). Status Bar
-// Hide, Toolbar Hide, and the Tab Bar group are the implemented controls;
-// the few NPP Tab Bar options without Notepad Studio backing (Multi-line,
-// Vertical, Alternate icons) stay out of the dialog so we never ship
-// checkboxes that don't drive real behavior.
+// PowerEditor/src/WinControls/Preference/preference.rc:37–49 — General.
+// Keep the interface language above the visibility options. The native
+// names stay visible even when the user can't read the current language.
 
 use gpui::{IntoElement, ParentElement, Styled, WeakEntity, div, rems};
 
+use crate::i18n::{self, Language};
 use crate::settings;
 use crate::theme::Theme;
 
 use super::PreferencesDialog;
-use super::widgets::{npp_checkbox, render_group_box};
+use super::widgets::{literal_radio, npp_checkbox, render_group_box};
+
+fn save_status(saved: std::io::Result<()>) -> String {
+    match saved {
+        Ok(()) => "Saved".to_string(),
+        Err(error) => i18n::format("Save failed: {}", &[&error]),
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn language_save_status_preserves_the_disk_error() {
+    i18n::with_language(Language::PortugueseBrazil, || {
+        assert_eq!(save_status(Ok(())), "Saved");
+        assert_eq!(save_status(Err(std::io::Error::other("read-only"))), "Falha ao salvar: read-only");
+    });
+}
 
 pub(super) fn render(
     theme: &Theme,
@@ -22,6 +33,29 @@ pub(super) fn render(
     body: gpui::Div,
 ) -> gpui::AnyElement {
     let snap = settings::snapshot();
+
+    let language_options = Language::ALL
+        .into_iter()
+        .map(|language| {
+            let id = match language {
+                Language::English => "prefs-ui-en",
+                Language::Spanish => "prefs-ui-es",
+                Language::PortugueseBrazil => "prefs-ui-pt-br",
+            };
+            let weak = weak.clone();
+            literal_radio(theme, id, language.native_name(), snap.ui_language == language, move |cx| {
+                let mut next = settings::snapshot();
+                next.ui_language = language;
+                let saved = settings::try_replace_and_save(next);
+                i18n::apply(language, cx);
+                let _ = weak.update(cx, |this, cx| {
+                    this.last_action = Some(save_status(saved));
+                    cx.notify();
+                });
+            })
+        })
+        .collect();
+    let language_group = render_group_box(theme, "Interface language", language_options);
 
     // --- Status Bar group (left column) ---------------------------------
     let weak_status = weak.clone();
@@ -88,7 +122,9 @@ pub(super) fn render(
                 div()
                     .flex()
                     .flex_col()
+                    .min_w(rems(210. / 16.))
                     .gap(rems(1.))
+                    .child(language_group)
                     .child(status_bar_group)
                     .child(toolbar_group),
             )

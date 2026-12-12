@@ -178,7 +178,7 @@ impl Workspace {
             .clone()
             .or_else(|| crate::settings::resolve_starting_dir(None));
         cx.spawn_in(window, async move |this, cx| {
-            let mut dialog = rfd::AsyncFileDialog::new().set_title("Find in Folder");
+            let mut dialog = rfd::AsyncFileDialog::new().set_title(crate::i18n::tr("Find in Folder"));
             if let Some(dir) = starting {
                 dialog = dialog.set_directory(dir);
             }

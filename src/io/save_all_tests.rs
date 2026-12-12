@@ -449,8 +449,22 @@ fn save_all_actual_read_only_and_loading_untitled_skip_picker_and_continue() {
 
 #[test]
 fn save_all_native_confirmation_close_is_distinct_from_always_yes_button() {
-    use super::save_all::{Decision, decision};
+    use super::save_all::Decision;
+    let decision = |result| super::save_all::decision(result, "Yes", "Always Yes");
     use rfd::MessageDialogResult as Result;
+    for language in crate::i18n::Language::ALL {
+        let tr = |key: &'static str| crate::i18n::tr_for(language, key);
+        let (yes, always, no) = (tr("Yes"), tr("Always Yes"), tr("No"));
+        let buttons = crate::i18n::with_language(language, || super::save_all::confirmation_buttons(yes, always));
+        let rfd::MessageButtons::YesNoCancelCustom(ok, extra, cancel) = buttons else { panic!("expected three buttons") };
+        assert_eq!(cancel, no);
+        let answer = |label: &str| super::save_all::decision(Result::Custom(label.into()), yes, always);
+        assert_eq!(answer(&ok), Decision::Yes);
+        assert_eq!(answer(&extra), Decision::AlwaysYes);
+        assert_eq!(answer(&cancel), Decision::No);
+        if always != "Always Yes" { assert_eq!(answer("Always Yes"), Decision::No); }
+        assert_eq!(super::save_all::decision(Result::Cancel, yes, always), Decision::No);
+    }
     assert_eq!(decision(Result::Yes), Decision::Yes);
     assert_eq!(decision(Result::Custom("Yes".into())), Decision::Yes);
     assert_eq!(decision(Result::Custom("Always Yes".into())), Decision::AlwaysYes);

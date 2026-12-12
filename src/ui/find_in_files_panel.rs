@@ -180,10 +180,10 @@ fn status_row(
     let (text, color) = if let Some(err) = &state.error {
         (err.clone(), theme.error)
     } else if state.searching {
-        ("Searching…".to_string(), theme.chrome_text)
+        (crate::i18n::tr("Searching…").to_string(), theme.chrome_text)
     } else {
         (
-            format!("Search results - ({total} hit{})", if total == 1 { "" } else { "s" }),
+            crate::i18n::format("Search results - ({})", &[&hit_count(total)]),
             theme.chrome_text,
         )
     };
@@ -251,7 +251,7 @@ fn results_list(
                     .py(px(8.))
                     .text_size(px(11.))
                     .text_color(rgb(theme.gutter_text))
-                    .child(placeholder),
+                    .child(crate::i18n::tr(placeholder)),
             );
         }
         return list;
@@ -295,7 +295,7 @@ fn results_list(
                 .py(px(6.))
                 .text_size(px(11.))
                 .text_color(rgb(theme.gutter_text))
-                .child("(truncated at 1000 — refine your search)"),
+                .child(crate::i18n::tr("(truncated at 1000 — refine your search)")),
         );
     }
 
@@ -331,10 +331,10 @@ fn results_summary_header(theme: &Theme, state: &FindInFilesState) -> impl IntoE
     // NPP's body summary — the docked title bar already shows the
     // `Search results - (N hits)` line, so we only need the second line
     // here: `Search "query" (N hits in M files of K searched) [Mode]`.
-    let summary = format!(
-        "Search {query_quoted} ({total} hit{} in {files_with_hits} file{} of {files_searched} searched) [{mode}]",
-        if total == 1 { "" } else { "s" },
-        if files_with_hits == 1 { "" } else { "s" },
+    let files = crate::i18n::format(if files_with_hits == 1 { "{} file" } else { "{} files" }, &[&files_with_hits]);
+    let summary = crate::i18n::format(
+        "Search {} ({} in {} of {} searched) [{}]",
+        &[&query_quoted, &hit_count(total), &files, &files_searched, &crate::i18n::tr(&mode)],
     );
     div()
         .px(px(8.))
@@ -344,8 +344,12 @@ fn results_summary_header(theme: &Theme, state: &FindInFilesState) -> impl IntoE
         .child(summary)
 }
 
+fn hit_count(hits: usize) -> String {
+    crate::i18n::format(if hits == 1 { "{} hit" } else { "{} hits" }, &[&hits])
+}
+
 fn file_group_header(theme: &Theme, label: &str, hits: usize) -> impl IntoElement {
-    let text = format!("{label} ({hits} hit{})", if hits == 1 { "" } else { "s" });
+    let text = format!("{label} ({})", hit_count(hits));
     div()
         .pl(px(12.))
         .pr(px(8.))
@@ -390,7 +394,7 @@ fn result_row(
             div()
                 .flex_shrink_0()
                 .text_color(rgb(theme.chrome_text))
-                .child("Line"),
+                .child(crate::i18n::tr("Line")),
         )
         .child(
             div()

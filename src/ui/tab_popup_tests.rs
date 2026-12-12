@@ -242,6 +242,36 @@ fn tab_popup_submenu_rows_resolve_reordered_targets_and_reject_stale_popups() {
 }
 
 #[test]
+fn translated_submenu_anchor_follows_the_painted_row_at_nondefault_zoom() {
+    use crate::i18n::{Language, with_language};
+
+    for language in [Language::Spanish, Language::PortugueseBrazil] {
+        with_language(language, || {
+            let _settings = override_for_test(Settings::default());
+            let directory = crate::persist::TempDir::new("translated-tab-popup");
+            let mut cx = TestAppContext::single();
+            let w = workspace(&mut cx, directory.path());
+            let state = w.read_with(&cx, |w, _| w.tab_context_menu.unwrap());
+            let flags = w.read_with(&cx, |w, _| flags_for(w, 1).unwrap());
+            let (_, visual) = cx.add_window_view(|window, _| {
+                window.set_rem_size(px(19.));
+                PaintedMenu { workspace: w.clone(), state, flags, panel: Panel::Backdrop }
+            });
+            visual.update(|window, _| window.activate_window());
+            visual.run_until_parked();
+            let row = visual.debug_bounds("tab-submenu-CopyToClipboard").expect("copy row");
+            visual.simulate_mouse_move(row.center(), None, gpui::Modifiers::none());
+            visual.update(|_, cx| {
+                let popup = w.read(cx).tab_context_menu.unwrap();
+                assert_eq!(popup.open_submenu, Some(TabSubmenu::CopyToClipboard));
+                assert_eq!(popup.submenu_anchor, row.top_right());
+            });
+            cx.quit();
+        });
+    }
+}
+
+#[test]
 fn tab_popup_old_hover_and_backdrop_callbacks_preserve_a_newer_popup() {
     for callback in 0..3 {
         let _settings = override_for_test(Settings::default());

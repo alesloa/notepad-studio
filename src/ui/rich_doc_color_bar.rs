@@ -81,7 +81,7 @@ pub(crate) fn rich_doc_color_bar(
             div()
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child("Color"),
+                .child(crate::i18n::tr("Color")),
         )
         .child(swatch_box(theme, new_color, "New"))
         .child(swatch_box(theme, was_color, "Was"))
@@ -137,7 +137,7 @@ pub(crate) fn rich_doc_color_bar(
         .text_size(rems(11. / 16.))
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
-        .child("More\u{2026}")
+        .child(crate::i18n::tr("More\u{2026}"))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             more_workspace.update(cx, |w, cx| w.toggle_rich_doc_more_colors(cx));
         });
@@ -166,7 +166,7 @@ pub(crate) fn rich_doc_color_bar(
         .text_size(rems(11. / 16.))
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
-        .child("Clear")
+        .child(crate::i18n::tr("Clear"))
         .on_mouse_down(MouseButton::Left, move |_e, window, cx| {
             clear_workspace.update(cx, |w, cx| {
                 w.rich_doc_color_clear(cx);
@@ -213,7 +213,7 @@ fn swatch_box(theme: &Theme, color: Option<u32>, label: &'static str) -> impl In
             div()
                 .text_size(rems(9. / 16.))
                 .text_color(rgb(theme.disabled_text))
-                .child(label),
+                .child(crate::i18n::tr(label)),
         )
         .child(
             div()

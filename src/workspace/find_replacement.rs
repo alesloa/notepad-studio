@@ -756,14 +756,11 @@ impl Workspace {
         }
         self.find_state.error = None;
         let status = if count == 0 {
-            "No matches to replace".to_string()
+            crate::i18n::tr("No matches to replace").to_string()
         } else if request.mode == Mode::AllOpened {
-            format!("Replaced {count} occurrences across {docs} documents")
+            crate::i18n::format("Replaced {} occurrences across {} documents", &[&count, &docs])
         } else {
-            format!(
-                "Replaced {count} occurrence{}",
-                if count == 1 { "" } else { "s" }
-            )
+            super::find::replacement_count(count)
         };
         self.find_state.status = Some(status.clone());
         // after_edit_flush clears the previous editor status. Do not replace

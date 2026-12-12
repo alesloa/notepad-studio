@@ -145,7 +145,7 @@ pub(super) fn quit_with_recovery(cx: &mut App) {
                 cx.spawn(async move |_| {
                     rfd::AsyncMessageDialog::new().set_level(rfd::MessageLevel::Error)
                         .set_title(crate::consts::APP_NAME)
-                        .set_description(format!("Exit cancelled: a workspace could not be checked for session recovery: {err}. Retry Exit."))
+                        .set_description(crate::i18n::format("Exit cancelled: a workspace could not be checked for session recovery: {}. Retry Exit.", &[&err]))
                         .show().await;
                 }).detach();
                 return;

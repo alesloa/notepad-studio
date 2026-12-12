@@ -60,6 +60,7 @@ use gpui::{
 
 use crate::consts::CARET_WIDTH_PX;
 use crate::style_model::style::{format_hex_rgb, parse_hex_rgb};
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::StyleConfiguratorDialog;
@@ -75,8 +76,8 @@ pub(super) enum PickerTarget {
 impl PickerTarget {
     pub(super) fn label(self) -> &'static str {
         match self {
-            PickerTarget::Foreground => "Foreground",
-            PickerTarget::Background => "Background",
+            PickerTarget::Foreground => tr("Foreground colour"),
+            PickerTarget::Background => tr("Background colour"),
         }
     }
 }
@@ -174,16 +175,16 @@ pub(super) fn render(
     let title = div()
         .text_color(rgb(theme.text))
         .text_size(rems(12. / 16.))
-        .child(SharedString::from(format!("{} colour", target.label())));
+        .child(SharedString::from(target.label()));
 
     let new_swatch_label = div()
         .text_color(rgb(theme.disabled_text))
         .text_size(rems(9.5 / 16.))
-        .child(SharedString::from("New"));
+        .child(SharedString::from(tr("New")));
     let was_swatch_label = div()
         .text_color(rgb(theme.disabled_text))
         .text_size(rems(9.5 / 16.))
-        .child(SharedString::from("Was"));
+        .child(SharedString::from(tr("Was")));
 
     let swatch_box = |fill: Option<u32>, theme: &Theme| {
         let mut node = div()
@@ -204,7 +205,7 @@ pub(super) fn render(
     let hex_label = div()
         .text_color(rgb(theme.text))
         .text_size(rems(11. / 16.))
-        .child(SharedString::from("Hex:"));
+        .child(SharedString::from(tr("Hex:")));
 
     // Custom Element wrapped in a div with `.id()` + `.track_focus()` —
     // track_focus is mandatory here (GPUI focus-handle caveat). The
@@ -520,7 +521,7 @@ where
         .text_size(rems(11.5 / 16.))
         .cursor(CursorStyle::PointingHand)
         .hover(move |s| s.bg(rgb(hover_bg)))
-        .child(SharedString::from(label))
+        .child(SharedString::from(tr(label)))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             handler(cx);
         })

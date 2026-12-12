@@ -1,0 +1,71 @@
+Add Prefix/Suffix	Añadir prefijo o sufijo	Adicionar prefixo ou sufixo
+Join/Merge Text	Combinar texto	Combinar texto
+Column Extractor	Extraer columnas	Extrair colunas
+Remove Duplicates	Eliminar duplicados	Remover duplicatas
+Remove Lines Containing	Eliminar líneas que contengan	Remover linhas que contêm
+Lists Comparison	Comparar listas	Comparar listas
+Reverse Lines	Invertir líneas	Inverter linhas
+Wrap each line.	Añade texto a cada línea.	Adiciona texto a cada linha.
+Row-merge columns.	Une columnas por fila.	Combina colunas por linha.
+Pick delimited cols.	Elige columnas delimitadas.	Seleciona colunas delimitadas.
+Drop dup lines.	Elimina líneas repetidas.	Remove linhas repetidas.
+Drop blank lines.	Elimina líneas en blanco.	Remove linhas em branco.
+Drop matching lines.	Elimina las coincidencias.	Remove linhas correspondentes.
+Diff/intersect lists.	Compara diferencias y coincidencias.	Compara diferenças e coincidências.
+Flip line order.	Invierte el orden de las líneas.	Inverte a ordem das linhas.
+No workspace — open Notepad Studio first.	Abre Notepad Studio para acceder a un espacio de trabajo.	Abra o Notepad Studio para acessar uma área de trabalho.
+Result applied to active tab. Cmd+Z to undo.	Resultado aplicado a la pestaña activa. Pulsa Cmd+Z para deshacer.	Resultado aplicado à aba ativa. Pressione Cmd+Z para desfazer.
+No active tab — opened result in a new tab.	No había una pestaña activa. El resultado se abrió en una nueva.	Não havia aba ativa. O resultado foi aberto em uma nova aba.
+Result copied to clipboard.	Resultado copiado al portapapeles.	Resultado copiado para a área de transferência.
+Skipped: a line ending in CR would join the LF-only line after it. Make the line endings match first (Edit > EOL Conversion).	Se omitió la operación porque una línea terminada en CR se uniría a la siguiente, que solo contiene LF. Unifica los finales de línea en Editar > Convertir finales de línea.	Operação ignorada porque uma linha terminada em CR se juntaria à próxima, que contém apenas LF. Uniformize os finais de linha em Editar > Converter finais de linha.
+Pick a tool. Paste or type your text, set the parameters, then Apply replaces the active tab.	Elige una herramienta, pega o escribe el texto y ajusta las opciones. Al pulsar Aplicar se reemplaza el contenido de la pestaña activa.	Escolha uma ferramenta, cole ou digite o texto e ajuste as opções. Ao clicar em Aplicar, você substitui o conteúdo da aba ativa.
+The active tab seeds the Input area on open. Apply replaces the active tab with the result — Cmd+Z undoes it. Use Copy to Clipboard to keep the original untouched.	Al abrir, el campo Entrada muestra el texto de la pestaña activa. Aplicar lo reemplaza con el resultado. Pulsa Cmd+Z para deshacer o usa Copiar al portapapeles para conservar el original.	Ao abrir, o campo Entrada mostra o texto da aba ativa. Aplicar substitui o texto pelo resultado. Pressione Cmd+Z para desfazer ou use Copiar para a área de transferência para manter o original.
+← Back	← Volver	← Voltar
+Apply: Only A	Aplicar solo A	Aplicar só A
+Apply: Only B	Aplicar solo B	Aplicar só B
+Apply: Both	Aplicar ambas	Aplicar ambas
+Only in A	Solo en A	Só em A
+Only in B	Solo en B	Só em B
+In Both	En ambas	Em ambas
+List A:	Lista A:	Lista A:
+List B:	Lista B:	Lista B:
+Compare List A against List B. Apply replaces the active tab with the chosen result. Cmd+Z to undo. No tab open ⇒ new tab.	Compara las listas A y B. Aplicar reemplaza el contenido de la pestaña activa con el resultado elegido. Pulsa Cmd+Z para deshacer. Si no hay pestañas, se abre una nueva.	Compare as listas A e B. Aplicar substitui o conteúdo da aba ativa pelo resultado escolhido. Pressione Cmd+Z para desfazer. Se não houver abas, uma nova será aberta.
+Default Apply target:	Resultado predeterminado:	Resultado padrão:
+Set semantics — duplicates within a list collapse. Lines come out in the order they first appear.	Cada línea se incluye una sola vez por lista, en el orden en que aparece por primera vez.	Cada linha aparece uma única vez por lista, na ordem da primeira ocorrência.
+Remove every line of the input that contains the pattern.	Elimina todas las líneas que contengan el patrón.	Remove todas as linhas que contêm o padrão.
+Pattern:	Patrón:	Padrão:
+Plain substring match — not a regular expression. Case-sensitive.	Busca texto literal y distingue mayúsculas y minúsculas. No admite expresiones regulares.	A busca usa texto literal e diferencia maiúsculas de minúsculas. Não aceita expressões regulares.
+Input:	Entrada:	Entrada:
+Input	Entrada	Entrada
+Add column	Añadir columna	Adicionar coluna
+Remove column	Quitar columna	Remover coluna
+Columns: {} (min {}, max {})	Columnas: {} (mín. {}, máx. {})	Colunas: {} (mín. {}, máx. {})
+Delim 1↔2:	Separador 1↔2:	Separador 1↔2:
+Delim 2↔3:	Separador 2↔3:	Separador 2↔3:
+Delim 3↔4:	Separador 3↔4:	Separador 3↔4:
+Column 1:	Columna 1:	Coluna 1:
+Column 2:	Columna 2:	Coluna 2:
+Column 3:	Columna 3:	Coluna 3:
+Column 4:	Columna 4:	Coluna 4:
+Row-wise merge of multiple columns. Type each column's lines below; shorter columns pad empty.	Combina varias columnas por fila. Escribe las líneas de cada columna. Las celdas que falten quedarán vacías.	Combine várias colunas por linha. Digite as linhas de cada coluna. As células que faltarem ficarão vazias.
+Line prefix:	Prefijo de línea:	Prefixo da linha:
+Delimiters between adjacent columns:	Separadores entre columnas contiguas:	Separadores entre colunas adjacentes:
+Shorter columns pad empty cells. Apply replaces the active tab with the merged result. Cmd+Z to undo. No tab open ⇒ new tab.	Las celdas que falten quedarán vacías. Aplicar reemplaza el contenido de la pestaña activa con el texto combinado. Pulsa Cmd+Z para deshacer. Si no hay pestañas, se abre una nueva.	As células que faltarem ficarão vazias. Aplicar substitui o conteúdo da aba ativa pelo texto combinado. Pressione Cmd+Z para desfazer. Se não houver abas, uma nova será aberta.
+Reverse the line order of the input.	Invierte el orden de las líneas del texto de entrada.	Inverte a ordem das linhas do texto de entrada.
+Lines come out in reverse order. Characters within a line are not reversed.	Las líneas se invierten y los caracteres de cada línea conservan su orden.	As linhas são invertidas e os caracteres de cada linha mantêm sua ordem.
+Remove duplicate lines from the input.	Elimina las líneas duplicadas del texto de entrada.	Remove as linhas duplicadas do texto de entrada.
+Keeps the first occurrence. Exact match: case-sensitive, whitespace-sensitive (no trim).	Conserva la primera aparición de cada línea. Compara mayúsculas, minúsculas y espacios, incluidos los de los extremos.	Mantém a primeira ocorrência de cada linha. Compara maiúsculas, minúsculas e espaços, inclusive os do início e do fim.
+Columns delimited by this text:	Separador de columnas:	Separador de colunas:
+What columns to extract:	Columnas que se extraerán:	Colunas a extrair:
+separated by commas	separadas por comas	separadas por vírgulas
+Extract specific columns from each line of the input. Out-of-range indices are silently skipped.	Extrae las columnas indicadas de cada línea. Se omiten las que no existen.	Extrai as colunas indicadas de cada linha. As colunas inexistentes são ignoradas.
+Empty delimiter or unparseable column list → output equals input.	Si el separador está vacío o la lista de columnas no es válida, el texto se conserva sin cambios.	Se o separador estiver vazio ou a lista de colunas for inválida, o texto não será alterado.
+Remove empty lines from the input.	Elimina las líneas vacías del texto de entrada.	Remove as linhas vazias do texto de entrada.
+Whitespace-only lines are also dropped (trim is applied for the empty check).	También se eliminan las líneas que solo contienen espacios en blanco.	As linhas que contêm apenas espaços em branco também são removidas.
+Prefix	Prefijo	Prefixo
+Suffix	Sufijo	Sufixo
+Wrap every line of the input below with the Prefix and/or Suffix above.	Añade el prefijo, el sufijo o ambos a cada línea del texto de entrada.	Adicione o prefixo, o sufixo ou ambos a cada linha do texto de entrada.
+Empty prefix or suffix is allowed. Blank lines are wrapped too.	Puedes dejar el prefijo o el sufijo vacío. También se modifican las líneas en blanco.	Você pode deixar o prefixo ou o sufixo vazio. As linhas em branco também são alteradas.
+Preview will appear here as you type. Apply to Tab writes the preview to the active tab.	La vista previa aparecerá aquí al escribir. Aplicar a la pestaña copia el resultado a la pestaña activa.	A prévia aparecerá aqui enquanto você digita. Aplicar à aba copia o resultado para a aba ativa.
+{} line	{} línea	{} linha
+{} lines	{} líneas	{} linhas

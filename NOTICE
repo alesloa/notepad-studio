@@ -37,6 +37,9 @@ Modifications made to the vendored sources (per Apache-2.0 section 4(b)):
         no-op. No GPL/AGPL code remains in the vendored tree.
 
   * crates/gpui:
+      - platform/linux/wayland/window.rs: use the advertised xdg_toplevel
+        capabilities for client-side window controls. Added a regression
+        test for empty and partial capability sets.
       - Removed the `reqwest_client` dev-dependency (a non-vendored Zed crate).
         gpui's test suite is not built when gpui is consumed as a path
         dependency, so this has no effect on the library build.

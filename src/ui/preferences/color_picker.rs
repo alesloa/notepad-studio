@@ -16,6 +16,7 @@ use gpui::{
     WeakEntity, Window, div, fill, point, prelude::*, px, rems, rgb, rgba, size,
 };
 
+use crate::i18n::tr;
 use crate::consts::CARET_WIDTH_PX;
 use crate::theme::Theme;
 
@@ -189,7 +190,7 @@ fn render_hex_row(theme: &Theme, weak: &WeakEntity<PreferencesDialog>) -> gpui::
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from("Apply"))
+        .child(SharedString::from(tr("Apply")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             let _ = weak_apply.update(cx, |this, cx| {
                 this.commit_picker_hex(cx);

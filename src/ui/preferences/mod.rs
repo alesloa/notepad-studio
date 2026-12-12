@@ -71,6 +71,7 @@ use gpui::{
 
 use crate::actions::{ViewZoomIn, ViewZoomOut, ViewZoomReset};
 use crate::consts::{ZOOM_DEFAULT, ZOOM_REM_BASE};
+use crate::i18n::{self, tr};
 use crate::settings::{
     self, AUTOCOMPLETION_FROM_CHARS_MAX, AUTOCOMPLETION_FROM_CHARS_MIN,
     BACKUP_PERIODIC_INTERVAL_MAX_MS, BACKUP_PERIODIC_INTERVAL_MIN_MS, CARET_BLINK_RATE_MAX_MS,
@@ -127,7 +128,7 @@ pub(super) enum Category {
 
 impl Category {
     fn label(self) -> &'static str {
-        match self {
+        tr(match self {
             Self::General => "General",
             Self::Editing1 => "Editing 1",
             Self::Editing2 => "Editing 2",
@@ -150,7 +151,7 @@ impl Category {
             Self::CloudLink => "Cloud & Link",
             Self::SearchEngine => "Search Engine",
             Self::Misc => "MISC.",
-        }
+        })
     }
 
     /// Stable id used to persist the active panel across reopens. Stays
@@ -886,9 +887,9 @@ impl PreferencesDialog {
                 let _ = ws.update(cx, |_w, _, cx| cx.notify());
             }
         }
-        self.last_action = Some(format!(
-            "Slot color set: #{:06X}",
-            color & 0x00FF_FFFF
+        self.last_action = Some(i18n::format(
+            "Slot color set: #{}",
+            &[&format_args!("{:06X}", color & 0x00FF_FFFF)],
         ));
         cx.notify();
     }
@@ -1145,6 +1146,7 @@ impl PreferencesDialog {
         let prior = settings::snapshot();
         Settings {
             tab_width,
+            ui_language: prior.ui_language,
             split_lines_edge_column: split_column,
             datetime_custom_format,
             preferences_sidebar_width: f32::from(self.sidebar_width)
@@ -2100,7 +2102,7 @@ pub(crate) fn open_or_focus(cx: &mut App) {
             // — the sidebar list scrolls when 22 categories overflow.
             window_min_size: Some(size(px(1000.), px(420.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Preferences".into()),
+                title: Some(tr("Preferences").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -2236,7 +2238,17 @@ impl Render for PreferencesDialog {
             .flex_1()
             .min_h(px(0.))
             .child(self.render_category_list(&theme, &entity))
-            .child(self.render_content_panel(&theme, &weak, cx));
+            .child(
+                // Long translations and zoomed controls must remain reachable.
+                // Each category keeps its own scroll position.
+                div()
+                    .id(("prefs-content", self.active_category as usize))
+                    .flex_1()
+                    .min_w(px(0.))
+                    .h_full()
+                    .overflow_scroll()
+                    .child(self.render_content_panel(&theme, &weak, cx)),
+            );
 
         let footer = self.render_footer(&theme, &entity);
 
@@ -2247,11 +2259,12 @@ impl Render for PreferencesDialog {
             .reset_dropdown
             .map(|state| reset_dropdown::render(&theme, &weak, state));
 
-        root.relative()
+        let root = root.relative()
             .child(body)
             .child(footer)
             .children(picker_overlay)
-            .children(reset_overlay)
+            .children(reset_overlay);
+        crate::ui::window_frame::dialog(window, cx, theme, "Preferences", true, root)
     }
 }
 
@@ -2336,8 +2349,6 @@ impl PreferencesDialog {
         _cx: &mut Context<Self>,
     ) -> gpui::AnyElement {
         let body = div()
-            .flex_1()
-            .h_full()
             .px(rems(20. / 16.))
             .py(rems(18. / 16.))
             .flex()
@@ -2384,10 +2395,7 @@ impl PreferencesDialog {
         theme: &Theme,
         _entity: &Entity<Self>,
     ) -> impl IntoElement {
-        let status = self
-            .last_action
-            .clone()
-            .unwrap_or_else(|| "Changes save automatically".to_string());
+        let status = tr(self.last_action.as_deref().unwrap_or("Changes save automatically"));
 
         let close = div()
             .id("prefs-close-btn")
@@ -2400,7 +2408,7 @@ impl PreferencesDialog {
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(theme.button_hover_bg)))
             .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-            .child("Close")
+            .child(tr("Close"))
             .on_mouse_down(MouseButton::Left, move |_e, window, _cx| {
                 close_current_window(window);
             });
@@ -2419,7 +2427,7 @@ impl PreferencesDialog {
                     .flex_1()
                     .text_size(rems(11. / 16.))
                     .text_color(rgb(theme.chrome_text))
-                    .child(SharedString::from(status)),
+                    .child(SharedString::from(status.to_owned())),
             )
             .child(close)
     }

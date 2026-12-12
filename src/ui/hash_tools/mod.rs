@@ -11,6 +11,7 @@ use gpui::{App, AppContext, Bounds, Context, Entity, EntityInputHandler, FocusHa
     WindowHandle, WindowKind, WindowOptions, div, prelude::*, px, rems, rgb, size};
 use ropey::Rope;
 use crate::{actions::*, clipboard_ownership, hash_tools::{self, Algorithm, TextMode}, theme::{Theme, ThemeMode}, workspace::Workspace};
+use crate::i18n::{self, tr};
 use input::{Data, Field, InputElement};
 use jobs::{Budget, Delivery};
 
@@ -342,7 +343,7 @@ impl Render for Dialog {
         let theme = self.theme(window); let focus = self.focus.clone();
         let fields: [FocusHandle; 3] = std::array::from_fn(|index| self.fields[index].focus.clone());
         let buttons = self.buttons.clone();
-        let field = |index, label, cx: &mut Context<Self>| div().flex().flex_col().flex_1().min_h_0().gap(rems(0.3)).child(label)
+        let field = |index, label: &'static str, cx: &mut Context<Self>| div().flex().flex_col().flex_1().min_h_0().gap(rems(0.3)).child(tr(label))
             .child(div().id(("hash-field", index)).debug_selector(move || format!("hash-field-{index}"))
                 .track_focus(&fields[index]).flex_1().min_h_0().border_1().border_color(rgb(theme.border)).bg(rgb(theme.bg))
                 .p(rems(0.3)).overflow_hidden().child(InputElement(cx.entity(), index)));
@@ -360,21 +361,26 @@ impl Render for Dialog {
             root = root.child(field(0, "Text to hash", cx))
                 .child(div().id("hash-per-line").debug_selector(|| "hash-per-line".into()).cursor(gpui::CursorStyle::PointingHand)
                     .track_focus(&buttons[0])
-                    .child(if self.per_line { "[x] Treat each line as a separate string" } else { "[ ] Treat each line as a separate string" })
+                    .child(format!("[{}] {}", if self.per_line { "x" } else { " " }, tr("Treat each line as a separate string")))
                     .on_click(cx.listener(|dialog, _, window, cx| dialog.control(0, window, cx))))
                 .child(field(1, "Hash", cx));
         } else {
-            root = root.child(button("hash-choose", format!("Choose files to generate {}...", self.algorithm.label()), true, 0)
+            root = root.child(button("hash-choose", i18n::format("Choose files to generate {}...", &[&self.algorithm.label()]), true, 0)
                 .on_click(cx.listener(|dialog, _, window, cx| dialog.control(0, window, cx))))
                 .child(field(1, "Files", cx)).child(field(2, "Hashes", cx));
         }
         let progress = self.pending.as_ref().map(|pending| pending.progress.load(Ordering::Relaxed))
             .or_else(|| self.copy_progress.as_ref().map(|progress| progress.load(Ordering::Relaxed)));
-        root.child(div().min_h(rems(1.2)).child(if let Some(bytes) = progress { format!("{}  ({bytes} bytes)", self.status) } else { self.status.clone() }))
-            .child(div().flex().justify_end().gap(rems(0.5))
-                .child(button("hash-copy", "Copy to Clipboard".into(), copy_enabled, 1).on_click(cx.listener(|dialog, _, window, cx| dialog.control(1, window, cx))))
-                .child(button("hash-cancel", "Cancel".into(), self.pending.is_some() || self.copy_cancel.is_some(), 2).on_click(cx.listener(|dialog, _, window, cx| dialog.control(2, window, cx))))
-                .child(button("hash-close", "Close".into(), true, 3).on_click(cx.listener(|dialog, _, window, cx| dialog.control(3, window, cx)))))
+        let status = tr(&self.status);
+        let root = root.child(div().min_h(rems(1.2)).child(if let Some(bytes) = progress { format!("{status}  ({bytes} bytes)") } else { status.to_owned() }))
+            .child(div().flex().flex_wrap().justify_end().gap(rems(0.5))
+                .child(button("hash-copy", tr("Copy to Clipboard").into(), copy_enabled, 1).on_click(cx.listener(|dialog, _, window, cx| dialog.control(1, window, cx))))
+                .child(button("hash-cancel", tr("Cancel").into(), self.pending.is_some() || self.copy_cancel.is_some(), 2).on_click(cx.listener(|dialog, _, window, cx| dialog.control(2, window, cx))))
+                .child(button("hash-close", tr("Close").into(), true, 3).on_click(cx.listener(|dialog, _, window, cx| dialog.control(3, window, cx)))));
+        let title = caption(self.algorithm, self.kind);
+        crate::i18n::sync_title(window, cx, &title);
+        crate::ui::window_frame::decorate(window, theme, &title, true, root,
+            cx.listener(|dialog, _, window, cx| dialog.close(window, cx)))
     }
 }
 impl Dialog {
@@ -385,7 +391,7 @@ impl Dialog {
         self.pending = Some(Pending { marker: marker.clone(), cancel: cancel.clone(), progress: Arc::new(AtomicU64::new(0)) });
         self.status = "Preparing hash paths; Cancel stops this operation".into();
         cx.spawn(async move |this, cx| {
-            let paths = rfd::AsyncFileDialog::new().set_title("Choose files to hash").pick_files().await;
+            let paths = rfd::AsyncFileDialog::new().set_title(tr("Choose files to hash")).pick_files().await;
             let Some(paths) = paths else { let _ = this.update(cx, |dialog, cx| { if dialog.pending.as_ref().is_some_and(|p| Arc::ptr_eq(&p.marker, &marker)) { dialog.pending = None; cx.notify(); } }); return; };
             let permit = cx.update(|cx| cx.default_global::<Budget>().reserve(files::MAX_METADATA)).ok();
             let Some(permit) = permit else {
@@ -423,7 +429,7 @@ impl Dialog {
             let mut delivery = Delivery::new((paths, permit), executor);
             if cancel.load(Ordering::Relaxed) { return; }
             if exceeds {
-                let answer = rfd::AsyncMessageDialog::new().set_title(crate::consts::APP_NAME).set_description("One or more files exceed 2 GiB. Continue hashing?")
+                let answer = rfd::AsyncMessageDialog::new().set_title(crate::consts::APP_NAME).set_description(tr("One or more files exceed 2 GiB. Continue hashing?"))
                     .set_buttons(rfd::MessageButtons::YesNo).show().await;
                 if !matches!(answer, rfd::MessageDialogResult::Yes) {
                     let _ = this.update(cx, |dialog, cx| { if dialog.opened && dialog.pending.as_ref().is_some_and(|p| Arc::ptr_eq(&p.marker, &marker)) { dialog.cancel(cx); } }); return;
@@ -447,8 +453,9 @@ impl Dialog {
         let marker = Arc::new(()); let cancel = Arc::new(AtomicBool::new(false)); let progress = Arc::new(AtomicU64::new(0));
         let pending = Pending { marker: marker.clone(), cancel: cancel.clone(), progress: progress.clone() };
         let algorithm = self.algorithm; let weak = cx.entity().downgrade(); let worker_executor = executor.clone();
+        let language = i18n::current();
         let result = jobs::run(cx, cancel.clone(), move || {
-            let _permit = permit; let result = files::prepare(paths, algorithm, &cancel, &progress)?;
+            let _permit = permit; let result = files::prepare(paths, algorithm, &cancel, &progress, language)?;
             let paths = Data::new(Rope::from_str(&result.paths), budget.reserve(Data::cost(result.paths.len())?)?, worker_executor.clone());
             let hashes = Data::new(Rope::from_str(&result.hashes), budget.reserve(Data::cost(result.hashes.len())?)?, worker_executor);
             Ok::<_, String>((paths, hashes, result.status))
@@ -472,7 +479,11 @@ fn slot(algorithm: Algorithm, kind: Kind) -> usize {
     algorithm * 2 + usize::from(kind == Kind::Files)
 }
 fn caption(algorithm: Algorithm, kind: Kind) -> String {
-    format!("Generate {} digest{}", algorithm.label(), if kind == Kind::Files { " from files" } else { "" })
+    let message = match kind {
+        Kind::Text => "Generate {} digest",
+        Kind::Files => "Generate {} digest from files",
+    };
+    i18n::format(message, &[&algorithm.label()])
 }
 pub(crate) fn open(algorithm: Algorithm, kind: Kind, cx: &mut App) {
     let index = slot(algorithm, kind);
@@ -484,7 +495,7 @@ pub(crate) fn open(algorithm: Algorithm, kind: Kind, cx: &mut App) {
     let (mode, zoom) = source.and_then(|handle| handle.read(cx).ok().map(|w| (w.theme_mode, w.zoom_level))).unwrap_or((ThemeMode::Dark, crate::consts::ZOOM_DEFAULT));
     let entity = if let Some((entity, _)) = existing { entity } else {
         let budget = cx.default_global::<Budget>().clone(); let executor = cx.background_executor().clone();
-        let empty = match Data::empty(&budget, &executor) { Ok(data) => data, Err(message) => { if let Some(source) = source { let _ = source.update(cx, |w, _, cx| { w.set_status(message); cx.notify(); }); } return; } };
+        let empty = match Data::empty(&budget, &executor) { Ok(data) => data, Err(message) => { if let Some(source) = source { let _ = source.update(cx, |w, _, cx| { w.set_status(tr(message)); cx.notify(); }); } return; } };
         cx.new(|cx| Dialog { algorithm, kind, fields: std::array::from_fn(|_| Field::new(empty.clone(), cx.focus_handle())), active: 0, per_line: false,
             focus: cx.focus_handle(), buttons: std::array::from_fn(|_| cx.focus_handle()),
             version: Arc::new(()), pending: None, copy_cancel: None, copy_progress: None, ready: false, opened: true, status: String::new(), mode })
@@ -501,6 +512,6 @@ pub(crate) fn open(algorithm: Algorithm, kind: Kind, cx: &mut App) {
     });
     match result {
         Ok(handle) => { if let Some(retained) = cx.default_global::<Dialogs>().0.get_mut(index) { *retained = Some(Retained { entity, window: Some(handle) }); } }
-        Err(error) => { if let Some(source) = source { let _ = source.update(cx, |w, _, cx| { w.set_status(format!("Could not open hash dialog: {error}")); cx.notify(); }); } }
+        Err(error) => { if let Some(source) = source { let _ = source.update(cx, |w, _, cx| { w.set_status(i18n::format("Could not open hash dialog: {}", &[&error])); cx.notify(); }); } }
     }
 }

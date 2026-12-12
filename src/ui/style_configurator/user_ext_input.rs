@@ -83,7 +83,7 @@ impl gpui::Element for UserExtInput {
         let is_empty = buffer.is_empty();
 
         let display_text = if is_empty {
-            PLACEHOLDER.to_string()
+            crate::i18n::tr(PLACEHOLDER).to_string()
         } else {
             buffer.clone()
         };

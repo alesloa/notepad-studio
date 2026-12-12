@@ -16,6 +16,7 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::tr;
 use crate::app::menus::rebuild_menus;
 use crate::settings;
 use crate::theme::Theme;
@@ -154,7 +155,7 @@ pub(super) fn render(
             .text_color(rgb(theme.chrome_text))
             .text_size(rems(11. / 16.))
             .child(SharedString::from(
-                "Range: 0–30. 0 disables the recent-files list.",
+                tr("Range: 0–30. 0 disables the recent-files list."),
             )),
     )
     .into_any_element()

@@ -12,6 +12,7 @@ use gpui::{
     prelude::*, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::theme::Theme;
 use crate::workspace::Workspace;
 
@@ -75,38 +76,33 @@ pub(crate) enum Entry {
 
 impl Entry {
     fn label(self, selection_count: usize) -> String {
-        match self {
-            Self::DeleteRow => {
-                if selection_count > 1 {
-                    format!("Delete {selection_count} Rows")
-                } else {
-                    "Delete Row".to_string()
-                }
+        let label = match self {
+            Self::DeleteRow if selection_count > 1 => {
+                return i18n::format("Delete {} Rows", &[&selection_count]);
             }
-            Self::DeleteColumn => {
-                if selection_count > 1 {
-                    format!("Delete {selection_count} Columns")
-                } else {
-                    "Delete Column".to_string()
-                }
+            Self::DeleteColumn if selection_count > 1 => {
+                return i18n::format("Delete {} Columns", &[&selection_count]);
             }
-            Self::InsertRowAbove => "Insert Row Above".to_string(),
-            Self::InsertRowBelow => "Insert Row Below".to_string(),
-            Self::InsertColumnLeft => "Insert Column Left".to_string(),
-            Self::InsertColumnRight => "Insert Column Right".to_string(),
-            Self::ClearContents => "Clear Contents".to_string(),
-            Self::Cut => "Cut".to_string(),
-            Self::Copy => "Copy".to_string(),
-            Self::Paste => "Paste".to_string(),
-            Self::SortAscending => "Sort Ascending".to_string(),
-            Self::SortDescending => "Sort Descending".to_string(),
-            Self::AutoFitColumn => "Auto-fit Column".to_string(),
-            Self::AutoFitAllColumns => "Auto-fit All Columns".to_string(),
-            Self::ClearFilter => "Clear Filter".to_string(),
-            Self::ClearAllFilters => "Clear All Filters".to_string(),
-            Self::ToggleFilterRow => "Toggle Filter Row".to_string(),
-            Self::Sep => String::new(),
-        }
+            Self::DeleteRow => "Delete Row",
+            Self::DeleteColumn => "Delete Column",
+            Self::InsertRowAbove => "Insert Row Above",
+            Self::InsertRowBelow => "Insert Row Below",
+            Self::InsertColumnLeft => "Insert Column Left",
+            Self::InsertColumnRight => "Insert Column Right",
+            Self::ClearContents => "Clear Contents",
+            Self::Cut => "Cut",
+            Self::Copy => "Copy",
+            Self::Paste => "Paste",
+            Self::SortAscending => "Sort Ascending",
+            Self::SortDescending => "Sort Descending",
+            Self::AutoFitColumn => "Auto-fit Column",
+            Self::AutoFitAllColumns => "Auto-fit All Columns",
+            Self::ClearFilter => "Clear Filter",
+            Self::ClearAllFilters => "Clear All Filters",
+            Self::ToggleFilterRow => "Toggle Filter Row",
+            Self::Sep => "",
+        };
+        tr(label).to_owned()
     }
 }
 
@@ -240,11 +236,8 @@ pub(crate) fn csv_context_menu(
             // Toggle Filter Row reflects current visibility — Excel/Sheets
             // both show a checkmark prefix to indicate the active state.
             Entry::ToggleFilterRow => {
-                if state.filters_visible {
-                    "✓ Filter Row".to_string()
-                } else {
-                    "  Filter Row".to_string()
-                }
+                let mark = if state.filters_visible { "✓" } else { " " };
+                format!("{mark} {}", tr("Filter Row"))
             }
             _ => entry.label(state.selection_count),
         };
@@ -254,6 +247,7 @@ pub(crate) fn csv_context_menu(
             .h(rems(22. / 16.))
             .px(rems(12. / 16.))
             .text_color(rgb(row_text))
+            .whitespace_nowrap()
             .child(label);
 
         if enabled {
@@ -312,4 +306,21 @@ impl CsvMenuAction {
     pub(crate) const CLEAR_FILTER: Self = Self::ClearFilter;
     pub(crate) const CLEAR_ALL_FILTERS: Self = Self::ClearAllFilters;
     pub(crate) const TOGGLE_FILTER_ROW: Self = Self::ToggleFilterRow;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn deletion_labels_preserve_the_selected_axis_and_count() {
+        i18n::with_language(i18n::Language::Spanish, || {
+            assert_eq!(Entry::DeleteColumn.label(1), "Eliminar columna");
+            assert_eq!(Entry::DeleteColumn.label(7), "Eliminar 7 columnas");
+        });
+        i18n::with_language(i18n::Language::PortugueseBrazil, || {
+            assert_eq!(Entry::DeleteRow.label(1), "Excluir linha");
+            assert_eq!(Entry::DeleteRow.label(7), "Excluir 7 linhas");
+        });
+    }
 }

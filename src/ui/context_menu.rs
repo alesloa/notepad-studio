@@ -134,7 +134,7 @@ pub(crate) fn context_menu(
             .h(rems(22. / 16.))
             .px(rems(12. / 16.))
             .text_color(rgb(row_text))
-            .child(entry.label());
+            .child(crate::i18n::tr(entry.label()));
 
         if enabled {
             row = row

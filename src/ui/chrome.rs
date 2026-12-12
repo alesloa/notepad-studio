@@ -74,7 +74,7 @@ pub(crate) fn status_bar(
                     .px(rems(6. / 16.))
                     .text_color(rgb(theme.toggle_active))
                     .debug_selector(|| "loading-cancel".into())
-                    .child("Cancel")
+                    .child(crate::i18n::tr("Cancel"))
                     .on_mouse_down(MouseButton::Left, move |_e, _window, _cx| {
                         cancel.store(true, Ordering::Relaxed);
                     }),
@@ -134,7 +134,7 @@ pub(crate) fn status_bar(
 
 /// Notepad++'s status-bar text for the typing mode.
 fn typing_mode_label(overtype: bool) -> &'static str {
-    if overtype { "OVR" } else { "INS" }
+    if overtype { crate::i18n::tr("OVR") } else { "INS" }
 }
 
 #[cfg(test)]

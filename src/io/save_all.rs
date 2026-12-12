@@ -57,7 +57,7 @@ pub(super) fn start(w: &mut Workspace, window: &mut Window, cx: &mut Context<Wor
             let proceed = this.update(cx, |w, cx| {
                 if w.window_closed { return false; }
                 if decision == Decision::No {
-                    w.set_status("Save All cancelled".to_string());
+                    w.set_status("Save All cancelled");
                     cx.notify();
                     return false;
                 }
@@ -115,10 +115,10 @@ pub(super) fn start(w: &mut Workspace, window: &mut Window, cx: &mut Context<Wor
         }
         let _ = this.update(cx, |w, cx| {
             if w.window_closed { return; }
-            let mut status = format!("Saved {} file(s)", progress.saved);
-            if progress.cancelled > 0 { status.push_str(&format!("; {} cancelled", progress.cancelled)); }
+            let mut status = crate::i18n::format("Saved {} file(s)", &[&progress.saved]);
+            if progress.cancelled > 0 { status.push_str(&crate::i18n::format("; {} cancelled", &[&progress.cancelled])); }
             if !progress.failures.is_empty() {
-                status.push_str(&format!("; {} failed: {}", progress.failures.len(), progress.failures.join("; ")));
+                status.push_str(&crate::i18n::format("; {} failed: {}", &[&progress.failures.len(), &progress.failures.join("; ")]));
             }
             w.set_status(status);
             w.save_session(cx);
@@ -160,6 +160,12 @@ fn prepare(w: &mut Workspace, target: &Target, cx: &mut Context<Workspace>) -> S
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Decision { Yes, No, AlwaysYes }
 
+// rfd's Zenity backend returns the third custom label when the question
+// is dismissed. Only an explicit press of the extra button may opt out.
+pub(super) fn confirmation_buttons(yes: &str, always: &str) -> rfd::MessageButtons {
+    rfd::MessageButtons::YesNoCancelCustom(yes.to_owned(), always.to_owned(), crate::i18n::tr("No").to_owned())
+}
+
 // Capture a caller-scoped test reply before the asynchronous dialog starts.
 #[cfg_attr(not(test), allow(clippy::manual_async_fn))]
 fn confirm(count: usize) -> impl std::future::Future<Output = Decision> {
@@ -171,20 +177,22 @@ fn confirm(count: usize) -> impl std::future::Future<Output = Decision> {
             reply.count.set(Some(count));
             return reply.receiver.await.unwrap_or(Decision::No);
         }
+        let yes = crate::i18n::tr("Yes");
+        let always = crate::i18n::tr("Always Yes");
         let result = rfd::AsyncMessageDialog::new()
             .set_level(rfd::MessageLevel::Info).set_title(APP_NAME)
-            .set_description(format!("Save {count} modified document(s)?\n\nChoose Always Yes to disable this confirmation. You can enable it again in Preferences."))
-            .set_buttons(rfd::MessageButtons::YesNoCancelCustom("Yes".to_string(), "No".to_string(), "Always Yes".to_string()))
+            .set_description(crate::i18n::format("Save {} modified document(s)?\n\nChoose Always Yes to disable this confirmation. You can enable it again in Preferences.", &[&count]))
+            .set_buttons(confirmation_buttons(yes, always))
             .show().await;
-        decision(result)
+        decision(result, yes, always)
     }
 }
 
-pub(super) fn decision(result: rfd::MessageDialogResult) -> Decision {
+pub(super) fn decision(result: rfd::MessageDialogResult, yes: &str, always: &str) -> Decision {
     match result {
         rfd::MessageDialogResult::Yes => Decision::Yes,
-        rfd::MessageDialogResult::Custom(label) if label == "Yes" => Decision::Yes,
-        rfd::MessageDialogResult::Custom(label) if label == "Always Yes" => Decision::AlwaysYes,
+        rfd::MessageDialogResult::Custom(label) if label == yes => Decision::Yes,
+        rfd::MessageDialogResult::Custom(label) if label == always => Decision::AlwaysYes,
         _ => Decision::No,
     }
 }

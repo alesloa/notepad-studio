@@ -150,7 +150,7 @@ impl Workspace {
             #[cfg(test)] if let Some(sink) = &self.reload.huge_prompt_sink { let _ = sink.send(size); return; }
             cx.spawn_in(window, async move |this, cx| {
                 let answer = rfd::AsyncMessageDialog::new().set_title(crate::consts::APP_NAME)
-                    .set_level(rfd::MessageLevel::Warning).set_description(format!("Reload a {} document? This may use substantial memory.", crate::io_stream::format_bytes(size)))
+                    .set_level(rfd::MessageLevel::Warning).set_description(crate::i18n::format("Reload a {} document? This may use substantial memory.", &[&crate::io_stream::format_bytes(size)]))
                     .set_buttons(rfd::MessageButtons::YesNo).show().await;
                 let _ = this.update_in(cx, |w, window, cx| {
                     if w.reload.pending.as_ref().is_none_or(|pending| pending.id != id) { return; }

@@ -3,12 +3,12 @@
 # GitHub Release.
 #
 # Targets:
-#   - macOS Apple Silicon (arm64)  -> macos-14 runner (native)
-#   - macOS Intel (x86_64)         -> macos-14 runner (cross-compiled)
+#   - macOS Apple Silicon (arm64)  -> macos-15 runner (native)
+#   - macOS Intel (x86_64)         -> macos-15 runner (cross-compiled)
 #   - Linux x86_64                 -> ubuntu-latest   (native)
 #   - Windows x86_64               -> windows-latest  (native)
 #
-# Both macOS arches build on macos-14: the Intel/macos-13 runners are scarce and
+# Both macOS arches build on macos-15: the Intel/macos-13 runners are scarce and
 # being retired, so the x86_64 artifact is cross-compiled on Apple Silicon via
 # `rustup target add x86_64-apple-darwin` (universal macOS SDK, no extra setup).
 #
@@ -40,7 +40,7 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # macOS — Apple Silicon (arm64) and Intel (x86_64). Same steps, same runner
-  # (macos-14); each entry targets its own triple, bundles the .app via
+  # (macos-15); each entry targets its own triple, bundles the .app via
   # cargo-bundle and zips it.
   # ---------------------------------------------------------------------------
   macos:
@@ -54,12 +54,12 @@ jobs:
             arch: arm64
           - target: x86_64-apple-darwin
             arch: x86_64
-    # Both architectures build on macos-14 (Apple Silicon): arm64 natively and
+    # Both architectures build on macos-15 (Apple Silicon): arm64 natively and
     # x86_64 via cross-compilation. The macos-13 (Intel) runners are scarce and
     # being retired — jobs queued there sit for 40+ minutes and never start.
-    # macos-14's Apple toolchain + rustup target the universal macOS SDK, so the
+    # macos-15's Apple toolchain + rustup target the universal macOS SDK, so the
     # x86_64 cross-build needs no extra setup beyond `rustup target add`.
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4

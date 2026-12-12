@@ -390,7 +390,8 @@ pub(crate) fn format_progress(p: &LoadProgress) -> String {
         0.0
     };
     format!(
-        "Loading {} / {} ({:.1}%)",
+        "{} {} / {} ({:.1}%)",
+        crate::i18n::tr("Loading"),
         format_bytes(p.bytes_read),
         format_bytes(p.total_bytes),
         pct
@@ -430,9 +431,7 @@ pub(crate) fn open_path_streaming(
             let result = rfd::AsyncMessageDialog::new()
                 .set_level(rfd::MessageLevel::Warning)
                 .set_title(APP_NAME)
-                .set_description(format!(
-                    "{display} is {total_human}. Open anyway?"
-                ))
+                .set_description(crate::i18n::format("{} is {}. Open anyway?", &[&display, &total_human]))
                 .set_buttons(rfd::MessageButtons::YesNo)
                 .show()
                 .await;
@@ -495,7 +494,7 @@ fn start_streaming(
             cancel: cancel.clone(),
         }),
         new_label: None,
-        new_label_is_custom: false,
+        new_label_is_custom: false, new_label_is_numbered: false,
         // No edits until the whole file is in: a restart replaces the rope,
         // and text typed into a half-read file would be lost or misplaced.
         read_only: true,
@@ -519,7 +518,7 @@ fn start_streaming(
         }
     }
 
-    workspace.set_status(format!("Loading {}…", path.display()));
+    workspace.set_status(format!("{} {}…", crate::i18n::tr("Loading"), path.display()));
     cx.notify();
 
     cx.spawn(async move |this, cx| {
@@ -725,7 +724,7 @@ pub(crate) fn finish_streaming(w: &mut Workspace, completion: StreamCompletion, 
     if lossy {
         w.set_status(crate::io::lossy_decode_status(&basename, encoding));
     } else {
-        w.set_status(format!("Opened {}", basename));
+        w.set_status(crate::i18n::format("Opened {}", &[&basename]));
     }
     w.request_syntax_refresh_for_tab(id, std::time::Duration::ZERO, cx);
     w.last_lines.clear();
@@ -783,6 +782,7 @@ fn abort_load(workspace: &mut Workspace, idx: usize, status: String) {
         tab.buffer.file_path = None;
         tab.buffer.new_label = Some(label);
         tab.buffer.new_label_is_custom = false;
+        tab.buffer.new_label_is_numbered = true;
         tab.buffer.read_only = false;
         tab.buffer.mark_saved();
     }

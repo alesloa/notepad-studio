@@ -522,6 +522,17 @@ fn automatic_title_name(entity: &Entity<Workspace>, visual: &mut VisualTestConte
         let label=buffer.display_short_name().to_string(); assert_eq!(buffer.title_bar_label(),label); label })
 }
 #[test]
+fn automatic_title_that_looks_numbered_keeps_its_original_text() {
+    with_automatic_title(|entity, visual| {
+        visual.update(|_, cx| entity.update(cx, |w, _| w.tabs[0].buffer.new_label_is_numbered = true));
+        crate::i18n::with_language(crate::i18n::Language::Spanish, || {
+            visual.update(|_, cx| assert_eq!(entity.read(cx).tabs[0].buffer.tab_caption().as_ref(), "nuevo 1"));
+            automatic_title_paste(visual, "new 42\r\nsecond line");
+            assert_eq!(automatic_title_name(entity, visual), "new 42");
+        });
+    });
+}
+#[test]
 fn automatic_title_first_physical_empty_line_keeps_generated_label() {
     for eol in ["\r\n","\n","\r"] { with_automatic_title(|entity,visual| {
         automatic_title_paste(visual,&format!("{eol}later line"));

@@ -12,6 +12,7 @@ use gpui::{
 };
 
 use crate::consts::CARET_WIDTH_PX;
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::{FieldId, PreferencesDialog, SIDEBAR_MIN_WIDTH_PX, SidebarDrag};
@@ -92,7 +93,18 @@ fn byte_for_x(text: &str, x: Pixels, window: &mut Window) -> usize {
 /// `on_toggle` receives the new checked value plus the App context, so the
 /// callback can both mutate settings and nudge workspaces. Caller supplies
 /// a stable element id for hover/active styling.
-pub(super) fn npp_checkbox<F>(
+pub(super) fn npp_checkbox(
+    theme: &Theme,
+    id: &'static str,
+    label: &'static str,
+    checked: bool,
+    on_toggle: impl Fn(bool, &mut App) + 'static,
+) -> gpui::AnyElement {
+    literal_checkbox(theme, id, tr(label), checked, on_toggle)
+}
+
+/// Preserve language names as supplied, even when a name is also a command.
+pub(super) fn literal_checkbox<F>(
     theme: &Theme,
     id: &'static str,
     label: &'static str,
@@ -106,6 +118,7 @@ where
     let inner_size = rems(7. / 16.);
 
     let mark = div()
+        .flex_shrink_0()
         .w(box_size)
         .h(box_size)
         .border_1()
@@ -130,6 +143,7 @@ where
     // no longer fire the toggle.
     let click_target = div()
         .id(id)
+        .debug_selector(move || id.to_string())
         .flex()
         .flex_row()
         .items_center()
@@ -156,7 +170,18 @@ where
 /// a `bool` "this is the chosen option" — caller is responsible for ensuring
 /// only one radio in a group is `selected = true`. `on_select` fires when
 /// the user clicks an unselected radio.
-pub(super) fn npp_radio<F>(
+pub(super) fn npp_radio(
+    theme: &Theme,
+    id: &'static str,
+    label: &'static str,
+    selected: bool,
+    on_select: impl Fn(&mut App) + 'static,
+) -> gpui::AnyElement {
+    literal_radio(theme, id, tr(label), selected, on_select)
+}
+
+/// Preserve language names as supplied, even when a name is also a command.
+pub(super) fn literal_radio<F>(
     theme: &Theme,
     id: &'static str,
     label: &'static str,
@@ -175,6 +200,7 @@ where
     let inner_radius = rems(7. / 32.);
 
     let mark = div()
+        .flex_shrink_0()
         .w(outer_size)
         .h(outer_size)
         .border_1()
@@ -201,6 +227,7 @@ where
     // selection.
     let click_target = div()
         .id(id)
+        .debug_selector(move || id.to_string())
         .flex()
         .flex_row()
         .items_center()
@@ -240,6 +267,7 @@ pub(super) fn npp_radio_disabled(
     let inner_radius = rems(7. / 32.);
 
     let mark = div()
+        .flex_shrink_0()
         .w(outer_size)
         .h(outer_size)
         .border_1()
@@ -272,7 +300,7 @@ pub(super) fn npp_radio_disabled(
             div()
                 .text_color(rgb(theme.disabled_text))
                 .text_size(rems(12. / 16.))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         );
 
     div().flex().flex_row().child(row).into_any_element()
@@ -291,6 +319,7 @@ pub(super) fn npp_checkbox_disabled(
     let inner_size = rems(7. / 16.);
 
     let mark = div()
+        .flex_shrink_0()
         .w(box_size)
         .h(box_size)
         .border_1()
@@ -318,7 +347,7 @@ pub(super) fn npp_checkbox_disabled(
             div()
                 .text_color(rgb(theme.disabled_text))
                 .text_size(rems(12. / 16.))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         );
 
     div().flex().flex_row().child(row).into_any_element()
@@ -338,7 +367,7 @@ pub(super) fn npp_button_disabled(
         .border_color(rgb(theme.disabled_text))
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.disabled_text))
-        .child(SharedString::from(label))
+        .child(SharedString::from(tr(label)))
         .into_any_element()
 }
 
@@ -366,7 +395,7 @@ where
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from(label))
+        .child(SharedString::from(tr(label)))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             on_click(cx);
             nudge_workspaces(cx);
@@ -396,6 +425,7 @@ where
     let swatch_size = rems(18. / 16.);
 
     let mut sw = div()
+        .flex_shrink_0()
         .w(swatch_size)
         .h(swatch_size)
         .bg(rgb(color))
@@ -415,7 +445,7 @@ where
     let label_div = div()
         .text_color(rgb(label_color))
         .text_size(rems(12. / 16.))
-        .child(SharedString::from(label));
+        .child(SharedString::from(tr(label)));
 
     if !enabled {
         let row = div()
@@ -494,7 +524,7 @@ pub(super) fn render_group_box(
         .items_center()
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.chrome_text))
-        .child(SharedString::from(title));
+        .child(SharedString::from(tr(title)));
 
     div().relative().child(bordered).child(title_chip)
 }
@@ -585,7 +615,7 @@ pub(super) fn render_field(
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child("Reset")
+        .child(tr("Reset"))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             let _ = entity_for_reset.update(cx, |this, cx| {
                 this.reset_field(id, cx);
@@ -601,6 +631,17 @@ pub(super) fn render_field(
         .px(rems(6. / 16.))
         .child(input);
 
+    // Print places several fields in one row. Give those captions their
+    // natural width so longer text or a wider Reset button wraps as a unit.
+    let label_width = match id {
+        FieldId::PrintMarginLeftMm | FieldId::PrintMarginRightMm
+        | FieldId::PrintMarginTopMm | FieldId::PrintMarginBottomMm
+        | FieldId::PrintHeaderLeft | FieldId::PrintHeaderMiddle | FieldId::PrintHeaderRight
+        | FieldId::PrintFooterLeft | FieldId::PrintFooterMiddle | FieldId::PrintFooterRight
+        | FieldId::PrintHeaderFontName | FieldId::PrintHeaderFontSize
+        | FieldId::PrintFooterFontName | FieldId::PrintFooterFontSize => 0.,
+        _ => 170.,
+    };
     let mut row = div()
         .flex()
         .flex_row()
@@ -608,9 +649,9 @@ pub(super) fn render_field(
         .gap(rems(10. / 16.))
         .child(
             div()
-                .min_w(rems(170. / 16.))
+                .min_w(rems(label_width / 16.))
                 .text_color(rgb(theme.text))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         )
         .child(input_box);
     if id.numeric_bounds().is_some() {
@@ -661,7 +702,7 @@ pub(super) fn render_field_disabled(
         .border_color(rgb(theme.disabled_text))
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.disabled_text))
-        .child(SharedString::from("Reset"));
+        .child(SharedString::from(tr("Reset")));
 
     let mut row = div()
         .flex()
@@ -672,7 +713,7 @@ pub(super) fn render_field_disabled(
             div()
                 .min_w(rems(170. / 16.))
                 .text_color(rgb(theme.disabled_text))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         )
         .child(input_box);
     if id.numeric_bounds().is_some() {

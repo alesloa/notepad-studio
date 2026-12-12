@@ -27,7 +27,7 @@ async fn show_reload_confirmation(name: String) -> bool {
     let answer = rfd::AsyncMessageDialog::new()
         .set_level(rfd::MessageLevel::Warning)
         .set_title(crate::consts::APP_NAME)
-        .set_description(format!("Reload {name} and lose its unsaved changes?"))
+        .set_description(crate::i18n::format("Reload {} and lose its unsaved changes?", &[&name]))
         .set_buttons(rfd::MessageButtons::YesNo)
         .show()
         .await;

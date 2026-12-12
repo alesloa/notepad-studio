@@ -15,6 +15,7 @@ use gpui::{
     SharedString, Styled, div, prelude::*, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::StyleConfiguratorDialog;
@@ -59,7 +60,7 @@ fn section(theme: &Theme, label: &'static str, body: AnyElement) -> AnyElement {
     let header = div()
         .text_color(rgb(theme.text))
         .text_size(rems(11. / 16.))
-        .child(SharedString::from(label));
+        .child(SharedString::from(tr(label)));
 
     div()
         .flex()
@@ -92,6 +93,8 @@ fn language_listbox(
         let is_active = i == active;
         let entity_click = entity.clone();
         let row_id = SharedString::from(format!("style-cfg-lang-row-{i}"));
+        // Only the first entry belongs to the UI. The rest come from theme XML.
+        let name = if i == 0 { tr("Global Styles").to_owned() } else { name };
         let row = div()
             .id(row_id)
             .px(rems(6. / 16.))
@@ -142,7 +145,7 @@ fn style_listbox(
                 .py(rems(4. / 16.))
                 .text_color(rgb(theme.disabled_text))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from("(no styles)")),
+                .child(SharedString::from(tr("(no styles)"))),
         );
         return list.into_any_element();
     }
@@ -186,7 +189,7 @@ fn default_ext_row(theme: &Theme, dialog: &StyleConfiguratorDialog) -> AnyElemen
         .min_w(rems(80. / 16.))
         .text_color(rgb(theme.text))
         .text_size(rems(11. / 16.))
-        .child(SharedString::from("Default ext. :"));
+        .child(SharedString::from(tr("Default ext. :")));
 
     // Read-only; same look as the User-ext box but greyed text + no cursor.
     let value_box = div()
@@ -228,7 +231,7 @@ fn user_ext_row(
         .min_w(rems(80. / 16.))
         .text_color(rgb(theme.text))
         .text_size(rems(11. / 16.))
-        .child(SharedString::from("User ext. :"));
+        .child(SharedString::from(tr("User ext. :")));
 
     let input_box = div()
         .id("style-cfg-user-ext")

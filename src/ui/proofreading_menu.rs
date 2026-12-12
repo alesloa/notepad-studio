@@ -1,5 +1,6 @@
 use gpui::{CursorStyle, Div, Entity, MouseButton, SharedString, div, prelude::*, rems, rgb};
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 use crate::workspace::{Workspace, proofreading::CorrectionMenu};
 
@@ -27,7 +28,7 @@ pub(crate) fn append_rows(
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(theme.toggle_active)))
             .child(SharedString::from(if suggestion.is_empty() {
-                "Remove".to_string()
+                tr("Remove").to_string()
             } else { suggestion.clone() }))
             .on_mouse_down(MouseButton::Left, move |_, _, cx| {
                 cx.stop_propagation();
@@ -42,7 +43,7 @@ pub(crate) fn append_rows(
             .px(rems(12. / 16.)).py(rems(4. / 16.))
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(theme.toggle_active)))
-            .child("Add to Dictionary")
+            .child(tr("Add to Dictionary"))
             .on_mouse_down(MouseButton::Left, move |_, _, cx| {
                 cx.stop_propagation();
                 ws.update(cx, |w, cx| w.add_proofreading_word_to_dictionary(id, cx));
@@ -52,7 +53,7 @@ pub(crate) fn append_rows(
             .px(rems(12. / 16.)).py(rems(4. / 16.))
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(theme.toggle_active)))
-            .child("Ignore Word for This Session")
+            .child(tr("Ignore Word for This Session"))
             .on_mouse_down(MouseButton::Left, move |_, _, cx| {
                 cx.stop_propagation();
                 workspace.update(cx, |w, cx| w.ignore_proofreading_word(id, cx));

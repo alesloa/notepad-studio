@@ -5,12 +5,13 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::settings;
 use crate::syntax::LanguageId;
 use crate::theme::Theme;
 
 use super::PreferencesDialog;
-use super::widgets::{npp_checkbox, render_group_box};
+use super::widgets::{literal_checkbox, render_group_box};
 
 pub(super) fn render(
     theme: &Theme,
@@ -25,7 +26,7 @@ pub(super) fn render(
         let lang = *lang;
         let is_excluded = excluded.iter().any(|l| *l == lang);
         let weak_inner = weak.clone();
-        rows.push(npp_checkbox(
+        rows.push(literal_checkbox(
             theme,
             lang.pref_id(),
             lang.label(),
@@ -41,10 +42,9 @@ pub(super) fn render(
                         next.excluded_languages.retain(|l| *l != lang);
                     }
                     settings::replace_and_save(next);
-                    this.last_action = Some(format!(
-                        "{} {}",
-                        lang.label(),
-                        if checked { "excluded" } else { "included" }
+                    this.last_action = Some(i18n::format(
+                        if checked { "{} excluded" } else { "{} included" },
+                        &[&lang.label()],
                     ));
                     cx.notify();
                 });
@@ -60,8 +60,8 @@ pub(super) fn render(
                 .text_color(rgb(theme.chrome_text))
                 .text_size(rems(11. / 16.))
                 .child(SharedString::from(
-                    "Checked languages are skipped by the New Document default-language cycler. \
-The Language menu remains available for selecting a document language.",
+                    tr("Checked languages are skipped by the New Document default-language cycler. \
+The Language menu remains available for selecting a document language."),
                 )),
         )
         .into_any_element()

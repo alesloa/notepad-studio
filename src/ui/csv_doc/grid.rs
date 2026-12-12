@@ -16,6 +16,7 @@ use gpui::{
     Point, ScrollHandle, SharedString, Styled, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::theme::Theme;
 use crate::workspace::Workspace;
 
@@ -62,7 +63,7 @@ pub(crate) struct CsvGridSnapshot {
     pub(crate) find_current_match: Option<usize>,
     pub(crate) find_show_replace: bool,
     pub(crate) replace_input_handle: Option<FocusHandle>,
-    pub(crate) replace_summary: Option<String>,
+    pub(crate) replace_summary: Option<usize>,
     /// Whether the global filter row chevrons are visible. Cmd+Shift+L
     /// toggles this on the model.
     pub(crate) filters_visible: bool,
@@ -127,7 +128,7 @@ impl CsvGridSnapshot {
             find_current_match: model.find_current_match,
             find_show_replace: model.find_show_replace,
             replace_input_handle: model.replace_input_handle.clone(),
-            replace_summary: model.replace_summary.clone(),
+            replace_summary: model.replace_summary,
             filters_visible: model.filters_visible,
             filtered_cols: model
                 .col_filters
@@ -180,8 +181,8 @@ pub(crate) fn csv_preview_pane(
             .when_some(input_bridge, |pane, bridge| pane.child(bridge))
             .when_some(draft_strip, |pane, strip| pane.child(strip))
             .child(div().flex_grow().flex().flex_col().items_center().justify_center().gap(rems(1.))
-                .child(error).child(div().id("csv-grid-source-view").cursor(CursorStyle::PointingHand)
-                    .child("Source View").on_mouse_down(MouseButton::Left, move |_, window, cx| {
+                .child(tr(error)).child(div().id("csv-grid-source-view").cursor(CursorStyle::PointingHand)
+                    .child(tr("Source View")).on_mouse_down(MouseButton::Left, move |_, window, cx| {
                         source.update(cx, |w, cx| w.view_csv_source(&crate::actions::ViewCsvSource, window, cx));
                     }))).into_any_element();
     }
@@ -213,7 +214,7 @@ pub(crate) fn csv_preview_pane(
                     .items_center()
                     .justify_center()
                     .child(SharedString::from(
-                        "Empty CSV — add a column to get started.",
+                        tr("Empty CSV — add a column to get started."),
                     )),
             )
             .child(super::status_bar::csv_status_bar(theme, snapshot))
@@ -318,9 +319,9 @@ fn recovered_draft_strip(theme: &Theme, snapshot: &CsvGridSnapshot, workspace: E
     Some(div().id("csv-recovered-draft").debug_selector(|| "csv-recovered-draft".to_string()).flex().flex_col().flex_shrink_0().w_full()
         .text_color(rgb(theme.text)).text_size(rems(13. / 16.))
         .child(div().flex().items_center().justify_between().px(rems(0.5))
-            .child("Recovered cell draft — copy or edit the text before cancelling")
+            .child(tr("Recovered cell draft — copy or edit the text before cancelling"))
             .child(div().id("csv-cancel-recovered-draft").cursor(CursorStyle::PointingHand).px(rems(0.5))
-                .child("Cancel draft").on_mouse_down(MouseButton::Left, move |_, window, cx| {
+                .child(tr("Cancel draft")).on_mouse_down(MouseButton::Left, move |_, window, cx| {
                     cx.stop_propagation();
                     cancel.update(cx, |w, cx| {
                         super::actions::cancel_cell_edit(w, cx);
@@ -332,6 +333,15 @@ fn recovered_draft_strip(theme: &Theme, snapshot: &CsvGridSnapshot, workspace: E
         .child(div().h(rems(1.75)).w_full().child(cell_input_wrapper(theme, workspace.downgrade(), handle,
             usize::MAX, usize::MAX, px(0.), px(0.))))
         .into_any_element())
+}
+
+fn header_label(label: String, col: usize) -> SharedString {
+    // Actual headers are document data, even if they match a UI label.
+    if label.is_empty() {
+        i18n::format("Column {}", &[&col.saturating_add(1)]).into()
+    } else {
+        label.into()
+    }
 }
 
 fn render_header(
@@ -368,11 +378,7 @@ fn render_header(
         let ws_for_resize_right = workspace.clone();
         let ws_for_right = workspace.clone();
 
-        let label_display: SharedString = if label.is_empty() {
-            SharedString::from(format!("Column {}", col + 1))
-        } else {
-            SharedString::from(label)
-        };
+        let label_display = header_label(label, col);
 
         // Every path that sets `editing_cell` sets `cell_input` with it;
         // if they ever disagree the header shows its label.
@@ -1397,6 +1403,27 @@ fn row_drop_indicator(theme: &Theme, snap: &CsvGridSnapshot) -> Option<AnyElemen
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn translated_csv_placeholders_do_not_change_headers_or_cell_data() {
+        let source = "\u{feff}Copy,,Column 3\r\nCancel,Español,Português\r\n";
+        let mut model = CsvModel::empty(b',');
+        model.rebuild_from_source(source, 1);
+        for (language, placeholder) in [
+            (i18n::Language::Spanish, "Columna 2"),
+            (i18n::Language::PortugueseBrazil, "Coluna 2"),
+        ] {
+            i18n::with_language(language, || {
+                let snapshot = CsvGridSnapshot::from_model(&model);
+                let labels: Vec<_> = snapshot.headers.into_iter().enumerate()
+                    .map(|(col, value)| header_label(value, col).to_string())
+                    .collect();
+                assert_eq!(labels, ["Copy", placeholder, "Column 3"]);
+                assert_eq!(snapshot.cells[&0], ["Cancel", "Español", "Português"]);
+                assert_eq!(model.emit_source().as_deref(), Some(source));
+            });
+        }
+    }
 
     #[test]
     fn drop_logical_for_x_picks_column_under_drag_center() {

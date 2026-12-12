@@ -31,6 +31,7 @@ use gpui::{App, Menu, MenuItem};
 
 use crate::actions::*;
 use crate::app::window::open_editor_window;
+use crate::i18n::{self, Language};
 use crate::ui::menu_bar::mnemonic;
 use crate::workspace::Workspace;
 
@@ -65,10 +66,58 @@ fn build_menus(state: &MenuState, file_menu: Menu, macos: bool) -> Vec<Menu> {
         plugins::build(state),
         help::build(state),
     ]);
+    if i18n::current() != Language::English {
+        for menu in &mut menus {
+            localize_menu(menu);
+        }
+    }
     if macos {
         menus = menus.into_iter().map(strip_mnemonics).collect();
     }
     menus
+}
+
+/// Dynamic labels are data, even when a file or a saved command is called "Save".
+fn dynamic_payload(action: &dyn gpui::Action) -> bool {
+    let value = action.as_any();
+    value.is::<FileOpenRecent>()
+        || value.is::<MacroRunSaved>()
+        || value.is::<RunSavedCommand>()
+        || value.is::<PluginRunCommand>()
+}
+
+/// Translate the built-in labels before resolving Win32 access keys. The
+/// same tree feeds the native menu, the in-window bar and its keyboard logic.
+fn localize_menu(menu: &mut Menu) {
+    fn translate(name: &mut gpui::SharedString) {
+        let translated = i18n::tr(name);
+        if translated != name.as_ref() {
+            *name = translated.to_string().into();
+        }
+    }
+
+    // A plugin owns its submenu title and all its command labels. It may
+    // register zero commands. The built-in empty state uses PluginsOpenFolder.
+    if menu.items.is_empty()
+        || matches!(menu.items.first(), Some(MenuItem::Action { action, .. })
+            if action.as_any().is::<PluginRunCommand>())
+    {
+        return;
+    }
+    let syntax_menu = menu.name.as_ref() == "&Language";
+    translate(&mut menu.name);
+    for item in &mut menu.items {
+        match item {
+            MenuItem::Action { name, action, .. }
+                if !dynamic_payload(action.as_ref())
+                    && (!syntax_menu || action.as_any().is::<LanguageNormalText>()) =>
+            {
+                translate(name);
+            }
+            MenuItem::Submenu(sub) => localize_menu(sub),
+            _ => {}
+        }
+    }
 }
 
 /// Drop `&` access-key markers for a menu system that has none (macOS).
@@ -181,9 +230,9 @@ pub(crate) fn install_global_actions(cx: &mut App) {
             let result = rfd::AsyncMessageDialog::new()
                 .set_level(rfd::MessageLevel::Warning)
                 .set_title(crate::consts::APP_NAME)
-                .set_description(format!(
+                .set_description(i18n::format(
                     "Could not find {}.\nRemove from recent list?",
-                    path_for_async.display()
+                    &[&path_for_async.display()],
                 ))
                 .set_buttons(rfd::MessageButtons::YesNo)
                 .show()

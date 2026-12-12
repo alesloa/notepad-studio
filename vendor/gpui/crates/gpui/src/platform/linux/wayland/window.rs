@@ -746,28 +746,7 @@ impl WaylandWindowStatePtr {
                 }
             }
             xdg_toplevel::Event::WmCapabilities { capabilities } => {
-                let mut window_controls = WindowControls::default();
-
-                let states = extract_states::<xdg_toplevel::WmCapabilities>(&capabilities);
-
-                for state in states {
-                    match state {
-                        xdg_toplevel::WmCapabilities::Maximize => {
-                            window_controls.maximize = true;
-                        }
-                        xdg_toplevel::WmCapabilities::Minimize => {
-                            window_controls.minimize = true;
-                        }
-                        xdg_toplevel::WmCapabilities::Fullscreen => {
-                            window_controls.fullscreen = true;
-                        }
-                        xdg_toplevel::WmCapabilities::WindowMenu => {
-                            window_controls.window_menu = true;
-                        }
-                        _ => {}
-                    }
-                }
-
+                let window_controls = controls_from_capabilities(&capabilities);
                 let mut state = self.state.borrow_mut();
                 state.in_progress_window_controls = Some(window_controls);
                 false
@@ -1011,6 +990,40 @@ impl WaylandWindowStatePtr {
     pub fn primary_output_scale(&self) -> i32 {
         self.state.borrow_mut().primary_output_scale()
     }
+}
+
+// An advertised set replaces all previous capabilities. The permissive
+// default only applies until an event arrives (including pre-v5 servers).
+fn controls_from_capabilities(capabilities: &[u8]) -> WindowControls {
+    let mut controls = WindowControls {
+        maximize: false,
+        minimize: false,
+        fullscreen: false,
+        window_menu: false,
+    };
+    for capability in extract_states::<xdg_toplevel::WmCapabilities>(capabilities) {
+        match capability {
+            xdg_toplevel::WmCapabilities::Maximize => controls.maximize = true,
+            xdg_toplevel::WmCapabilities::Minimize => controls.minimize = true,
+            xdg_toplevel::WmCapabilities::Fullscreen => controls.fullscreen = true,
+            xdg_toplevel::WmCapabilities::WindowMenu => controls.window_menu = true,
+            _ => {}
+        }
+    }
+    controls
+}
+
+#[test]
+fn advertised_controls_replace_the_permissive_default() {
+    use xdg_toplevel::WmCapabilities;
+    let subset = [WmCapabilities::Minimize as u32, WmCapabilities::Fullscreen as u32, u32::MAX]
+        .map(u32::to_ne_bytes).concat();
+    assert_eq!(controls_from_capabilities(&subset), WindowControls {
+        maximize: false, minimize: true, fullscreen: true, window_menu: false,
+    });
+    assert_eq!(controls_from_capabilities(&[]), WindowControls {
+        maximize: false, minimize: false, fullscreen: false, window_menu: false,
+    });
 }
 
 fn extract_states<'a, S: TryFrom<u32> + 'a>(states: &'a [u8]) -> impl Iterator<Item = S> + 'a

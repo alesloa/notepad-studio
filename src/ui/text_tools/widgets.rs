@@ -20,6 +20,7 @@ use gpui::{
 
 use crate::consts::CARET_WIDTH_PX;
 use crate::edit_ops::util::floor_str_boundary;
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::{FieldId, MultiFieldId, TextToolsDialog};
@@ -47,7 +48,7 @@ where
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from(label))
+        .child(tr(label))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             on_click(cx);
         })
@@ -63,7 +64,7 @@ pub(super) fn npp_button_disabled(theme: &Theme, label: &'static str) -> gpui::A
         .border_color(rgb(theme.disabled_text))
         .text_size(rems(12. / 16.))
         .text_color(rgb(theme.disabled_text))
-        .child(SharedString::from(label))
+        .child(tr(label))
         .into_any_element()
 }
 
@@ -88,18 +89,29 @@ where
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from(label))
+        .child(tr(label))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             on_click(cx);
         })
         .into_any_element()
 }
 
+// Only built-in instructions and statuses come through here. The default
+// Undo shortcut follows EditUndo in src/shortcuts.rs on each platform.
+pub(super) fn guidance(source: &str) -> String {
+    let text = tr(source);
+    if cfg!(target_os = "macos") {
+        text.to_owned()
+    } else {
+        text.replace("Cmd+Z", "Ctrl+Z")
+    }
+}
+
 pub(super) fn label_text(theme: &Theme, text: &str) -> gpui::AnyElement {
     div()
         .text_color(rgb(theme.text))
         .text_size(rems(12. / 16.))
-        .child(SharedString::from(text.to_string()))
+        .child(SharedString::from(guidance(text)))
         .into_any_element()
 }
 
@@ -107,7 +119,7 @@ pub(super) fn caption_text(theme: &Theme, text: &str) -> gpui::AnyElement {
     div()
         .text_color(rgb(theme.chrome_text))
         .text_size(rems(11. / 16.))
-        .child(SharedString::from(text.to_string()))
+        .child(SharedString::from(guidance(text)))
         .into_any_element()
 }
 
@@ -117,7 +129,7 @@ pub(super) fn section_heading(theme: &Theme, text: &str) -> gpui::AnyElement {
         .text_color(rgb(theme.text))
         .text_size(rems(12. / 16.))
         .font_weight(gpui::FontWeight::SEMIBOLD)
-        .child(SharedString::from(text.to_string()))
+        .child(SharedString::from(guidance(text)))
         .into_any_element()
 }
 
@@ -156,7 +168,7 @@ pub(super) fn render_text_field(
                 .min_w(rems(110. / 16.))
                 .text_color(rgb(theme.text))
                 .text_size(rems(12. / 16.))
-                .child(SharedString::from(label)),
+                .child(tr(label)),
         )
         .child(input_box)
         .into_any_element()
@@ -172,7 +184,7 @@ pub(super) fn render_inline_text_field(
 ) -> gpui::AnyElement {
     let handle = dialog.focus_for(id);
     let focus_color = rgb(theme.checkbox_fill);
-    let label_text = label.trim_end_matches(':').to_string();
+    let label_text = tr(label).trim_end_matches(':');
     let mut input_box = div()
         .id(id.container_id())
         .track_focus(&handle)
@@ -219,7 +231,7 @@ pub(super) fn render_text_area(
 ) -> gpui::AnyElement {
     let handle = dialog.focus_for_multi(id);
     let focus_color = rgb(theme.checkbox_fill);
-    let label_text = label.trim_end_matches(':').to_string();
+    let label_text = tr(label).trim_end_matches(':');
     let editor = div()
         .id(MultiFieldId::container_id(id))
         .track_focus(&handle)

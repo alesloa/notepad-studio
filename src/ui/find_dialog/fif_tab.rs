@@ -69,7 +69,7 @@ pub(super) fn render(
             workspace.fif_query_focus.clone(),
             InputFocus::FifQuery,
             state.error.is_some(),
-            state.query.is_empty().then(|| "Search…".to_string()),
+            state.query.is_empty().then(|| crate::i18n::tr("Search…").to_string()),
         ),
     );
     let replace_row = labeled_row(
@@ -85,7 +85,7 @@ pub(super) fn render(
             state
                 .replacement
                 .is_empty()
-                .then(|| "(empty deletes match)".to_string()),
+                .then(|| crate::i18n::tr("(empty deletes match)").to_string()),
         ),
     );
     let filter_row = labeled_row(
@@ -193,7 +193,7 @@ pub(super) fn render(
         fif_directory_handle,
         InputFocus::FifDirectory,
         false,
-        Some("(pick a folder or type a path)".to_string()),
+        Some(crate::i18n::tr("(pick a folder or type a path)").to_string()),
     );
     let dir_row = labeled_row(
         theme,

@@ -139,6 +139,27 @@ fn step_target(
     }
 }
 
+pub(super) fn match_count(count: usize) -> String {
+    crate::i18n::format(if count == 1 { "{} match" } else { "{} matches" }, &[&count])
+}
+
+pub(super) fn replacement_count(count: usize) -> String {
+    crate::i18n::format(if count == 1 { "Replaced {} occurrence" } else { "Replaced {} occurrences" }, &[&count])
+}
+
+fn document_count(count: usize) -> String {
+    crate::i18n::format(if count == 1 { "{} document" } else { "{} documents" }, &[&count])
+}
+
+pub(super) fn current_matches(count: usize, truncated: bool) -> String {
+    if count == 0 {
+        return crate::i18n::tr("No matches in current document").to_owned();
+    }
+    let mut result = crate::i18n::format("{} in current document", &[&match_count(count)]);
+    if truncated { result.push(' '); result.push_str(crate::i18n::tr("(truncated)")); }
+    result
+}
+
 impl Workspace {
     /// Recompute `find_state.matches` from the current query + flags against
     /// the active buffer. Sets `error` on regex failure and clears `matches`.
@@ -160,7 +181,7 @@ impl Workspace {
                 self.find_state.matches.clear();
                 self.find_state.rich_doc_block_offsets = None;
                 self.find_state.current = None;
-                self.find_state.error = Some(format!("Invalid regex: {e}"));
+                self.find_state.error = Some(crate::i18n::format("Invalid regex: {}", &[&e]));
                 self.find_state.status = None;
                 return;
             }
@@ -1297,14 +1318,11 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         if self.find_state.query.is_empty() {
-            self.find_state.status = Some("Enter a query first".to_string());
+            self.find_state.status = Some(crate::i18n::tr("Enter a query first").to_string());
         } else {
             self.resync_matches();
             let n = self.find_state.matches.len();
-            self.find_state.status = Some(format!(
-                "{n} match{}",
-                if n == 1 { "" } else { "es" }
-            ));
+            self.find_state.status = Some(match_count(n));
         }
         cx.notify();
     }
@@ -1326,15 +1344,15 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         if self.directory_operations.busy() {
-            self.find_state.status = Some("A directory operation is in progress; finish or cancel it first".into());
+            self.find_state.status = Some(crate::i18n::tr("A directory operation is in progress; finish or cancel it first").into());
             cx.notify(); return;
         }
         if !self.cancel_rich_find_current() {
-            self.find_state.status = Some("Search cleanup is in progress; try again".into()); cx.notify(); return;
+            self.find_state.status = Some(crate::i18n::tr("Search cleanup is in progress; try again").into()); cx.notify(); return;
         }
         self.retire_find_scope_if_view_changed();
         if self.find_state.query.is_empty() {
-            self.find_state.status = Some("Enter a query first".to_string());
+            self.find_state.status = Some(crate::i18n::tr("Enter a query first").to_string());
             cx.notify();
             return;
         }
@@ -1401,15 +1419,7 @@ impl Workspace {
             self.find_state.extended,
         );
         self.find_in_files.last_search_files_searched = 1;
-        self.find_in_files.status = Some(if total == 0 {
-            "No matches in current document".to_string()
-        } else {
-            format!(
-                "{total} match{} in current document{}",
-                if total == 1 { "" } else { "es" },
-                if truncated { " (truncated)" } else { "" },
-            )
-        });
+        self.find_in_files.status = Some(current_matches(total, truncated));
         self.find_state.status = self.find_in_files.status.clone();
         self.find_in_files.open = true;
         cx.notify();
@@ -1485,7 +1495,7 @@ impl Workspace {
                 let clamped = idx.min(self.find_state.matches.len() - 1);
                 self.find_state.current = Some(clamped);
             }
-            self.find_state.status = Some("Replaced 1 occurrence".to_string());
+            self.find_state.status = Some(replacement_count(1));
             cx.notify();
             return;
         }
@@ -1511,7 +1521,7 @@ impl Workspace {
             let clamped = idx.min(self.find_state.matches.len() - 1);
             self.find_state.current = Some(clamped);
         }
-        self.find_state.status = Some("Replaced 1 occurrence".to_string());
+        self.find_state.status = Some(replacement_count(1));
         cx.notify();
     }
 
@@ -1588,10 +1598,7 @@ impl Workspace {
                 scope.end = (scope.end as isize + total_delta).max(scope.start as isize) as usize;
             }
             self.refresh_matches();
-            let status = format!(
-                "Replaced {count} occurrence{}",
-                if count == 1 { "" } else { "s" }
-            );
+            let status = replacement_count(count);
             self.find_state.status = Some(status.clone());
             self.set_status(status);
             cx.notify();
@@ -1619,10 +1626,7 @@ impl Workspace {
             scope.end = (scope.end as isize + total_delta).max(scope.start as isize) as usize;
         }
         self.refresh_matches();
-        let status = format!(
-            "Replaced {count} occurrence{}",
-            if count == 1 { "" } else { "s" }
-        );
+        let status = replacement_count(count);
         self.find_state.status = Some(status.clone());
         self.set_status(status);
         cx.notify();
@@ -1646,7 +1650,7 @@ impl Workspace {
                 Some(r)
             }
             Err(e) => {
-                self.find_state.error = Some(format!("Invalid regex: {e}"));
+                self.find_state.error = Some(crate::i18n::format("Invalid regex: {}", &[&e]));
                 self.find_state.status = None;
                 None
             }
@@ -1669,14 +1673,14 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         if self.directory_operations.busy() {
-            self.find_state.status = Some("A directory operation is in progress; finish or cancel it first".into());
+            self.find_state.status = Some(crate::i18n::tr("A directory operation is in progress; finish or cancel it first").into());
             cx.notify(); return;
         }
         if !self.cancel_rich_find_current() {
-            self.find_state.status = Some("Search cleanup is in progress; try again".into()); cx.notify(); return;
+            self.find_state.status = Some(crate::i18n::tr("Search cleanup is in progress; try again").into()); cx.notify(); return;
         }
         if self.find_state.query.is_empty() {
-            self.find_state.status = Some("Enter a query first".to_string());
+            self.find_state.status = Some(crate::i18n::tr("Enter a query first").to_string());
             cx.notify();
             return;
         }
@@ -1743,14 +1747,12 @@ impl Workspace {
         );
         self.find_in_files.last_search_files_searched = files_searched;
         self.find_in_files.status = Some(if total == 0 {
-            "No matches in any open document".to_string()
+            crate::i18n::tr("No matches in any open document").to_string()
         } else {
-            format!(
-                "{total} match{} across {docs_with_hits} document{}{}",
-                if total == 1 { "" } else { "es" },
-                if docs_with_hits == 1 { "" } else { "s" },
-                if truncated { " (truncated)" } else { "" },
-            )
+            let docs = document_count(docs_with_hits);
+            let mut result = crate::i18n::format("{} across {}", &[&match_count(total), &docs]);
+            if truncated { result.push(' '); result.push_str(crate::i18n::tr("(truncated)")); }
+            result
         });
         // Mirror the same status into the find-dialog chip area so the user
         // sees feedback even before glancing at the panel.
@@ -1776,7 +1778,7 @@ impl Workspace {
     ) {
         self.cancel_regex_replacement();
         if self.find_state.query.is_empty() {
-            self.find_state.status = Some("Enter a query first".to_string());
+            self.find_state.status = Some(crate::i18n::tr("Enter a query first").to_string());
             cx.notify();
             return;
         }
@@ -1800,9 +1802,10 @@ impl Workspace {
             cx.spawn_in(window, async move |this, cx| {
                 let confirm = rfd::AsyncMessageDialog::new()
                     .set_level(rfd::MessageLevel::Warning)
-                    .set_title("Replace All in All Opened")
-                    .set_description(format!(
-                        "Replace every match of\n  {query}\nwith\n  {replacement_preview}\nacross {doc_count} open document(s)?"
+                    .set_title(crate::i18n::tr("Replace All in All Opened"))
+                    .set_description(crate::i18n::format(
+                        "Replace every match of\n  {}\nwith\n  {}\nacross {} open document(s)?",
+                        &[&query, &replacement_preview, &doc_count],
                     ))
                     .set_buttons(rfd::MessageButtons::YesNo)
                     .show()
@@ -1814,7 +1817,7 @@ impl Workspace {
                             return;
                         }
                         w.cancel_regex_replacement();
-                        w.find_state.status = Some("Replace All in All Opened cancelled".to_string());
+                        w.find_state.status = Some(crate::i18n::tr("Replace All in All Opened cancelled").to_string());
                         cx.notify();
                     });
                     return;
@@ -1926,22 +1929,16 @@ impl Workspace {
 
         let status = if let Some(reason) = refusal {
             let prefix = if total_replacements == 0 {
-                "No document was changed".to_string()
+                crate::i18n::tr("No document was changed").to_string()
             } else {
-                format!("Replaced {total_replacements} occurrence{} across {docs_changed} document{}",
-                    if total_replacements == 1 { "" } else { "s" },
-                    if docs_changed == 1 { "" } else { "s" })
+                crate::i18n::format("{} across {}", &[&replacement_count(total_replacements), &document_count(docs_changed)])
             };
             format!("{prefix}; replacement refused in {refused_docs} document{}: {reason}",
                 if refused_docs == 1 { "" } else { "s" })
         } else if total_replacements == 0 {
-            "No matches in any open document".to_string()
+            crate::i18n::tr("No matches in any open document").to_string()
         } else {
-            format!(
-                "Replaced {total_replacements} occurrence{} across {docs_changed} document{}",
-                if total_replacements == 1 { "" } else { "s" },
-                if docs_changed == 1 { "" } else { "s" },
-            )
+            crate::i18n::format("{} across {}", &[&replacement_count(total_replacements), &document_count(docs_changed)])
         };
         self.find_state.status = Some(status.clone());
         self.set_status(status);
@@ -2105,7 +2102,7 @@ impl Workspace {
 
     pub(crate) fn mark_all(&mut self, _: &MarkAll, _w: &mut Window, cx: &mut Context<Self>) {
         if self.mark_state.query.is_empty() {
-            self.mark_state.status = Some("Enter a query first".to_string());
+            self.mark_state.status = Some(crate::i18n::tr("Enter a query first").to_string());
             self.mark_state.error = None;
             cx.notify();
             return;
@@ -2126,7 +2123,7 @@ impl Workspace {
             Err(e) => {
                 self.mark_state.marks.clear();
                 self.tabs[self.active].buffer.clear_marks();
-                self.mark_state.error = Some(format!("Invalid regex: {e}"));
+                self.mark_state.error = Some(crate::i18n::format("Invalid regex: {}", &[&e]));
                 self.mark_state.status = None;
                 cx.notify();
                 return;
@@ -2181,9 +2178,9 @@ impl Workspace {
         // tab. Buffer.marks is the source of truth — this is a UI cache.
         self.mark_state.marks = self.tabs[self.active].buffer.marks.clone();
         self.mark_state.error = None;
-        self.mark_state.status = Some(format!(
-            "Marked {count} occurrence{}",
-            if count == 1 { "" } else { "s" }
+        self.mark_state.status = Some(crate::i18n::format(
+            if count == 1 { "Marked {} occurrence" } else { "Marked {} occurrences" },
+            &[&count],
         ));
         if self.mark_state.bookmark_line {
             for line in bookmark_lines {
@@ -2213,9 +2210,9 @@ impl Workspace {
             .max(self.mark_state.marks.len());
         self.tabs[self.active].buffer.clear_marks();
         self.mark_state.marks.clear();
-        self.mark_state.status = Some(format!(
-            "Cleared {removed} mark{}",
-            if removed == 1 { "" } else { "s" }
+        self.mark_state.status = Some(crate::i18n::format(
+            if removed == 1 { "Cleared {} mark" } else { "Cleared {} marks" },
+            &[&removed],
         ));
         self.mark_state.error = None;
         cx.notify();
@@ -2230,7 +2227,7 @@ impl Workspace {
         // in sync; MarkState mirrors only on the next Mark All run).
         let ranges: Vec<Range<usize>> = self.tabs[self.active].buffer.marks.clone();
         if ranges.is_empty() {
-            self.mark_state.status = Some("No marks to copy".to_string());
+            self.mark_state.status = Some(crate::i18n::tr("No marks to copy").to_string());
             cx.notify();
             return;
         }
@@ -2242,9 +2239,9 @@ impl Workspace {
         }
         crate::clipboard_ownership::write_now(cx, ClipboardItem::new_string(out));
         let count = ranges.len();
-        self.mark_state.status = Some(format!(
-            "Copied {count} marked text{} to clipboard",
-            if count == 1 { "" } else { "s" }
+        self.mark_state.status = Some(crate::i18n::format(
+            if count == 1 { "Copied {} marked text to clipboard" } else { "Copied {} marked texts to clipboard" },
+            &[&count],
         ));
         cx.notify();
     }

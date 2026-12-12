@@ -20,6 +20,7 @@ use gpui::{
     point, prelude::*, px, rems, rgb, rgba, size,
 };
 
+use crate::i18n::tr;
 use crate::consts::CARET_WIDTH_PX;
 use crate::theme::Theme;
 
@@ -305,7 +306,7 @@ pub(super) fn render_block(
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.chrome_text))
         .child(SharedString::from(
-            "User-defined matched pairs — empty rows are ignored.",
+            tr("User-defined matched pairs — empty rows are ignored."),
         ));
 
     let mut rows = div().flex().flex_col().gap(rems(4. / 16.));
@@ -326,7 +327,7 @@ pub(super) fn render_block(
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from("＋ Add pair"))
+        .child(SharedString::from(tr("＋ Add pair")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             let _ = weak_add.update(cx, |this, cx| {
                 this.add_user_pair(cx);

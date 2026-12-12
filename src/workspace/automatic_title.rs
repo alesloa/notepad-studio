@@ -314,7 +314,10 @@ impl Workspace {
                         // labels kept by rows until their worker disposal.
                         for row in rows {
                             if let Some(name) = row.publish.take() {
-                                if let Some(tab) = w.tabs.get_mut(row.index) { tab.buffer.new_label = Some(name); }
+                                if let Some(tab) = w.tabs.get_mut(row.index) {
+                                    tab.buffer.new_label = Some(name);
+                                    tab.buffer.new_label_is_numbered = false;
+                                }
                                 #[cfg(test)] { changed += 1; }
                             }
                         }
@@ -418,7 +421,9 @@ impl Workspace {
         if conflict { return Ok(()); }
         let Some(tab) = self.tabs.get_mut(index) else { return Ok(()); };
         if tab.buffer.file_path.is_some() || tab.buffer.new_label_is_custom { return Ok(()); }
-        tab.buffer.new_label = Some(candidate.to_string()?.into()); self.automatic_title.context = Default::default(); Ok(())
+        tab.buffer.new_label = Some(candidate.to_string()?.into());
+        tab.buffer.new_label_is_numbered = false;
+        self.automatic_title.context = Default::default(); Ok(())
     }
     pub(crate) fn set_automatic_title_window(&mut self, window: &gpui::Window) { self.automatic_title.window = Some(window.window_handle()); }
     pub(crate) fn cancel_automatic_titles_for_recovery(&mut self, cx: &mut Context<Self>) {

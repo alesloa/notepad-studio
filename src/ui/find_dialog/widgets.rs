@@ -72,7 +72,7 @@ pub(super) fn group_box(
                 .bg(rgb(theme.bg))
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child(title),
+                .child(crate::i18n::tr(title)),
         );
     }
 
@@ -116,7 +116,7 @@ where
             div()
                 .text_size(rems(11.5 / 16.))
                 .text_color(rgb(label_color))
-                .child(label),
+                .child(crate::i18n::tr(label)),
         );
 
     #[cfg(test)]
@@ -205,7 +205,7 @@ where
             div()
                 .text_size(rems(11.5 / 16.))
                 .text_color(rgb(label_color))
-                .child(label),
+                .child(crate::i18n::tr(label)),
         );
     if enabled {
         // Hover-only — radios commit on release like real OS controls.
@@ -301,7 +301,7 @@ where
         .text_size(rems(11.5 / 16.))
         .text_color(rgb(fg))
         .cursor(cursor)
-        .child(label);
+        .child(crate::i18n::tr(label));
     #[cfg(test)]
     let node = node.debug_selector(|| format!("dialog-button-{label}"));
 
@@ -400,7 +400,7 @@ where
                 .w_full()
                 .text_center()
                 .line_height(rems(14. / 16.))
-                .child(label),
+                .child(crate::i18n::tr(label)),
         );
 
     #[cfg(test)]
@@ -635,7 +635,7 @@ fn history_dropdown(
         let ws = workspace_entity.clone();
         let entry_for_click = entry.clone();
         let label = if entry.is_empty() {
-            SharedString::from("(empty)")
+            SharedString::from(crate::i18n::tr("(empty)"))
         } else {
             SharedString::from(entry)
         };
@@ -783,11 +783,11 @@ pub(super) fn labeled_row(
         .gap(rems(8. / 16.))
         .child(
             div()
-                .w(rems(80. / 16.))
+                .w(rems(120. / 16.))
                 .flex_shrink_0()
                 .text_size(rems(11.5 / 16.))
                 .text_color(rgb(theme.text))
-                .child(label),
+                .child(crate::i18n::tr(label)),
         )
         .child(body)
 }

@@ -39,6 +39,7 @@ use gpui::{
 };
 use std::ops::Range;
 
+use crate::i18n::{self, tr};
 use crate::theme::{Theme, ThemeMode};
 use crate::workspace::Workspace;
 
@@ -274,17 +275,17 @@ impl StyleConfiguratorDialog {
         use crate::style_model::xml_save;
 
         let target = state::save_target(&self.state)
-            .ok_or_else(|| "active theme has no writable location".to_string())?;
+            .ok_or_else(|| tr("active theme has no writable location").to_string())?;
         if let Err(err) = paths::ensure_user_dirs() {
-            return Err(format!("failed to create user data directory: {err}"));
+            return Err(i18n::format("failed to create user data directory: {}", &[&err]));
         }
         if let Some(parent) = target.parent() {
             if let Err(err) = std::fs::create_dir_all(parent) {
-                return Err(format!("failed to create {parent:?}: {err}"));
+                return Err(i18n::format("failed to create {}: {}", &[&format_args!("{parent:?}"), &err]));
             }
         }
         if let Err(err) = xml_save::write_to(&target, &self.state.document) {
-            return Err(format!("write {target:?} failed: {err}"));
+            return Err(i18n::format("write {} failed: {}", &[&format_args!("{target:?}"), &err]));
         }
 
         // Snapshot becomes the post-save state; future Cancels revert here.
@@ -373,7 +374,7 @@ pub(crate) fn open_or_focus(cx: &mut App) {
             kind: WindowKind::Floating,
             is_resizable: false,
             titlebar: Some(TitlebarOptions {
-                title: Some("Style Configurator".into()),
+                title: Some(tr("Style Configurator").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -528,7 +529,7 @@ impl Render for StyleConfiguratorDialog {
         if let Some(panel) = theme_dropdown {
             root = root.child(panel);
         }
-        root
+        crate::ui::window_frame::dialog(window, cx, theme, "Style Configurator", false, root)
     }
 }
 

@@ -18,6 +18,7 @@ use gpui::{
     Styled, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::StyleConfiguratorDialog;
@@ -63,7 +64,7 @@ pub(super) fn name_combo_button(
         .and_then(|s| s.font_name.clone())
         .unwrap_or_default();
     let display = if label.is_empty() {
-        "(inherit)".to_string()
+        tr("(inherit)").to_string()
     } else {
         label
     };
@@ -108,7 +109,7 @@ pub(super) fn size_combo_button(
         .map(|n| n.to_string())
         .unwrap_or_default();
     let display = if label.is_empty() {
-        "(inherit)".to_string()
+        tr("(inherit)").to_string()
     } else {
         label
     };
@@ -280,7 +281,7 @@ pub(super) fn font_dropdown_panel(
         dropdown_row(
             theme,
             "style-cfg-font-row-inherit".into(),
-            "(inherit Default Style)".to_string(),
+            tr("(inherit Default Style)").to_string(),
             active_name.is_empty(),
             move |cx| {
                 let _ = entity_clear.update(cx, |this, cx| {
@@ -396,7 +397,7 @@ pub(super) fn size_dropdown_panel(
 
     for (idx, size) in FONT_SIZES.iter().enumerate() {
         let display = if size.is_empty() {
-            "(inherit)".to_string()
+            tr("(inherit)").to_string()
         } else {
             size.to_string()
         };

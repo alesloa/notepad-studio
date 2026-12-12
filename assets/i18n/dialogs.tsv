@@ -1,0 +1,185 @@
+Find what:	Buscar:	Localizar:
+Replace with:	Reemplazar por:	Substituir por:
+Filters:	Filtros:	Filtros:
+Directory:	Directorio:	Diretório:
+Search…	Buscar…	Pesquisar…
+(empty deletes match)	(en blanco elimina la coincidencia)	(em branco exclui a ocorrência)
+(pick a folder or type a path)	(elige una carpeta o escribe una ruta)	(escolha uma pasta ou digite um caminho)
+(empty)	(vacío)	(vazio)
+Backward direction	Hacia atrás	Para trás
+Wrap around	Continuar desde el otro extremo	Voltar ao início ao chegar ao fim
+Search Mode	Modo de búsqueda	Modo de pesquisa
+Normal	Normal	Normal
+Extended (\\n, \\r, \\t, \\0, \\x...)	Extendido (\\n, \\r, \\t, \\0, \\x...)	Estendido (\\n, \\r, \\t, \\0, \\x...)
+Regular expression	Expresión regular	Expressão regular
+. matches newline	. incluye saltos de línea	. inclui quebras de linha
+In selection	En selección	Na seleção
+Find All in All Opened Documents	Buscar en todos los documentos abiertos	Localizar em todos os documentos abertos
+Replace All	Reemplazar todo	Substituir tudo
+Replace All in All Opened Documents	Reemplazar en todos los documentos abiertos	Substituir em todos os documentos abertos
+Find All	Buscar todo	Localizar tudo
+Replace in Files	Reemplazar en archivos	Substituir em arquivos
+Replace in Projects	Reemplazar en proyectos	Substituir em projetos
+Follow current doc.	Seguir doc. actual	Seguir doc. atual
+In all sub-folders	Incluir subcarpetas	Incluir subpastas
+In hidden folders	Incluir carpetas ocultas	Incluir pastas ocultas
+Transparency	Transparencia	Transparência
+On losing focus	Al perder el foco	Ao perder o foco
+Always	Siempre	Sempre
+Project Panel 1	Panel de proyecto 1	Painel de projeto 1
+Project Panel 2	Panel de proyecto 2	Painel de projeto 2
+Project Panel 3	Panel de proyecto 3	Painel de projeto 3
+Mark All	Marcar todo	Marcar tudo
+Bookmark Line	Añadir marcador a la línea	Adicionar marcador à linha
+Purge for each search	Borrar marcas en cada búsqueda	Limpar marcas a cada pesquisa
+No matches	Sin coincidencias	Nenhuma ocorrência
+{} of {}	{} de {}	{} de {}
+Enter a query first	Escribe primero el texto que buscas	Digite primeiro o texto a localizar
+{} match	{} coincidencia	{} ocorrência
+{} matches	{} coincidencias	{} ocorrências
+Replaced {} occurrence	Se reemplazó {} coincidencia	{} ocorrência substituída
+Replaced {} occurrences	Se reemplazaron {} coincidencias	{} ocorrências substituídas
+No matches in current document	Sin coincidencias en este documento	Nenhuma ocorrência neste documento
+No matches in any open document	Sin coincidencias en los documentos abiertos	Nenhuma ocorrência nos documentos abertos
+{} in current document	{} en este documento	{} neste documento
+{} across {}	{} en {}	{} em {}
+{} document	{} documento	{} documento
+{} documents	{} documentos	{} documentos
+(truncated)	(resultado parcial)	(resultado parcial)
+Replace All in All Opened	Reemplazar en todos los abiertos	Substituir em todos os abertos
+Replace every match of\n  {}\nwith\n  {}\nacross {} open document(s)?	¿Reemplazar todas las coincidencias de\n  {}\npor\n  {}\nen los documentos abiertos ({})?	Substituir todas as ocorrências de\n  {}\npor\n  {}\nnos documentos abertos ({})?
+Find in Folder	Buscar en carpeta	Localizar na pasta
+Searching…	Buscando…	Pesquisando…
+Type a query and click Find All	Escribe el texto y pulsa Buscar todo	Digite o texto e clique em Localizar tudo
+Search results - ({})	Resultados de búsqueda - ({})	Resultados da pesquisa - ({})
+{} hit	{} coincidencia	{} ocorrência
+{} hits	{} coincidencias	{} ocorrências
+{} file	{} archivo	{} arquivo
+{} files	{} archivos	{} arquivos
+Search {} ({} in {} of {} searched) [{}]	Búsqueda de {} ({} en {} de {} examinados) [{}]	Pesquisa de {} ({} em {} de {} pesquisados) [{}]
+(truncated at 1000 — refine your search)	(límite de 1000 resultados, precisa la búsqueda)	(limite de 1000 resultados, refine a pesquisa)
+Line	Línea	Linha
+Go to line	Ir a la línea	Ir para a linha
+e.g. 42	p. ej. 42	ex. 42
+Run macro N times	Ejecutar macro N veces	Executar macro N vezes
+e.g. 50	p. ej. 50	ex. 50
+Save macro as	Guardar macro como	Salvar macro como
+Macro name	Nombre de la macro	Nome da macro
+Rename file	Cambiar nombre del archivo	Renomear arquivo
+New filename	Nuevo nombre de archivo	Novo nome do arquivo
+FOLDERS	CARPETAS	PASTAS
+No folders yet.	No hay carpetas.	Nenhuma pasta.
+File ▸ Open Folder as	Archivo ▸ Abrir carpeta	Arquivo ▸ Abrir pasta
+Workspace…	como espacio de trabajo…	como área de trabalho…
+Normal text file	Archivo de texto plano	Arquivo de texto simples
+length:	longitud:	tamanho:
+lines:	líneas:	linhas:
+Ln:	Lín:	Lin:
+Col:	Col:	Col:
+Pos:	Pos:	Pos:
+Sel:	Sel:	Sel:
+OVR	SOB	SOB
+new	nuevo	novo
+Loading	Cargando	Carregando
+Opened {}	Se abrió {}	Arquivo aberto – {}
+Saved {}	Se guardó {}	Arquivo salvo – {}
+Delete file	Eliminar archivo	Excluir arquivo
+Move this file to the {} and close its document?	¿Mover el archivo a la {} y cerrar el documento?	Mover o arquivo para a {} e fechar o documento?
+Trash	papelera	lixeira
+Recycle Bin	papelera de reciclaje	lixeira
+Unsaved changes in this document will be discarded.	Se perderán los cambios sin guardar de este documento.	As alterações não salvas neste documento serão descartadas.
+Reload {} and lose its unsaved changes?	¿Volver a cargar {} y perder los cambios sin guardar?	Recarregar {} e perder as alterações não salvas?
+{} has unsaved changes. Save before closing?	{} tiene cambios sin guardar. ¿Guardarlos antes de cerrar?	{} tem alterações não salvas. Salvar antes de fechar?
+Don't Save	No guardar	Não salvar
+OK	Aceptar	OK
+A lightweight cross-platform text editor inspired by Notepad++	Un editor de texto ligero y multiplataforma inspirado en Notepad++	Um editor de texto leve e multiplataforma inspirado no Notepad++
+Built with gpui by Zed Industries	Creado con gpui de Zed Industries	Desenvolvido com gpui da Zed Industries
+Version {}	Versión {}	Versão {}
+License: {}	Licencia: {}	Licença: {}
+Repo: {}	Repositorio: {}	Repositório: {}
+Paste with formatting?	¿Pegar con formato?	Colar com formatação?
+The clipboard contains formatted content from another app. Keep the original formatting (fonts, bold, links, lists) or paste as plain text and adopt this document's style?	El portapapeles contiene texto con formato de otra aplicación. ¿Quieres conservar las fuentes, negritas, enlaces y listas o pegar solo el texto con el estilo de este documento?	A área de transferência contém texto formatado de outro aplicativo. Manter fontes, negrito, links e listas ou colar como texto simples com o estilo deste documento?
+Keep Formatting	Conservar formato	Manter formatação
+Paste as Plain Text	Pegar sin formato	Colar sem formatação
+Hyperlink URL	URL del enlace	URL do link
+Unlink	Quitar enlace	Remover link
+Color	Color	Cor
+Was	Anterior	Anterior
+More…	Más…	Mais…
+Restored {} tab(s)	Pestañas restauradas – {}	Abas restauradas – {}
+Rust file	Archivo de Rust	Arquivo de Rust
+Python file	Archivo de Python	Arquivo de Python
+C source file	Archivo de C	Arquivo de C
+C# source file	Archivo de C#	Arquivo de C#
+JavaScript file	Archivo de JavaScript	Arquivo de JavaScript
+TypeScript file	Archivo de TypeScript	Arquivo de TypeScript
+TSX file	Archivo de TSX	Arquivo de TSX
+JSON file	Archivo de JSON	Arquivo de JSON
+Markdown file	Archivo de Markdown	Arquivo de Markdown
+Unix script file	Archivo de script Unix	Arquivo de script Unix
+Go source file	Archivo de Go	Arquivo de Go
+Java source file	Archivo de Java	Arquivo de Java
+Swift file	Archivo de Swift	Arquivo de Swift
+Ruby file	Archivo de Ruby	Arquivo de Ruby
+PHP Hypertext Preprocessor file	Archivo de PHP	Arquivo de PHP
+C++ source file	Archivo de C++	Arquivo de C++
+Lua source File	Archivo de Lua	Arquivo de Lua
+Hyper Text Markup Language file	Archivo de HTML	Arquivo de HTML
+Cascade Style Sheets File	Archivo de CSS	Arquivo de CSS
+SCSS file	Archivo de SCSS	Arquivo de SCSS
+YAML Ain't Markup Language	Archivo de YAML	Arquivo de YAML
+Tom's Obvious Minimal Language file	Archivo de TOML	Arquivo de TOML
+eXtensible Markup Language file	Archivo de XML	Arquivo de XML
+Structured Query Language file	Archivo de SQL	Arquivo de SQL
+Yes	Sí	Sim
+No	No	Não
+Always Yes	Siempre sí	Sempre sim
+Word Document (.docx)	Documento de Word (.docx)	Documento do Word (.docx)
+Save {} modified document(s)?\n\nChoose Always Yes to disable this confirmation. You can enable it again in Preferences.	¿Guardar los documentos modificados ({})?\n\nElige Siempre sí para omitir esta confirmación. Puedes volver a activarla en Preferencias.	Salvar os documentos modificados ({})?\n\nEscolha Sempre sim para desativar esta confirmação. Você pode reativá-la nas Preferências.
+Open the copy in Notepad Studio after saving?\n\nYes opens the copy. No keeps the original document active. Cancel stops saving the copy.	¿Abrir la copia en Notepad Studio después de guardarla?\n\nElige «Sí» para abrir la copia, «No» para mantener activo el documento original o «Cancelar» para no guardar la copia.	Abrir a cópia no Notepad Studio após salvar?\n\nEscolha “Sim” para abrir a cópia, “Não” para manter o documento original ativo ou “Cancelar” para não salvar a cópia.
+Saved {} file(s)	Archivos guardados – {}	Arquivos salvos – {}
+; {} cancelled	 · Cancelados – {}	 · Cancelados – {}
+; {} failed: {}	 · Errores ({}): {}	 · Falhas ({}): {}
+The file is already opened in {}.	El archivo ya está abierto en {}.	O arquivo já está aberto no {}.
+{} is {}. Open anyway?	{} ocupa {}. ¿Abrir de todos modos?	{} ocupa {}. Abrir mesmo assim?
+Reload a {} document? This may use substantial memory.	¿Volver a cargar un documento de {}? Puede consumir mucha memoria.	Recarregar um documento de {}? Isso pode consumir muita memória.
+Failed to open {}: {}	No se pudo abrir {}: {}	Falha ao abrir {}: {}
+Cannot open folder. Drop a file instead.	No se puede abrir la carpeta. Arrastra un archivo.	Não é possível abrir a pasta. Arraste um arquivo.
+Cannot open {} folders. Drop files instead.	No se pueden abrir {} carpetas. Arrastra archivos.	Não é possível abrir {} pastas. Arraste arquivos.
+Opened {} read-only: it has malformed {} data, shown as U+FFFD. Saving would replace those bytes; clear Read-Only to edit anyway.	Se abrió {} en modo de solo lectura. Los datos {} no válidos se muestran como U+FFFD. Si guardas, se reemplazarán esos bytes. Desactiva Solo lectura para editar.	{} foi aberto somente para leitura. Dados {} inválidos aparecem como U+FFFD. Salvar substituirá esses bytes. Desative Somente leitura para editar.
+Session recovery failed: {}. Recovery backups have been retained. Retry recovery? Choosing No exits without changing recovery backups.	Error al recuperar la sesión: {}. Se conservaron las copias de recuperación. ¿Volver a intentarlo? Si eliges «No», la aplicación se cerrará sin modificar las copias.	Falha ao recuperar a sessão: {}. As cópias de recuperação foram mantidas. Tentar novamente? Se você escolher “Não”, o aplicativo será fechado sem alterar as cópias.
+Exit cancelled: a workspace could not be checked for session recovery: {}. Retry Exit.	Salida cancelada. No se pudo comprobar la recuperación de un espacio de trabajo: {}. Intenta salir de nuevo.	Saída cancelada. Não foi possível verificar a recuperação de uma área de trabalho: {}. Tente sair novamente.
+Session recovery could not be saved: {}	No se pudo guardar la sesión para su recuperación: {}	Não foi possível salvar a sessão para recuperação: {}
+Session recovery failed: {}	Error al recuperar la sesión: {}	Falha ao recuperar a sessão: {}
+Replace every match of	Reemplazar todas las coincidencias de	Substituir todas as ocorrências de
+with	por	por
+in:	en:	em:
+This rewrites matching files on disk and cannot be undone from inside Notepad Studio.	Se modificarán los archivos con coincidencias en el disco. No se puede deshacer esta operación desde Notepad Studio.	Os arquivos com ocorrências serão regravados no disco. Não é possível desfazer essa operação no Notepad Studio.
+Directory search cancelled	Búsqueda en carpeta cancelada	Pesquisa na pasta cancelada
+Directory not found	No se encontró la carpeta	Pasta não encontrada
+Searching current document…	Buscando en este documento…	Pesquisando neste documento…
+Searching projects…	Buscando en proyectos…	Pesquisando em projetos…
+Confirming Replace in Files…	Confirmando el reemplazo en archivos…	Confirmando a substituição em arquivos…
+Confirming Replace in Projects…	Confirmando el reemplazo en proyectos…	Confirmando a substituição em projetos…
+{} in {}	{} en {}	{} em {}
+Invalid regex: {}	Expresión regular no válida: {}	Expressão regular inválida: {}
+No matches to replace	No hay coincidencias que reemplazar	Nenhuma ocorrência para substituir
+No document was changed	No se modificó ningún documento	Nenhum documento foi alterado
+Replace All in All Opened cancelled	Se canceló el reemplazo en todos los documentos abiertos	Substituição cancelada nos documentos abertos
+Marked {} occurrence	Se marcó {} coincidencia	{} ocorrência marcada
+Marked {} occurrences	Se marcaron {} coincidencias	{} ocorrências marcadas
+Cleared {} mark	Se borró {} marca	{} marca removida
+Cleared {} marks	Se borraron {} marcas	{} marcas removidas
+Copied {} marked text to clipboard	Se copió {} texto marcado al portapapeles	{} texto marcado copiado para a área de transferência
+Copied {} marked texts to clipboard	Se copiaron {} textos marcados al portapapeles	{} textos marcados copiados para a área de transferência
+No marks to copy	No hay marcas que copiar	Nenhuma marca para copiar
+A directory operation is in progress; finish or cancel it first	Hay una operación en curso en la carpeta. Termínala o cancélala primero	Há uma operação em andamento na pasta. Conclua ou cancele a operação primeiro
+Macro recorded ({} events)	Macro grabada ({} eventos)	Macro gravada ({} eventos)
+Played macro ({} events)	Macro ejecutada ({} eventos)	Macro executada ({} eventos)
+Ran macro {} times	La macro se ejecutó {} veces	Macro executada {} vezes
+Ran macro '{}'	Se ejecutó la macro «{}»	Macro “{}” executada
+Saved macro '{}'	Se guardó la macro «{}»	Macro “{}” salva
+Saved macro '{}' is missing	No se encontró la macro «{}»	Macro “{}” não encontrada
+Saved copy {}	Se guardó la copia {}	Cópia salva em {}
+Save a Copy As failed: {}	No se pudo guardar la copia: {}	Não foi possível salvar a cópia: {}
+Replaced {} occurrences across {} documents	Se reemplazaron {} coincidencias en {} documentos	{} ocorrências substituídas em {} documentos

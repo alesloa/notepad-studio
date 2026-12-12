@@ -23,6 +23,7 @@ use gpui::{
 };
 
 use crate::style_model::style::FontFlags;
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::colour_picker::{self, PickerTarget};
@@ -149,7 +150,7 @@ fn preview_strip(theme: &Theme, dialog: &StyleConfiguratorDialog) -> AnyElement 
 
 fn description_label(theme: &Theme, dialog: &StyleConfiguratorDialog) -> AnyElement {
     let lang_name = if dialog.state.selected_lang_idx == 0 {
-        "Global Styles".to_string()
+        tr("Global Styles").to_string()
     } else {
         dialog
             .state
@@ -161,7 +162,7 @@ fn description_label(theme: &Theme, dialog: &StyleConfiguratorDialog) -> AnyElem
         .state
         .current_style()
         .map(|s| s.name.clone())
-        .unwrap_or_else(|| "(no style)".to_string());
+        .unwrap_or_else(|| tr("(no style)").to_string());
 
     div()
         .text_color(rgb(theme.text))
@@ -299,7 +300,7 @@ where
                 .bg(rgb(theme.bg))
                 .text_color(rgb(theme.text))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from(title)),
+                .child(SharedString::from(tr(title))),
         )
         .into_any_element()
 }
@@ -315,7 +316,7 @@ fn labeled_row(theme: &Theme, label: &'static str, control: AnyElement) -> AnyEl
                 .min_w(rems(60. / 16.))
                 .text_color(rgb(theme.text))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         )
         .child(div().flex_1().child(control))
         .into_any_element()
@@ -337,7 +338,7 @@ fn swatch_row(
             theme.text
         }))
         .text_size(rems(11. / 16.))
-        .child(SharedString::from(label));
+        .child(SharedString::from(tr(label)));
 
     let swatch_id = match target {
         PickerTarget::Foreground => "style-cfg-swatch-fg",
@@ -479,7 +480,7 @@ fn checkbox(
             div()
                 .text_color(rgb(label_color))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         );
 
     if enabled {
@@ -668,7 +669,7 @@ fn override_checkbox(
             div()
                 .text_color(rgb(theme.text))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from(label)),
+                .child(SharedString::from(tr(label))),
         )
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             let _ = entity.update(cx, |this, cx| {

@@ -10,6 +10,17 @@ Notepad++, written in Rust on GPUI. Apache-2.0.
 
 v0.0.7 — current
 
+  Choose English, Español or Português (Brasil) in Settings → Preferences →
+  General → Interface language. Open menus and dialogs use the new language
+  without restarting, and your choice is saved for the next launch.
+
+  On Ubuntu and other Wayland desktops that leave window decorations to the
+  app, windows now have a draggable title bar, window controls and resize
+  handles. Desktops that draw their own window frames keep them.
+
+  Dismissing the Save All prompt on Linux now cancels the save and keeps
+  future confirmations enabled.
+
   When tabs no longer fit, the tab bar scrolls instead of running off the
   window. Arrows at its right end step through the hidden tabs, and the mouse
   wheel scrolls it. A newly active tab scrolls into view.

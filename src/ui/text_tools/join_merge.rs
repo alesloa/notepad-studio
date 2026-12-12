@@ -94,7 +94,9 @@ pub(super) fn render(
         npp_button_disabled(theme, "Remove column")
     };
 
-    let count_label = format!("Columns: {n} (min {MIN_COLUMNS}, max {MAX_COLUMNS})");
+    let count_label = crate::i18n::format(
+        "Columns: {} (min {}, max {})", &[&n, &MIN_COLUMNS, &MAX_COLUMNS],
+    );
 
     // Delimiter row — horizontal stack, only as many as needed.
     let mut delim_row = div().flex().flex_row().gap(rems(14. / 16.));

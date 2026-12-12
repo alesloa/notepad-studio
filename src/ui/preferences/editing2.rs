@@ -17,6 +17,7 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, EolDisplayMode, NpcDisplayMode};
 use crate::theme::Theme;
 
@@ -65,7 +66,7 @@ pub(super) fn render(
     );
     let ws_caveat = caveat(
         theme,
-        "View ▸ Show Symbol ▸ Show Whitespace is the live knob; this preference is the persisted default.",
+        "View ▸ Show Whitespace changes the current view. This preference sets the default.",
     );
     let ws_group = render_group_box(
         theme,
@@ -256,7 +257,7 @@ fn caveat(theme: &Theme, text: &'static str) -> gpui::AnyElement {
     div()
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.chrome_text))
-        .child(SharedString::from(text))
+        .child(SharedString::from(tr(text)))
         .into_any_element()
 }
 
@@ -274,10 +275,7 @@ fn eol_mode_radio(
             let mut next = settings::snapshot();
             next.eol_display_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!(
-                "EOL display: {} (paint pending)",
-                eol_label(target)
-            ));
+            this.last_action = Some(i18n::format("EOL display: {} (paint pending)", &[&tr(eol_label(target))]));
             cx.notify();
         });
     })
@@ -304,10 +302,7 @@ fn npc_mode_radio(
             let mut next = settings::snapshot();
             next.npc_display_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!(
-                "NPC mode: {} (paint pending)",
-                npc_label(target)
-            ));
+            this.last_action = Some(i18n::format("NPC mode: {} (paint pending)", &[&tr(npc_label(target))]));
             cx.notify();
         });
     })

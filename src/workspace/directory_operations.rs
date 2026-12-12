@@ -212,12 +212,14 @@ impl Snapshot {
         prompt.try_reserve_exact(requested).map_err(|_| "Cannot allocate directory confirmation".to_string())?;
         let initial_capacity = prompt.capacity();
         let mut allocated = self.retained; charge(&mut allocated, initial_capacity)?;
-        write!(&mut prompt, "Replace every match of\n  {}\nwith\n  {}\nin:\n", self.query.text, self.replacement)
+        writeln!(&mut prompt, "{}\n  {}\n{}\n  {}\n{}", crate::i18n::tr("Replace every match of"),
+            self.query.text, crate::i18n::tr("with"), self.replacement, crate::i18n::tr("in:"))
             .map_err(|_| "Cannot format directory confirmation".to_string())?;
         for path in &self.roots {
             writeln!(&mut prompt, "  {}", path.display()).map_err(|_| "Cannot format directory scope".to_string())?;
         }
-        prompt.push_str("\nThis rewrites matching files on disk and cannot be undone from inside Notepad Studio.");
+        prompt.push('\n');
+        prompt.push_str(crate::i18n::tr("This rewrites matching files on disk and cannot be undone from inside Notepad Studio."));
         charge(&mut allocated, prompt.capacity().saturating_sub(initial_capacity))?;
         Ok(prompt)
     }
@@ -297,11 +299,11 @@ impl Workspace {
             cancelled: cancelled.clone(), wake: Some(wake), task: None });
         self.find_in_files.searching = true;
         self.find_in_files.error = None;
-        self.find_in_files.status = Some(match (route, replace) {
+        self.find_in_files.status = Some(crate::i18n::tr(match (route, replace) {
             (Route::Files, true) => "Confirming Replace in Files…",
             (Route::Projects, true) => "Confirming Replace in Projects…",
             (Route::Files, false) => "Searching…", (Route::Projects, false) => "Searching projects…",
-        }.into());
+        }).into());
         if !replace {
             self.find_in_files.results.clear(); self.find_in_files.truncated = false;
             self.find_in_files.last_search_query = last_query.unwrap_or_default();
@@ -319,7 +321,7 @@ impl Workspace {
                 let confirmation = super::replace_lifecycle_audit_tests::confirmation(audit_confirmation, "", "", "");
                 #[cfg(not(test))]
                 let confirmation = rfd::AsyncMessageDialog::new().set_level(rfd::MessageLevel::Warning)
-                    .set_title(if route == Route::Files { "Replace in Files" } else { "Replace in Projects" })
+                    .set_title(crate::i18n::tr(if route == Route::Files { "Replace in Files" } else { "Replace in Projects" }))
                     .set_description(prompt.as_deref().unwrap_or_default())
                     .set_buttons(rfd::MessageButtons::YesNo).show();
                 futures::pin_mut!(confirmation);
@@ -409,7 +411,7 @@ impl Workspace {
                     }
                     WorkResult::Replace(Err(error)) => { w.find_in_files.error = Some(error); w.find_in_files.status = None; }
                     WorkResult::Search(outcome) => {
-                        if was_cancelled { w.find_in_files.status = Some("Directory search cancelled".into()); }
+                        if was_cancelled { w.find_in_files.status = Some(crate::i18n::tr("Directory search cancelled").into()); }
                         else if w.find_in_files.open { publish_search(w, outcome); }
                     }
                 }
@@ -500,12 +502,14 @@ fn publish_search(w: &mut Workspace, outcome: FindInFilesOutcome) {
             let count = results.len(); w.find_in_files.results = results;
             w.find_in_files.truncated = truncated; w.find_in_files.error = None;
             w.find_in_files.last_search_files_searched = searched_files;
-            w.find_in_files.status = Some(format!("{count} match{} in {searched_files} file{} · {elapsed_ms}ms{}",
-                if count == 1 { "" } else { "es" }, if searched_files == 1 { "" } else { "s" },
-                if truncated { " (truncated)" } else { "" }));
+            let files = crate::i18n::format(if searched_files == 1 { "{} file" } else { "{} files" }, &[&searched_files]);
+            let summary = crate::i18n::format("{} in {}", &[&super::find::match_count(count), &files]);
+            let mut status = format!("{summary} · {elapsed_ms}ms");
+            if truncated { status.push(' '); status.push_str(crate::i18n::tr("(truncated)")); }
+            w.find_in_files.status = Some(status);
         }
         FindInFilesOutcome::InvalidRegex(error) => { w.find_in_files.error = Some(error); w.find_in_files.status = None; }
-        FindInFilesOutcome::DirectoryMissing => { w.find_in_files.error = Some("Directory not found".into()); w.find_in_files.status = None; }
+        FindInFilesOutcome::DirectoryMissing => { w.find_in_files.error = Some(crate::i18n::tr("Directory not found").into()); w.find_in_files.status = None; }
     }
 }
 
@@ -592,7 +596,7 @@ mod tests {
         assert_eq!(std::fs::read(file).unwrap(), b"done\r\n");
         assert_eq!((report.files_changed, report.replacements, report.failures), (1, 1, 1));
         assert!(report.first_failure.as_deref().unwrap().contains(&missing.display().to_string()));
-        assert!(report.first_failure.as_deref().unwrap().contains("Directory not found"));
+        assert!(report.first_failure.as_deref().unwrap().contains(crate::i18n::tr("Directory not found")));
     }
 
     #[test] fn project_root_failure_before_success_is_reported() { root_failure_report(true); }
@@ -612,7 +616,7 @@ mod tests {
     fn files_missing_directory_keeps_the_direct_error() {
         let dir = tempfile::tempdir().unwrap();
         let mut snapshot = project_snapshot(vec![dir.path().join("missing")]); snapshot.route = Route::Files;
-        assert_eq!(replace_scope(&snapshot, &AtomicBool::new(false)).err().as_deref(), Some("Directory not found"));
+        assert_eq!(replace_scope(&snapshot, &AtomicBool::new(false)).err().as_deref(), Some(crate::i18n::tr("Directory not found")));
     }
 
     #[test]

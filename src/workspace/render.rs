@@ -40,6 +40,7 @@ impl Render for Workspace {
         let theme = self.theme();
         let prefs = crate::settings::snapshot();
         self.refresh_function_hint_for_frame(window, cx);
+        let captions = super::tabs::TabCaptions::new(&self.tabs);
         // Sync the OS title bar with the active tab's path (or "new N" label).
         // NPP format: `*<path or label> - Notepad Studio`, asterisk only when dirty.
         // `MISC. ▸ Show only filename in title bar` swaps the full-path body
@@ -47,8 +48,8 @@ impl Render for Workspace {
         {
             let active = &self.tabs[self.active];
             let prefix = if active.buffer.dirty { "*" } else { "" };
-            let body = if prefs.title_bar_filename_only {
-                active.buffer.display_short_name().to_string()
+            let body = if prefs.title_bar_filename_only || active.buffer.file_path.is_none() {
+                captions.label(active).to_string()
             } else {
                 active.buffer.title_bar_label()
             };
@@ -172,7 +173,7 @@ impl Render for Workspace {
             .tabs
             .iter()
             .map(|t| TabSummary {
-                name: t.buffer.display_short_name(),
+                name: captions.label(t),
                 dirty: t.buffer.dirty,
                 color: t.buffer.tab_color,
             })
@@ -183,7 +184,7 @@ impl Render for Workspace {
             cancel: p.cancel.clone(),
         }).or_else(|| self.reload_chip()).or_else(|| self.file_move_chip()).or_else(|| self.file_copy_chip()).or_else(|| self.automatic_title_chip());
 
-        div()
+        let body = div()
             .key_context("Workspace")
             .track_focus(&self.focus_handle(cx))
             .on_action(cx.listener(Self::select_all))
@@ -888,6 +889,14 @@ impl Render for Workspace {
             })
             .when(self.function_hint_visible(), |this| {
                 this.child(crate::ui::function_hint::function_hint(&theme, cx.entity().clone()))
-            })
+            });
+        let title = self.last_window_title.as_deref().unwrap_or(crate::consts::APP_NAME);
+        crate::ui::window_frame::decorate(window, theme, title, true, body,
+            cx.listener(|workspace, _, window, cx| {
+                // remove_window alone skips the native should-close callback.
+                if crate::app::quit::save_before_window_close(workspace, cx) {
+                    window.remove_window();
+                }
+            }))
     }
 }

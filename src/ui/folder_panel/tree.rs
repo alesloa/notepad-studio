@@ -222,7 +222,7 @@ fn panel_header(theme: &Theme, workspace: Entity<Workspace>) -> impl IntoElement
         .border_color(rgb(theme.border))
         .text_color(rgb(theme.chrome_text))
         .text_size(rems(11. / 16.))
-        .child(div().flex_grow().child("FOLDERS"))
+        .child(div().flex_grow().child(crate::i18n::tr("FOLDERS")))
         .child(close_btn)
 }
 
@@ -237,9 +237,9 @@ fn empty_state(theme: &Theme) -> impl IntoElement {
         .py(rems(12. / 16.))
         .text_color(rgb(theme.chrome_text))
         .text_size(rems(11. / 16.))
-        .child(div().child("No folders yet."))
-        .child(div().pt(rems(8. / 16.)).child("File ▸ Open Folder as"))
-        .child(div().child("Workspace…"))
+        .child(div().child(crate::i18n::tr("No folders yet.")))
+        .child(div().pt(rems(8. / 16.)).child(crate::i18n::tr("File ▸ Open Folder as")))
+        .child(div().child(crate::i18n::tr("Workspace…")))
 }
 
 /// Render one flattened tree line. `None` for an inline-create line with no

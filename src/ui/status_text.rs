@@ -16,6 +16,7 @@
 
 use ropey::Rope;
 
+use crate::i18n::tr;
 use crate::syntax::LanguageId;
 use crate::text::encoding::Encoding;
 use crate::text::line_ending::LineEnding;
@@ -37,9 +38,9 @@ pub(crate) fn commafy(n: usize) -> String {
 /// The document-type field: Notepad++'s long language name.
 pub(crate) fn doc_type(language: Option<LanguageId>) -> &'static str {
     let Some(language) = language else {
-        return "Normal text file";
+        return tr("Normal text file");
     };
-    match language {
+    tr(match language {
         LanguageId::Rust => "Rust file",
         LanguageId::Python => "Python file",
         LanguageId::C => "C source file",
@@ -67,7 +68,7 @@ pub(crate) fn doc_type(language: Option<LanguageId>) -> &'static str {
         LanguageId::Toml => "Tom's Obvious Minimal Language file",
         LanguageId::Xml => "eXtensible Markup Language file",
         LanguageId::Sql => "Structured Query Language file",
-    }
+    })
 }
 
 /// The encoding field. Notepad++ shows its Encoding-menu item text; the
@@ -220,25 +221,25 @@ pub(crate) enum SelectionText {
 
 /// The document-size field.
 pub(crate) fn doc_size_text(length: usize, lines: usize) -> String {
-    format!("length: {}    lines: {}", commafy(length), commafy(lines))
+    format!("{} {}    {} {}", tr("length:"), commafy(length), tr("lines:"), commafy(lines))
 }
 
 /// The caret-position field.
 pub(crate) fn cur_pos_text(line: usize, col: usize, selection: SelectionText) -> String {
     let tail = match selection {
-        SelectionText::Pos(pos) => format!("Pos: {}", commafy(pos)),
+        SelectionText::Pos(pos) => format!("{} {}", tr("Pos:"), commafy(pos)),
         SelectionText::Stream { chars, lines } => {
-            format!("Sel: {} | {}", commafy(chars), commafy(lines))
+            format!("{} {} | {}", tr("Sel:"), commafy(chars), commafy(lines))
         }
         SelectionText::Rect(r) => format!(
-            "Sel: {}x{}{}{}",
+            "{} {}x{}{}{}", tr("Sel:"),
             commafy(r.rows),
             commafy(r.widest),
             if r.uniform { " = " } else { " -> " },
             commafy(r.total)
         ),
     };
-    format!("Ln: {}    Col: {}    {tail}", commafy(line), commafy(col))
+    format!("{} {}    {} {}    {tail}", tr("Ln:"), commafy(line), tr("Col:"), commafy(col))
 }
 
 #[cfg(test)]

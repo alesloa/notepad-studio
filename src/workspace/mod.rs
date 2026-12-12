@@ -749,6 +749,7 @@ impl Workspace {
         let mut welcome = Tab::welcome();
         // First tab in a fresh window is always "new 1".
         welcome.buffer.new_label = Some(crate::buffer::next_new_label_for(std::iter::empty()));
+        welcome.buffer.new_label_is_numbered = true;
         welcome.session_id = welcome_id;
         Self {
             tabs: vec![welcome],
@@ -1278,7 +1279,7 @@ impl Workspace {
         let pending = match session::prepare_save(self.session_window_id, self.session_snapshot(policy), policy) {
             Ok(pending) => pending,
             Err(err) => {
-                self.set_status(format!("Session recovery could not be saved: {err}"));
+                self.set_status(crate::i18n::format("Session recovery could not be saved: {}", &[&err]));
                 cx.notify();
                 return;
             }
@@ -1288,7 +1289,7 @@ impl Workspace {
             if let Err(err) = task.await {
                 eprintln!("[session] recovery write failed: {err}");
                 let _ = this.update(cx, |w, cx| {
-                    w.set_status(format!("Session recovery could not be saved: {err}"));
+                    w.set_status(crate::i18n::format("Session recovery could not be saved: {}", &[&err]));
                     cx.notify();
                 });
             }
@@ -1385,7 +1386,7 @@ impl Workspace {
             .and_then(|ids| session::startup_restore::RestoredSession::read(manifest, ids, welcome).map_err(|failure| failure.error));
         match result {
             Ok(restored) => self.adopt_restored_session(restored),
-            Err(err) => self.set_status(format!("Session recovery failed: {err}")),
+            Err(err) => self.set_status(crate::i18n::format("Session recovery failed: {}", &[&err])),
         }
     }
 
@@ -1406,7 +1407,7 @@ impl Workspace {
         if let Some(theme) = manifest.theme { self.theme_mode = theme; }
         self.show_whitespace = manifest.show_whitespace;
         self.word_wrap = manifest.word_wrap;
-        let mut status = format!("Restored {recovered_count} tab(s)");
+        let mut status = crate::i18n::format("Restored {} tab(s)", &[&recovered_count]);
         if raw_recoveries > 0 {
             status.push_str(&format!("; recovered raw source for {raw_recoveries} document(s) because Doc View recovery was damaged"));
         }
@@ -1421,6 +1422,7 @@ impl Workspace {
             let mut blank = crate::tab::Tab::empty();
             blank.session_id = welcome;
             blank.buffer.new_label = Some(label);
+            blank.buffer.new_label_is_numbered = true;
             self.invalidate_automatic_name_context();
             self.tabs.push(blank);
             self.active = self.tabs.len().saturating_sub(1);
@@ -1681,8 +1683,13 @@ impl Workspace {
         Some(lo.saturating_sub(1))
     }
 
-    pub(crate) fn set_status(&mut self, msg: impl Into<String>) {
-        self.status_message = Some(msg.into());
+    /// Translate built-in literals only. Owned strings include plugin messages,
+    /// file paths, OS errors and formatted messages with their own translation.
+    pub(crate) fn set_status<'a>(&mut self, msg: impl Into<std::borrow::Cow<'a, str>>) {
+        self.status_message = Some(match msg.into() {
+            std::borrow::Cow::Borrowed(label) => crate::i18n::tr(label).to_owned(),
+            std::borrow::Cow::Owned(message) => message,
+        });
     }
 
     pub(crate) fn theme(&self) -> Theme {

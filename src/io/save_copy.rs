@@ -56,8 +56,8 @@ fn choose_open_copy() -> impl std::future::Future<Output = Option<bool>> {
     async move {
         #[cfg(test)]
         if let Some(answer) = answer { return answer; }
-        let answer = rfd::AsyncMessageDialog::new().set_title("Save a Copy As")
-            .set_description("Open the copy in Notepad Studio after saving?\n\nYes opens the copy. No keeps the original document active. Cancel stops saving the copy.")
+        let answer = rfd::AsyncMessageDialog::new().set_title(crate::i18n::tr("Save a Copy As"))
+            .set_description(crate::i18n::tr("Open the copy in Notepad Studio after saving?\n\nYes opens the copy. No keeps the original document active. Cancel stops saving the copy."))
             .set_buttons(rfd::MessageButtons::YesNoCancel).show().await;
         match answer { rfd::MessageDialogResult::Yes => Some(true), rfd::MessageDialogResult::No => Some(false), _ => None }
     }
@@ -166,7 +166,7 @@ impl Workspace {
                     let snapshot = snapshot.as_mut()?;
                     match snapshot.step(&tab.buffer) {
                         Ok(done) => Some(done),
-                        Err(error) => { w.stop_file_copy(); w.set_status(format!("Save a Copy As failed: {error}")); cx.notify(); None }
+                        Err(error) => { w.stop_file_copy(); w.set_status(crate::i18n::format("Save a Copy As failed: {}", &[&error])); cx.notify(); None }
                     }
                 }).ok().flatten();
                 match step { Some(true) => break, Some(false) => {}, None => return }
@@ -196,7 +196,7 @@ impl Workspace {
                     w.stop_file_copy(); w.set_status("Save a Copy As cancelled"); cx.notify(); return None;
                 }
                 if let Some(Err(error)) = prepared.as_ref() {
-                    w.stop_file_copy(); w.set_status(format!("Save a Copy As failed: {error}")); cx.notify(); return None;
+                    w.stop_file_copy(); w.set_status(crate::i18n::format("Save a Copy As failed: {}", &[&error])); cx.notify(); return None;
                 }
                 Some(())
             }).ok().flatten();
@@ -225,15 +225,15 @@ impl Workspace {
                 if current { w.file_copy = None; w.file_copy_request = None; }
                 if w.window_closed || w.session_window_id != window_id || window.window_handle() != native_window { return; }
                 if let Err(error) = result {
-                    w.set_status(match error { super::copy_stage::CommitError::Cancelled => "Save a Copy As cancelled".into(),
-                        error => format!("Save a Copy As failed: {error}") }); cx.notify(); return;
+                    w.set_status(match error { super::copy_stage::CommitError::Cancelled => crate::i18n::tr("Save a Copy As cancelled").into(),
+                        error => crate::i18n::format("Save a Copy As failed: {}", &[&error]) }); cx.notify(); return;
                 }
                 if w.tabs.iter().all(|tab| !target.matches(tab)) {
                     w.set_status("Copy saved; the original changed while saving, so the copy was not opened");
                     cx.notify(); return;
                 }
                 crate::settings::record_last_used_directory(&path);
-                w.set_status(format!("Saved copy {}", path.display()));
+                w.set_status(crate::i18n::format("Saved copy {}", &[&path.display()]));
                 if open_copy { w.open_path(path, cx); }
                 cx.notify();
             });

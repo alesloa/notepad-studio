@@ -12,7 +12,7 @@ use super::Workspace;
 /// Notepad++'s refusal when Save As targets a file open in another tab
 /// (NppIO.cpp:2081), naming this product.
 pub(crate) fn already_open_message() -> String {
-    format!("The file is already opened in {}.", crate::consts::APP_NAME)
+    crate::i18n::format("The file is already opened in {}.", &[&crate::consts::APP_NAME])
 }
 
 impl Workspace {

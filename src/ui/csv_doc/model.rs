@@ -366,9 +366,8 @@ pub(crate) struct CsvModel {
     pub(crate) replace_input_handle: Option<FocusHandle>,
     /// Inline-editor state for the replace input. Mirrors `find_input`.
     pub(crate) replace_input: Option<CsvCellInput>,
-    /// Last replace-all summary — shown briefly in the find bar counter
-    /// slot after a Replace All completes. Cleared on next query change.
-    pub(crate) replace_summary: Option<String>,
+    /// Store the count so an open find bar can change language immediately.
+    pub(crate) replace_summary: Option<usize>,
     /// When true, every column header renders a funnel chevron that opens
     /// the AutoFilter dropdown. Toggled globally via Cmd+Shift+L. The
     /// dropdown still works when off; this just hides the trigger.
@@ -2378,7 +2377,7 @@ impl CsvModel {
             if let Some(cell) = cell { *cell = value; }
         }
         self.refresh_find_matches();
-        self.replace_summary = Some(format!("Replaced {count} match{}", if count == 1 { "" } else { "es" }));
+        self.replace_summary = Some(count);
         count
     }
 

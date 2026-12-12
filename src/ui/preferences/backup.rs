@@ -21,6 +21,7 @@ use gpui::{
     WeakEntity, div, prelude::*, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, BackupOnSaveMode};
 use crate::theme::Theme;
 
@@ -104,6 +105,7 @@ fn on_save_group(
     let row = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .gap(rems(20. / 16.))
         .child(mode_radio(
             theme,
@@ -148,7 +150,7 @@ fn mode_radio(
             let mut next = settings::snapshot();
             next.backup_on_save_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!("Backup on save: {}", on_save_label(target)));
+            this.last_action = Some(i18n::format("Backup on save: {}", &[&tr(on_save_label(target))]));
             cx.notify();
         });
     })
@@ -233,7 +235,7 @@ fn custom_path_row(
             let weak = weak_browse.clone();
             cx.spawn(async move |cx: &mut AsyncApp| {
                 let Some(handle) = rfd::AsyncFileDialog::new()
-                    .set_title("Custom Backup Directory")
+                    .set_title(tr("Custom Backup Directory"))
                     .pick_folder()
                     .await
                 else {

@@ -26,6 +26,7 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, PrintColorMode};
 use crate::theme::Theme;
 
@@ -88,6 +89,7 @@ fn color_mode_group(
     let row = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .gap(rems(20. / 16.))
         .child(color_radio(
             theme,
@@ -140,7 +142,7 @@ fn color_radio(
             let mut next = settings::snapshot();
             next.print_color_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!("Print colour mode: {}", color_label(target)));
+            this.last_action = Some(i18n::format("Print colour mode: {}", &[&tr(color_label(target))]));
             cx.notify();
         });
     })
@@ -163,6 +165,7 @@ fn margins_group(
     let row1 = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .gap(rems(14. / 16.))
         .child(render_field(
             theme,
@@ -181,6 +184,7 @@ fn margins_group(
     let row2 = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .gap(rems(14. / 16.))
         .child(render_field(
             theme,
@@ -272,6 +276,7 @@ fn text_block_group(
     let row1 = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .gap(rems(8. / 16.))
         .child(render_field(theme, weak, left_id, "Left:", text_w))
         .child(render_field(theme, weak, middle_id, "Centre:", text_w))
@@ -287,10 +292,9 @@ fn text_block_group(
                 next.print_footer_font_bold = checked;
             }
             settings::replace_and_save(next);
-            this.last_action = Some(format!(
-                "{} bold {}",
-                if is_header { "Header" } else { "Footer" },
-                if checked { "on" } else { "off" }
+            this.last_action = Some(i18n::format(
+                if checked { "{} bold on" } else { "{} bold off" },
+                &[&tr(title)],
             ));
             cx.notify();
         });
@@ -306,10 +310,9 @@ fn text_block_group(
                 next.print_footer_font_italic = checked;
             }
             settings::replace_and_save(next);
-            this.last_action = Some(format!(
-                "{} italic {}",
-                if is_header { "Header" } else { "Footer" },
-                if checked { "on" } else { "off" }
+            this.last_action = Some(i18n::format(
+                if checked { "{} italic on" } else { "{} italic off" },
+                &[&tr(title)],
             ));
             cx.notify();
         });
@@ -318,6 +321,7 @@ fn text_block_group(
     let row2 = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .items_center()
         .gap(rems(12. / 16.))
         .child(render_field(theme, weak, font_name_id, "Font:", text_w))
@@ -334,14 +338,14 @@ fn text_block_group(
 }
 
 fn variable_hint(theme: &Theme) -> gpui::AnyElement {
-    let hint = "Variables: $(FULL_CURRENT_PATH) $(CURRENT_DIRECTORY) \
+    let hint = "$(FULL_CURRENT_PATH) $(CURRENT_DIRECTORY) \
                 $(FILE_NAME) $(NAME_PART) $(EXT_PART) $(CURRENT_WORD) \
                 $(CURRENT_LINE) $(CURRENT_COLUMN) $(NPP_DIRECTORY) \
                 $(NPP_FULL_FILE_PATH) $(SHORT_DATE) $(LONG_DATE) $(TIME)";
     div()
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.chrome_text))
-        .child(SharedString::from(hint))
+        .child(SharedString::from(format!("{} {hint}", tr("Variables:"))))
         .into_any_element()
 }
 
@@ -350,7 +354,7 @@ fn pipeline_caveat(theme: &Theme) -> gpui::AnyElement {
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.chrome_text))
         .child(SharedString::from(
-            "Print pipeline pending — these settings persist now, will apply when print is wired.",
+            tr("Print pipeline pending — these settings persist now, will apply when print is wired."),
         ))
         .into_any_element()
 }

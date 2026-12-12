@@ -195,6 +195,8 @@ pub(crate) struct SessionTab {
     pub(crate) new_label: Option<String>,
     #[serde(default)]
     pub(crate) new_label_is_custom: bool,
+    #[serde(default)]
+    pub(crate) new_label_is_numbered: bool,
     /// Read-only flag — survives launches so a tab marked Read-Only stays
     /// edit-blocked next session.
     #[serde(default)]
@@ -243,6 +245,8 @@ pub(crate) struct SessionClosedTab {
     pub(crate) new_label: Option<String>,
     #[serde(default)]
     pub(crate) new_label_is_custom: bool,
+    #[serde(default)]
+    pub(crate) new_label_is_numbered: bool,
     #[serde(default)]
     pub(crate) tab_color: Option<u8>,
 }
@@ -438,6 +442,7 @@ fn recover_unreferenced_baks(mut manifest: SessionManifest, bak_dir: &Path) -> S
             original_mtime: None,
             new_label: Some(label.to_string()),
             new_label_is_custom: false,
+            new_label_is_numbered: true,
             read_only: false,
             tab_color: None,
             is_changelog: false,
@@ -533,6 +538,7 @@ pub(crate) fn snapshot_tab_with_policy(tab: &Tab, bak_policy: BakPolicy) -> Sess
             .and_then(|p| mtime_unix(p)),
         new_label: buffer.new_label.as_ref().map(|s| s.to_string()),
         new_label_is_custom: buffer.new_label_is_custom,
+        new_label_is_numbered: buffer.new_label_is_numbered,
         // A streaming load holds the tab read-only until the file is in;
         // that is not the user's flag.
         read_only: buffer.read_only && buffer.loading.is_none(),
@@ -557,6 +563,7 @@ pub(crate) fn snapshot_closed_tab(closed: &ClosedTab) -> SessionClosedTab {
         language: closed.buffer.language,
         new_label: closed.buffer.new_label.as_ref().map(|s| s.to_string()),
         new_label_is_custom: closed.buffer.new_label_is_custom,
+        new_label_is_numbered: closed.buffer.new_label_is_numbered,
         tab_color: closed.buffer.tab_color,
     }
 }
@@ -775,6 +782,7 @@ fn restore_tab_in(entry: &SessionTab, bak_dir: &Path) -> RestoreOutcome {
         loading: None,
         new_label,
         new_label_is_custom: entry.new_label_is_custom,
+        new_label_is_numbered: entry.new_label_is_numbered,
         // A lossy decode can't be saved back without rewriting the bad
         // bytes, so it opens read-only as File ▸ Open does.
         read_only: entry.read_only || lossy
@@ -951,6 +959,7 @@ fn restore_closed_tab_in(entry: &SessionClosedTab, dir: &Path) -> Option<ClosedT
         loading: None,
         new_label,
         new_label_is_custom: entry.new_label_is_custom,
+        new_label_is_numbered: entry.new_label_is_numbered,
         read_only,
         tab_color: entry.tab_color,
         is_changelog: false,
@@ -1246,6 +1255,7 @@ mod tests {
             assert_eq!(open.new_label.as_deref(), Some(name));
             assert_eq!(closed.new_label.as_deref(), Some(name));
             assert!(!open.new_label_is_custom && !closed.new_label_is_custom);
+            assert!(!open.new_label_is_numbered && !closed.new_label_is_numbered);
         }
     }
 
@@ -1491,6 +1501,7 @@ mod tests {
             original_mtime: None,
             new_label: None,
             new_label_is_custom: false,
+            new_label_is_numbered: false,
             read_only: false,
             tab_color: None,
             is_changelog: false,

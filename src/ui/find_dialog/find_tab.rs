@@ -63,7 +63,7 @@ pub(super) fn render(
             workspace.find_focus.clone(),
             InputFocus::FindQuery,
             state.error.is_some(),
-            state.query.is_empty().then(|| "Search…".to_string()),
+            state.query.is_empty().then(|| crate::i18n::tr("Search…").to_string()),
         ),
     );
 

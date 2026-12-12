@@ -605,7 +605,7 @@ pub(crate) fn toolbar(
             let pressed = pressed_for(item.cmd, &flags);
             let cmd = item.cmd;
             let path = item.icon;
-            let label: SharedString = SharedString::new_static(item.tooltip);
+            let label: SharedString = SharedString::new_static(crate::i18n::tr(item.tooltip));
             let chord_text: Option<SharedString> = item
                 .action_id
                 .and_then(|id| chord_for(id))
@@ -811,7 +811,7 @@ pub(crate) fn markdown_format_bar(
     for (item_idx, item) in ITEMS_MARKDOWN_FORMAT.iter().enumerate() {
         let cmd = item.cmd;
         let path = item.icon;
-        let label: SharedString = SharedString::new_static(item.tooltip);
+        let label: SharedString = SharedString::new_static(crate::i18n::tr(item.tooltip));
         let chord_text: Option<SharedString> = item
             .action_id
             .and_then(|id| chord_for(id))
@@ -917,7 +917,7 @@ pub(crate) fn rich_doc_format_bar(
     for (item_idx, item) in ITEMS_RICH_DOC_FORMAT.iter().enumerate() {
         let cmd = item.cmd;
         let path = item.icon;
-        let label: SharedString = SharedString::new_static(item.tooltip);
+        let label: SharedString = SharedString::new_static(crate::i18n::tr(item.tooltip));
         let chord_text: Option<SharedString> = item
             .action_id
             .and_then(|id| chord_for(id))
@@ -1031,5 +1031,20 @@ mod tests {
             .map(|item| item.icon)
             .collect();
         assert!(missing.is_empty(), "toolbar icons missing from assets.rs ICONS: {missing:?}");
+    }
+
+    #[test]
+    fn toolbar_tooltips_come_from_the_selected_language() {
+        use crate::i18n::{Language, tr_for};
+
+        for item in GROUPS.iter().chain([ITEMS_RICH_DOC_FORMAT, ITEMS_MARKDOWN_FORMAT].iter())
+            .flat_map(|group| group.iter())
+        {
+            assert_ne!(tr_for(Language::Spanish, item.tooltip), item.tooltip);
+            // The Portuguese UI uses "Link" as well.
+            if item.tooltip != "Link" {
+                assert_ne!(tr_for(Language::PortugueseBrazil, item.tooltip), item.tooltip);
+            }
+        }
     }
 }

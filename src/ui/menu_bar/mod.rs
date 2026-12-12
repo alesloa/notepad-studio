@@ -54,6 +54,7 @@ pub(crate) struct MenuBar {
     /// Workspace focus, for resolving the chord shown beside each item.
     workspace_focus: FocusHandle,
     menus: Vec<OwnedMenu>,
+    language: crate::i18n::Language,
     mode: Mode,
     /// Highlighted row per open dropdown. Dropdown `k + 1` is the submenu at
     /// dropdown `k`'s highlighted row.
@@ -106,6 +107,7 @@ impl MenuBar {
         Self {
             workspace_focus,
             menus: cx.get_menus().unwrap_or_default(),
+            language: crate::i18n::current(),
             mode: Mode::Closed,
             panels: Vec::new(),
             scroll: Vec::new(),
@@ -168,6 +170,7 @@ impl MenuBar {
     fn refresh_menus(&mut self, cx: &mut Context<Self>) {
         crate::app::menus::rebuild_menus(cx);
         self.menus = cx.get_menus().unwrap_or_default();
+        self.language = crate::i18n::current();
     }
 
     fn title_for_key(&self, key: char) -> Option<usize> {
@@ -778,6 +781,13 @@ const PANEL_PAD: f32 = 3. / 16.;
 
 impl Render for MenuBar {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        // The window owns a copy, so replace it even if the user hasn't
+        // opened a menu since changing the interface language.
+        if self.language != crate::i18n::current() {
+            self.close(cx);
+            self.menus = cx.get_menus().unwrap_or_default();
+            self.language = crate::i18n::current();
+        }
         let theme = self.theme;
         let origins = self.panel_origins(window);
         if let Ok(mut g) = self.geometry.try_borrow_mut() {

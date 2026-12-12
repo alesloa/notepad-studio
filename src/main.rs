@@ -31,6 +31,7 @@ mod fonts;
 mod gutter;
 mod hash_tools;
 mod clipboard_ownership;
+mod i18n;
 mod input_field;
 mod io;
 mod io_stream;
@@ -171,6 +172,7 @@ fn main() {
         .detach();
         // Scan + load plugins before menu install so the Plugins menu
         // reflects whatever's in `<config>/Notepad Studio/plugins/` on this run.
+        i18n::init(settings::snapshot().ui_language);
         plugins::init();
         install_global_actions(cx);
         bind_app_keys(cx);

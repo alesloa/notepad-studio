@@ -385,7 +385,7 @@ impl Workspace {
         if macros::is_recording() {
             macros::stop_recording();
             let count = macros::current().len();
-            self.set_status(format!("Macro recorded ({count} events)"));
+            self.set_status(crate::i18n::format("Macro recorded ({} events)", &[&count]));
         } else {
             self.set_status("Not recording");
         }
@@ -405,7 +405,7 @@ impl Workspace {
             return;
         }
         if self.replay_macro(&events, 1, window, cx) {
-            self.set_status(format!("Played macro ({} events)", events.len()));
+            self.set_status(crate::i18n::format("Played macro ({} events)", &[&events.len()]));
         }
         cx.notify();
     }
@@ -451,12 +451,12 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         let Some(events) = macros::saved_events(&action.name) else {
-            self.set_status(format!("Saved macro '{}' is missing", action.name));
+            self.set_status(crate::i18n::format("Saved macro '{}' is missing", &[&action.name]));
             cx.notify();
             return;
         };
         if self.replay_macro(&events, 1, window, cx) {
-            self.set_status(format!("Ran macro '{}'", action.name));
+            self.set_status(crate::i18n::format("Ran macro '{}'", &[&action.name]));
         }
         cx.notify();
     }
@@ -520,7 +520,7 @@ impl Workspace {
                     return;
                 }
                 if self.replay_macro(&events, n, window, cx) {
-                    self.set_status(format!("Ran macro {n} times"));
+                    self.set_status(crate::i18n::format("Ran macro {} times", &[&n]));
                 }
             }
             MacroPromptMode::SaveName => {
@@ -530,7 +530,7 @@ impl Workspace {
                     return;
                 }
                 if macros::save_macro(name.clone()) {
-                    self.set_status(format!("Saved macro '{name}'"));
+                    self.set_status(crate::i18n::format("Saved macro '{}'", &[&name]));
                     crate::app::menus::rebuild_menus(&mut *cx);
                 } else {
                     self.set_status("Nothing to save");

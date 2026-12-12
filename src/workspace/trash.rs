@@ -115,6 +115,7 @@ impl Workspace {
             if let Err(error) = save_recovery(self) {
                 // The file is already in trash. Keep this exact Tab (including its
                 // UUID, incarnation and history) and require Save As to write it again.
+                removed.buffer.new_label_is_numbered = false;
                 removed.buffer.new_label = path.file_name().map(|name| name.to_string_lossy().into_owned().into());
                 removed.buffer.file_path = None;
                 removed.buffer.read_only = false;
@@ -148,8 +149,11 @@ fn save_recovery(workspace: &mut Workspace) -> std::io::Result<()> {
 
 fn confirmation_description(path: &Path, dirty: bool) -> String {
     let destination = if cfg!(target_os = "windows") { "Recycle Bin" } else { "Trash" };
-    let warning = if dirty { "\n\nUnsaved changes in this document will be discarded." } else { "" };
-    format!("Move this file to the {destination} and close its document?\n\n{}{warning}", path.display())
+    let warning = if dirty {
+        format!("\n\n{}", crate::i18n::tr("Unsaved changes in this document will be discarded."))
+    } else { String::new() };
+    let question = crate::i18n::format("Move this file to the {} and close its document?", &[&crate::i18n::tr(destination)]);
+    format!("{question}\n\n{}{warning}", path.display())
 }
 
 fn confirmation(path: &Path, dirty: bool, window: &Window) -> impl std::future::Future<Output = bool> {
@@ -162,7 +166,7 @@ fn confirmation(path: &Path, dirty: bool, window: &Window) -> impl std::future::
     }
     #[cfg(not(test))]
     {
-        let dialog = rfd::AsyncMessageDialog::new().set_parent(window).set_title("Delete file")
+        let dialog = rfd::AsyncMessageDialog::new().set_parent(window).set_title(crate::i18n::tr("Delete file"))
             .set_description(description).set_level(if dirty { rfd::MessageLevel::Warning } else { rfd::MessageLevel::Info })
             .set_buttons(rfd::MessageButtons::OkCancel);
         async move { matches!(dialog.show().await, rfd::MessageDialogResult::Ok) }

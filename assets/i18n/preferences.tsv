@@ -1,0 +1,392 @@
+Preferences	Preferencias	Preferências
+General	General	Geral
+Editing 1	Edición 1	Edição 1
+Editing 2	Edición 2	Edição 2
+Dark Mode	Modo oscuro	Modo escuro
+Margins/Border/Edge	Márgenes y bordes	Margens e bordas
+New Document	Nuevo documento	Novo documento
+Default Directory	Carpeta predeterminada	Pasta padrão
+Recent Files History	Archivos recientes	Arquivos recentes
+File Association	Asociar archivos	Associar arquivos
+Language	Lenguaje	Linguagem
+Indentation	Sangría	Recuo
+Highlighting	Resaltado	Realce
+Searching	Búsqueda	Pesquisa
+Backup	Copia de seguridad	Backup
+Multi-Instance & Date	Instancias y fecha	Instâncias e data
+Delimiter	Delimitador	Delimitador
+Performance	Rendimiento	Desempenho
+Cloud & Link	Nube y enlaces	Nuvem e links
+Search Engine	Motor de búsqueda	Mecanismo de busca
+MISC.	Varios	Diversos
+Changes save automatically	Los cambios se guardan automáticamente	As alterações são salvas automaticamente
+Saved	Guardado	Salvo
+Reset	Restablecer	Restaurar
+Apply	Aplicar	Aplicar
+Hide	Ocultar	Ocultar
+Interface language	Idioma de la interfaz	Idioma da interface
+Status Bar	Barra de estado	Barra de status
+Status bar hidden	Barra de estado oculta	Barra de status oculta
+Status bar shown	Barra de estado visible	Barra de status visível
+Toolbar	Barra de herramientas	Barra de ferramentas
+Toolbar hidden	Barra de herramientas oculta	Barra de ferramentas oculta
+Toolbar shown	Barra de herramientas visible	Barra de ferramentas visível
+Tab Bar	Barra de pestañas	Barra de abas
+Tab bar hidden	Barra de pestañas oculta	Barra de abas oculta
+Tab bar shown	Barra de pestañas visible	Barra de abas visível
+Reduce	Reducir altura	Reduzir altura
+Tab bar height reduced	Altura de la barra de pestañas reducida	Altura da barra de abas reduzida
+Tab bar height restored	Altura de la barra de pestañas restablecida	Altura da barra de abas restaurada
+Lock (no drag and drop)	Bloquear (impedir arrastrar y soltar)	Bloquear (impedir arrastar e soltar)
+Tab drag-reorder locked	No se pueden reordenar las pestañas al arrastrarlas	Reordenação de abas por arrasto bloqueada
+Tab drag-reorder unlocked	Se pueden reordenar las pestañas al arrastrarlas	Reordenação de abas por arrasto permitida
+Multi-line	Varias filas	Várias linhas
+Tab bar wraps to multiple rows	Las pestañas se distribuyen en varias filas	As abas ocupam várias linhas
+Tab bar stays a single row	Las pestañas se mantienen en una sola fila	As abas ficam em uma única linha
+Vertical	Vertical	Vertical
+Tab bar shown as a left-side column	Las pestañas aparecen en una columna a la izquierda	As abas aparecem em uma coluna à esquerda
+Tab bar shown as a horizontal strip above the editor	Las pestañas aparecen en una fila sobre el editor	As abas aparecem em uma linha acima do editor
+Darken inactive tabs	Oscurecer pestañas inactivas	Escurecer abas inativas
+Inactive tabs darkened	Pestañas inactivas oscurecidas	Abas inativas escurecidas
+Inactive tabs share active background	Todas las pestañas tienen el mismo fondo	Todas as abas têm o mesmo fundo
+Draw a coloured bar on active tab	Mostrar una barra de color en la pestaña activa	Mostrar uma barra colorida na aba ativa
+Active-tab bar shown	Barra de la pestaña activa visible	Barra da aba ativa visível
+Active-tab bar hidden	Barra de la pestaña activa oculta	Barra da aba ativa oculta
+Show close button on each tab	Mostrar el botón de cierre en cada pestaña	Mostrar o botão de fechar em cada aba
+Tab close buttons shown	Botones de cierre visibles	Botões de fechar visíveis
+Tab close buttons hidden	Botones de cierre ocultos	Botões de fechar ocultos
+Double click to close document	Cerrar el documento con doble clic	Fechar o documento com um clique duplo
+Double-click closes tabs	El doble clic cierra las pestañas	O clique duplo fecha as abas
+Double-click does nothing on tabs	El doble clic no afecta a las pestañas	O clique duplo não afeta as abas
+Exit on close the last tab	Salir al cerrar la última pestaña	Sair ao fechar a última aba
+Window closes on last tab	La ventana se cierra al cerrar la última pestaña	A janela se fecha ao fechar a última aba
+Window stays open with fresh blank tab	La ventana queda abierta con una pestaña en blanco	A janela fica aberta com uma aba em branco
+Caret Settings	Ajustes del cursor	Configurações do cursor
+Blink rate (ms):	Parpadeo (ms):	Intervalo entre piscadas (ms):
+Enable scrolling beyond last line	Permitir desplazarse más allá de la última línea	Permitir rolar além da última linha
+Scroll beyond last line enabled	Se permite desplazarse más allá de la última línea	Rolagem além da última linha ativada
+Scroll beyond last line disabled	Se impide desplazarse más allá de la última línea	Rolagem além da última linha desativada
+Enable Copy/Cut Line without selection	Permitir copiar y cortar la línea sin selección	Permitir copiar e recortar a linha sem seleção
+Copy/Cut Line without selection: on	Copiar y cortar la línea sin selección está activado	Copiar e recortar a linha sem seleção está ativado
+Copy/Cut Line without selection: off	Copiar y cortar la línea sin selección está desactivado	Copiar e recortar a linha sem seleção está desativado
+Disable selected text drag-and-drop	Impedir arrastrar y soltar el texto seleccionado	Impedir que o texto selecionado seja arrastado e solto
+Selected-text drag-and-drop disabled	No se puede arrastrar el texto seleccionado	Arrastar e soltar o texto selecionado está desativado
+Selected-text drag-and-drop enabled	Se puede arrastrar el texto seleccionado	Arrastar e soltar o texto selecionado está ativado
+Highlight current line	Resaltar la línea actual	Realçar a linha atual
+Highlight current line: on	Resaltado de línea actual activado	Realce da linha atual ativado
+Highlight current line: off	Resaltado de línea actual desactivado	Realce da linha atual desativado
+Enable Multi-editing (Ctrl+Mouse click/selection)	Activar la edición múltiple (Ctrl+clic o selección)	Ativar a edição múltipla (Ctrl+clique ou seleção)
+Multiple independent cursors are not available. Use column selection to edit a block.	Los cursores independientes no están disponibles. Usa la selección en columna para editar un bloque.	Vários cursores independentes não estão disponíveis. Use a seleção em coluna para editar um bloco.
+Multi-editing	Edición múltiple	Edição múltipla
+Show white space and tab	Mostrar espacios y tabulaciones	Mostrar espaços e tabulações
+Whitespace glyphs: shown (paint pending)	Marcas de espacios visibles al actualizar la vista	Marcas de espaços visíveis ao atualizar a tela
+Whitespace glyphs: hidden	Marcas de espacios ocultas	Marcas de espaços ocultas
+View ▸ Show Whitespace changes the current view. This preference sets the default.	Ver ▸ Mostrar espacios en blanco cambia la vista actual. Esta preferencia guarda el valor predeterminado.	Ver ▸ Mostrar espaços em branco altera a visualização atual. Esta preferência salva o valor padrão.
+Display Whitespace and Tab	Espacios y tabulaciones	Espaços e tabulações
+Show end of line	Mostrar finales de línea	Mostrar fins de linha
+EOL markers shown	Marcas de fin de línea visibles	Marcas de fim de linha visíveis
+EOL markers: hidden	Marcas de fin de línea ocultas	Marcas de fim de linha ocultas
+Plain text	Texto sin formato	Texto simples
+Rounded rectangle	Rectángulo redondeado	Retângulo arredondado
+Display EOL	Finales de línea	Fins de linha
+Show non-printing characters	Mostrar caracteres no imprimibles	Mostrar caracteres não imprimíveis
+NPC glyphs shown	Caracteres no imprimibles visibles	Caracteres não imprimíveis visíveis
+NPC glyphs: hidden	Caracteres no imprimibles ocultos	Caracteres não imprimíveis ocultos
+Abbreviation (e.g. NUL)	Abreviatura (p. ej., NUL)	Abreviação (ex., NUL)
+Codepoint (e.g. U+0000)	Punto de código (p. ej., U+0000)	Ponto de código (ex., U+0000)
+Apply appearance to C0, C1 & Unicode EOL	Aplicar a C0, C1 y finales de línea Unicode	Aplicar a C0, C1 e fins de linha Unicode
+NPC: C0/C1/Uni-EOL included	Se incluyen C0, C1 y finales de línea Unicode	C0, C1 e fins de linha Unicode incluídos
+NPC: C0/C1/Uni-EOL excluded	Se excluyen C0, C1 y finales de línea Unicode	C0, C1 e fins de linha Unicode excluídos
+Prevent control character (C0 code) typing into document	Impedir la entrada de caracteres de control C0 en el documento	Bloquear a digitação de caracteres de controle C0 no documento
+C0 control-byte input: blocked	Entrada de caracteres C0 bloqueada	Entrada de caracteres C0 bloqueada
+C0 control-byte input: allowed	Entrada de caracteres C0 permitida	Entrada de caracteres C0 permitida
+Display Non-Printing Characters	Caracteres no imprimibles	Caracteres não imprimíveis
+EOL display: {} (paint pending)	Finales de línea en {} (visualización pendiente)	Fins de linha em {} (exibição pendente)
+plain text	texto sin formato	texto simples
+rounded rectangle	rectángulo redondeado	retângulo arredondado
+NPC mode: {} (paint pending)	Caracteres no imprimibles en modo {} (visualización pendiente)	Caracteres não imprimíveis no modo {} (exibição pendente)
+abbreviation	abreviatura	abreviação
+codepoint	punto de código	ponto de código
+Dark	Oscuro	Escuro
+Light	Claro	Claro
+Follow System	Seguir al sistema	Seguir o sistema
+Black	Negro	Preto
+Red	Rojo	Vermelho
+Green	Verde	Verde
+Blue	Azul	Azul
+Purple	Morado	Roxo
+Cyan	Cian	Ciano
+Olive	Oliva	Oliva
+Customized	Personalizado	Personalizado
+Top	Superior	Superior
+Menu hot track	Menú resaltado	Menu em foco
+Active	Activo	Ativo
+Main	Principal	Principal
+Error	Error	Erro
+Text	Texto	Texto
+Darker text	Texto oscuro	Texto escuro
+Disabled text	Texto inactivo	Texto inativo
+Edge	Borde	Borda
+Edge highlight	Borde resaltado	Borda em foco
+Edge disabled	Borde inactivo	Borda inativa
+Light mode	Modo claro	Modo claro
+Dark mode	Modo oscuro	Modo escuro
+Follow Windows	Seguir al sistema	Seguir o sistema
+Theme: {}	Tema: {}	Tema: {}
+Tones apply only when Follow Windows is selected	Los tonos requieren la opción «Seguir al sistema»	Os tons exigem a opção “Seguir o sistema”
+Select Customized to override individual slot colors	Selecciona «Personalizado» para cambiar cada color	Selecione “Personalizado” para alterar cada cor
+Tones	Tonos	Tons
+Tone: {}	Tono: {}	Tom: {}
+Pick color for: {}	Elige el color de {}	Escolha a cor de {}
+Tones reset	Tonos restablecidos	Tons restaurados
+Reset slot overrides only	Restablecer solo los colores	Restaurar apenas as cores
+Reset all (slots + tone)	Restablecer colores y tono	Restaurar cores e tom
+Hex must be 6 chars (RRGGBB)	Usa 6 dígitos hexadecimales (RRGGBB)	Use 6 dígitos hexadecimais (RRGGBB)
+Hex parse failed	Valor hexadecimal no válido	Valor hexadecimal inválido
+Slot color set: #{}	Color seleccionado: #{}	Cor selecionada: #{}
+Vertical Edge Settings	Guía vertical	Guia vertical
+Edge column:	Columna de la guía:	Coluna da guia:
+Line Number	Números de línea	Números de linha
+Display	Mostrar	Exibir
+Line numbers shown	Números de línea visibles	Números de linha visíveis
+Line numbers hidden	Números de línea ocultos	Números de linha ocultos
+Dynamic width	Ancho dinámico	Largura dinâmica
+Gutter: dynamic width	Ancho dinámico en el margen	Margem com largura dinâmica
+Constant width	Ancho fijo	Largura fixa
+Gutter: constant width	Ancho fijo en el margen	Margem com largura fixa
+Display bookmark	Mostrar marcadores	Exibir marcadores
+Bookmark glyphs shown	Marcadores visibles	Marcadores visíveis
+Bookmark glyphs hidden	Marcadores ocultos	Marcadores ocultos
+Format (Line ending)	Formato (fin de línea)	Formato (fim de linha)
+Encoding	Codificación	Codificação
+Default EOL: {}	Fin de línea predeterminado: {}	Fim de linha padrão: {}
+UTF-8 with BOM	UTF-8 con BOM	UTF-8 com BOM
+UTF-16 LE with BOM	UTF-16 LE con BOM	UTF-16 LE com BOM
+UTF-16 BE with BOM	UTF-16 BE con BOM	UTF-16 BE com BOM
+Default encoding: {}	Codificación predeterminada: {}	Codificação padrão: {}
+(auto-detect by extension)	(detectar por extensión)	(detectar pela extensão)
+Default language: (auto-detect)	Lenguaje predeterminado: detección automática	Linguagem padrão: detecção automática
+Default language:	Lenguaje predeterminado:	Linguagem padrão:
+Default language: {}	Lenguaje predeterminado: {}	Linguagem padrão: {}
+Always open a new document in addition at startup	Abrir también un documento nuevo al iniciar	Abrir também um novo documento ao iniciar
+Startup blank tab: on	Se abrirá una pestaña en blanco al iniciar	Uma aba em branco será aberta ao iniciar
+Startup blank tab: off	No se abrirá una pestaña en blanco al iniciar	Nenhuma aba em branco será aberta ao iniciar
+Use the first line of document as untitled tab name	Usar la primera línea como nombre de las pestañas sin título	Usar a primeira linha como nome das abas sem título
+Untitled tab uses first line	Las pestañas sin título usan la primera línea	As abas sem título usam a primeira linha
+Untitled tab uses 'new N'	Las pestañas sin título usan la numeración predeterminada	As abas sem título usam a numeração padrão
+Follow current document	Usar la carpeta del documento actual	Usar a pasta do documento atual
+Remember last used directory	Recordar la última carpeta usada	Lembrar a última pasta usada
+Set your default directory:	Elegir una carpeta predeterminada:	Escolher uma pasta padrão:
+(none yet)	(ninguna)	(nenhuma)
+Last picked: {}	Última carpeta: {}	Última pasta: {}
+Default Open/Save file Directory	Carpeta predeterminada para abrir y guardar archivos	Pasta padrão para abrir e salvar arquivos
+Default directory: {}	Carpeta predeterminada: {}	Pasta padrão: {}
+follow current document	usar la carpeta del documento actual	usar a pasta do documento atual
+remember last used	recordar la última carpeta usada	lembrar a última pasta usada
+custom path	ruta personalizada	caminho personalizado
+Default directory updated	Carpeta predeterminada actualizada	Pasta padrão atualizada
+Max. number of entries	Número máximo de entradas	Número máximo de entradas
+Max. number of entries:	Número máximo de entradas:	Número máximo de entradas:
+Check existence at launch (drop missing entries)	Comprobar al iniciar y quitar los archivos que ya no existan	Verificar ao iniciar e remover arquivos que não existem mais
+Recent files: check at launch enabled	Se comprobarán los archivos recientes al iniciar	Os arquivos recentes serão verificados ao iniciar
+Recent files: check at launch disabled	No se comprobarán los archivos recientes al iniciar	Os arquivos recentes não serão verificados ao iniciar
+Display the full path	Mostrar la ruta completa	Mostrar o caminho completo
+Recent files: full path	Archivos recientes con ruta completa	Arquivos recentes com o caminho completo
+Recent files: filename only	Solo nombres de archivos recientes	Apenas nomes dos arquivos recentes
+In Submenu	En un submenú	Em um submenu
+Recent files: in submenu	Archivos recientes en un submenú	Arquivos recentes em um submenu
+Recent files: flat in File menu	Archivos recientes en el menú Archivo	Arquivos recentes no menu Arquivo
+Range: 0–30. 0 disables the recent-files list.	Intervalo de 0 a 30. El valor 0 desactiva la lista de archivos recientes.	Intervalo de 0 a 30. O valor 0 desativa a lista de arquivos recentes.
+Status	Estado	Status
+This panel cannot change file associations yet.	Este panel aún no permite cambiar las asociaciones de archivos.	Este painel ainda não permite alterar as associações de arquivos.
+Planned extensions	Extensiones previstas	Extensões previstas
+{} excluded	{} se ha excluido	{} foi excluído
+{} included	{} se ha incluido	{} foi incluído
+Default-language exclusions	Lenguajes excluidos de la selección predeterminada	Linguagens excluídas da seleção padrão
+Checked languages are skipped by the New Document default-language cycler. The Language menu remains available for selecting a document language.	Los lenguajes marcados se omiten al recorrer las opciones predeterminadas de Nuevo documento. Puedes elegirlos desde el menú Lenguaje.	As linguagens marcadas são ignoradas ao percorrer as opções padrão de Novo documento. Você pode selecioná-las pelo menu Linguagem.
+Indent Settings	Ajustes de sangría	Configurações de recuo
+Indent size:	Tamaño de la sangría:	Tamanho do recuo:
+Tab character	Tabulación	Tabulação
+Space character(s)	Espacios	Espaços
+Per-language overrides	Ajustes por lenguaje	Configurações por linguagem
+Auto-indent	Sangría automática	Recuo automático
+None	Ninguno	Nenhum
+Basic	Básico	Básico
+Advanced	Avanzado	Avançado
+Indent: tab character	Sangría con tabulaciones	Recuo com tabulações
+Indent: space character(s)	Sangría con espacios	Recuo com espaços
+Auto-indent: none	Sangría automática desactivada	Recuo automático desativado
+Auto-indent: basic	Sangría automática básica	Recuo automático básico
+Auto-indent: advanced	Sangría automática avanzada	Recuo automático avançado
+Reset to default	Restablecer valores predeterminados	Restaurar padrão
+{}: reset to default indent	{}: se restableció la sangría predeterminada	{}: recuo padrão restaurado
+{} uses its own indent.	{} usa su propia sangría.	{} usa o próprio recuo.
+{} follows the global default.	{} usa la configuración general.	{} usa o padrão geral.
+{}: tab character	{}: tabulaciones	{}: tabulações
+{}: space character(s)	{}: espacios	{}: espaços
+{}: indent size {}	{}: tamaño de la sangría {}	{}: tamanho do recuo {}
+Enable	Activar	Ativar
+Smart highlighting on	Resaltado inteligente activado	Realce inteligente ativado
+Smart highlighting off	Resaltado inteligente desactivado	Realce inteligente desativado
+Match case	Distinguir mayúsculas y minúsculas	Diferenciar maiúsculas de minúsculas
+Smart hilite: match case on	El resaltado distingue mayúsculas y minúsculas	O realce diferencia maiúsculas de minúsculas
+Smart hilite: match case off	El resaltado no distingue mayúsculas y minúsculas	O realce ignora maiúsculas e minúsculas
+Match whole word only	Solo palabras completas	Apenas palavras inteiras
+Smart hilite: whole word on	Se resaltan solo palabras completas	O realce inclui apenas palavras inteiras
+Smart hilite: whole word off	Se resaltan también partes de palabras	O realce inclui partes de palavras
+Use Find dialog settings	Usar los ajustes de Buscar	Usar as configurações de Localizar
+Smart hilite follows Find dialog	El resaltado usa los ajustes de Buscar	O realce usa as configurações de Localizar
+Smart hilite uses its own toggles	El resaltado usa sus propios ajustes	O realce usa as próprias configurações
+Smart Highlighting	Resaltado inteligente	Realce inteligente
+Mark All Occurrences	Marcar todas las coincidencias	Marcar todas as ocorrências
+Mark All default: match case on	Marcar todo distingue mayúsculas y minúsculas	Marcar tudo diferencia maiúsculas de minúsculas
+Mark All default: match case off	Marcar todo no distingue mayúsculas y minúsculas	Marcar tudo ignora maiúsculas e minúsculas
+Mark All default: whole word on	Marcar todo incluye solo palabras completas	Marcar tudo inclui apenas palavras inteiras
+Mark All default: whole word off	Marcar todo incluye partes de palabras	Marcar tudo inclui partes de palavras
+Match tags on	Resaltado de etiquetas coincidentes activado	Realce de tags correspondentes ativado
+Match tags off	Resaltado de etiquetas coincidentes desactivado	Realce de tags correspondentes desativado
+Highlight tag attributes	Resaltar atributos de etiquetas	Realçar atributos de tags
+Tag attribute hilite on	Resaltado de atributos activado	Realce de atributos ativado
+Tag attribute hilite off	Resaltado de atributos desactivado	Realce de atributos desativado
+Highlight comment/PHP/ASP zone	Resaltar en comentarios y secciones PHP o ASP	Realçar em comentários e seções PHP ou ASP
+Tag hilite in comment zones on	Resaltado de etiquetas en comentarios activado	Realce de tags em comentários ativado
+Tag hilite in comment zones off	Resaltado de etiquetas en comentarios desactivado	Realce de tags em comentários desativado
+Highlight Matching Tags	Resaltar etiquetas coincidentes	Realçar tags correspondentes
+Print line number	Imprimir números de línea	Imprimir números de linha
+Print line numbers enabled	Impresión de números de línea activada	Impressão de números de linha ativada
+Print line numbers disabled	Impresión de números de línea desactivada	Impressão de números de linha desativada
+Invert	Invertir	Inverter
+Black on white	Negro sobre blanco	Preto no branco
+Colour, no background	Color sin fondo	Cor sem fundo
+Colour mode	Modo de color	Modo de cor
+Print colour mode: {}	Modo de color de impresión: {}	Modo de cor da impressão: {}
+invert	invertir	inverter
+black on white	negro sobre blanco	preto no branco
+colour on white	color sobre blanco	cor sobre branco
+Left:	Izquierda:	Esquerda:
+Right:	Derecha:	Direita:
+Top:	Superior:	Superior:
+Bottom:	Inferior:	Inferior:
+Margins (mm)	Márgenes (mm)	Margens (mm)
+Header	Encabezado	Cabeçalho
+Footer	Pie de página	Rodapé
+Centre:	Centro:	Centro:
+{} bold on	{} en negrita	{} em negrito
+{} bold off	{} sin negrita	{} sem negrito
+{} italic on	{} en cursiva	{} em itálico
+{} italic off	{} sin cursiva	{} sem itálico
+Font:	Fuente:	Fonte:
+Size:	Tamaño:	Tamanho:
+Variables:	Variables:	Variáveis:
+Print pipeline pending — these settings persist now, will apply when print is wired.	La impresión aún no está disponible. Los ajustes se guardan y se aplicarán cuando esté lista.	A impressão ainda não está disponível. As configurações são salvas e serão aplicadas quando ela estiver disponível.
+Replace: Don't move to the following occurrence	Reemplazar sin avanzar a la siguiente coincidencia	Substituir sem avançar para a próxima ocorrência
+Replace: stay on current match	Reemplazar mantiene la coincidencia actual	Substituir mantém a ocorrência atual
+Replace: move to next match	Reemplazar avanza a la siguiente coincidencia	Substituir avança para a próxima ocorrência
+Confirm Replace All in All Opened Documents	Confirmar antes de reemplazar todo en todos los documentos abiertos	Confirmar antes de substituir tudo em todos os documentos abertos
+Replace All in All: confirm enabled	Se pedirá confirmación antes de reemplazar en todos los documentos	Será solicitada confirmação para substituir em todos os documentos
+Replace All in All: confirm disabled	Se reemplazará en todos los documentos sin pedir confirmación	As substituições em todos os documentos serão feitas sem confirmação
+Enable session snapshot and periodic backup	Guardar el estado de la sesión y crear copias periódicas	Salvar o estado da sessão e fazer backups periódicos
+Periodic snapshot enabled	Guardado periódico de la sesión activado	Salvamento periódico da sessão ativado
+Periodic snapshot disabled	Guardado periódico de la sesión desactivado	Salvamento periódico da sessão desativado
+Backup interval (ms):	Intervalo entre copias (ms):	Intervalo entre backups (ms):
+Session snapshot and periodic backup	Estado de la sesión y copias periódicas	Estado da sessão e backup periódico
+Simple backup	Copia simple	Backup simples
+Verbose backup	Copia detallada	Backup detalhado
+Backup on save	Copia de seguridad al guardar	Backup ao salvar
+Backup on save: {}	Copia de seguridad al guardar: {}	Backup ao salvar: {}
+off	desactivado	desativado
+simple	simple	simples
+verbose	detallada	detalhado
+Use custom backup directory	Usar una carpeta personalizada para las copias	Usar uma pasta personalizada para backups
+Custom backup directory enabled	Carpeta personalizada de copias activada	Pasta de backup personalizada ativada
+Custom backup directory disabled	Carpeta personalizada de copias desactivada	Pasta de backup personalizada desativada
+Custom Backup Directory	Carpeta personalizada de copias de seguridad	Pasta de backup personalizada
+Custom backup directory updated	Carpeta de copias actualizada	Pasta de backup atualizada
+Disable	Desactivar	Desativar
+Function completion	Completar funciones	Completar funções
+Word completion	Completar palabras	Completar palavras
+Function and word completion	Completar funciones y palabras	Completar funções e palavras
+From N-th character (1..9):	A partir del carácter (1 a 9):	A partir do caractere (1 a 9):
+Make auto-completion list brief	Abreviar la lista de sugerencias	Encurtar a lista de sugestões
+Auto-completion list: brief	Lista de sugerencias abreviada	Lista de sugestões resumida
+Auto-completion list: detailed	Lista de sugerencias detallada	Lista de sugestões detalhada
+Function parameter hint on input	Mostrar parámetros de funciones al escribir	Mostrar parâmetros de funções ao digitar
+Function parameter hints: on	Ayuda de parámetros activada	Dicas de parâmetros ativadas
+Function parameter hints: off	Ayuda de parámetros desactivada	Dicas de parâmetros desativadas
+Ignore numbers	Ignorar números	Ignorar números
+Auto-completion: ignore numbers	Autocompletar ignora los números	Autocompletar ignora números
+Auto-completion: include numbers	Autocompletar incluye números	Autocompletar inclui números
+Insert selection with TAB	Insertar la selección con TAB	Inserir a seleção com TAB
+Insert with TAB: on	Inserción con TAB activada	Inserção com TAB ativada
+Insert with TAB: off	Inserción con TAB desactivada	Inserção com TAB desativada
+Insert selection with ENTER	Insertar la selección con ENTER	Inserir a seleção com ENTER
+Insert with ENTER: on	Inserción con ENTER activada	Inserção com ENTER ativada
+Insert with ENTER: off	Inserción con ENTER desactivada	Inserção com ENTER desativada
+Auto-completion	Autocompletar	Autocompletar
+<  >  (HTML/XML angle brackets)	<  >  (corchetes angulares HTML/XML)	<  >  (sinais de menor e maior em HTML/XML)
+Auto-Insert	Inserción automática	Inserção automática
+Auto-insert {}: on	Inserción automática de {} activada	Inserção automática de {} ativada
+Auto-insert {}: off	Inserción automática de {} desactivada	Inserção automática de {} desativada
+Auto-completion mode: {}	Modo de autocompletado: {}	Modo de preenchimento automático: {}
+function	función	função
+word	palabra	palavra
+function + word	función y palabra	função e palavra
+User-defined matched pairs — empty rows are ignored.	Pares personalizados. Se omiten las filas vacías.	Pares personalizados. As linhas vazias são ignoradas.
+＋ Add pair	＋ Añadir par	＋ Adicionar par
+User pair row added	Fila para un par personalizado añadida	Linha de par personalizado adicionada
+User pair row removed	Fila de par personalizado eliminada	Linha de par personalizado removida
+Multi-instance settings *	Ajustes de instancias *	Configurações de instâncias *
+Default (mono-instance)	Predeterminado (una instancia)	Padrão (uma instância)
+Always in multi-instance mode	Usar siempre varias instancias	Usar sempre várias instâncias
+Open session in a new instance (session handoff partial)	Abrir la sesión en una instancia nueva (transferencia parcial)	Abrir a sessão em uma nova instância (transferência parcial)
+* Restart required for changes to take effect.	* Reinicia la aplicación para aplicar los cambios.	* Reinicie o aplicativo para aplicar as alterações.
+Customize insert Date Time	Personalizar la inserción de fecha y hora	Personalizar a inserção de data e hora
+Custom format (strftime):	Formato personalizado (strftime):	Formato personalizado (strftime):
+e.g. %Y-%m-%d %H:%M:%S → 2026-05-08 13:45:22	Ejemplo: %Y-%m-%d %H:%M:%S → 2026-05-08 13:45:22	Exemplo: %Y-%m-%d %H:%M:%S → 2026-05-08 13:45:22
+Multi-instance: {} (restart to apply)	Instancias: {} (reinicia para aplicar)	Instâncias: {} (reinicie para aplicar)
+mono-instance	una sola instancia	uma única instância
+always multi	siempre varias	sempre várias
+new instance for session	nueva instancia para la sesión	nova instância para a sessão
+Open:	Apertura:	Abertura:
+Close:	Cierre:	Fechamento:
+Allow on entire document	Permitir en todo el documento	Permitir em todo o documento
+Delimiter scope: entire document	Los delimitadores se buscan en todo el documento	Os delimitadores são procurados em todo o documento
+Delimiter scope: current line	Los delimitadores se buscan en la línea actual	Os delimitadores são procurados na linha atual
+Trigger: Ctrl + double-click inside a delimiter pair.	Usa Ctrl + doble clic entre dos delimitadores.	Use Ctrl + clique duplo entre dois delimitadores.
+Delimiter selection settings	Selección entre delimitadores	Seleção entre delimitadores
+Delimiter pair: {}  {}	Par de delimitadores: {}  {}	Par de delimitadores: {}  {}
+Enable Large File Restriction	Activar restricciones para archivos grandes	Ativar restrições para arquivos grandes
+Large file restriction enabled	Restricciones para archivos grandes activadas	Restrições para arquivos grandes ativadas
+Large file restriction disabled	Restricciones para archivos grandes desactivadas	Restrições para arquivos grandes desativadas
+Define large file size (MB):	Tamaño mínimo de un archivo grande (MB):	Tamanho mínimo de um arquivo grande (MB):
+Disable syntax highlighting for large files	Desactivar el resaltado de sintaxis en archivos grandes	Desativar o realce de sintaxe em arquivos grandes
+Disable syntax for large files: on	Resaltado de sintaxis desactivado en archivos grandes	Realce de sintaxe desativado em arquivos grandes
+Disable syntax for large files: off	Resaltado de sintaxis permitido en archivos grandes	Realce de sintaxe permitido em arquivos grandes
+Large File Restriction	Restricciones para archivos grandes	Restrições para arquivos grandes
+Enable Clickable Link	Activar enlaces en el texto	Ativar links no texto
+Clickable URLs enabled	Enlaces activados	Links ativados
+Clickable URLs disabled	Enlaces desactivados	Links desativados
+No underline	Sin subrayado	Sem sublinhado
+Clickable URL underline hidden	Subrayado de enlaces oculto	Sublinhado dos links oculto
+Clickable URL underline shown	Subrayado de enlaces visible	Sublinhado dos links visível
+Clickable Link Settings	Ajustes de enlaces	Configurações de links
+Cloud	Nube	Nuvem
+Cloud sync is not yet implemented in Notepad Studio.	La sincronización en la nube aún no está disponible en Notepad Studio.	A sincronização na nuvem ainda não está disponível no Notepad Studio.
+URLs (http://, https://, ftp://, file://) become underlined when clickable links are on. {}+click opens in your default browser. Turn on No underline to drop the line while keeping the link colour.	Al activar los enlaces se subrayan las direcciones http://, https://, ftp:// y file://. Usa {}+clic para abrirlas en el navegador predeterminado. Activa «Sin subrayado» para conservar solo el color.	Com os links ativos, os endereços http://, https://, ftp:// e file:// ficam sublinhados. Use {}+clique para abri-los no navegador padrão. Ative “Sem sublinhado” para manter apenas a cor.
+Custom	Personalizado	Personalizado
+Use $(CURRENT_WORD) as a placeholder for the searched term.	Usa $(CURRENT_WORD) en lugar del término de búsqueda.	Use $(CURRENT_WORD) no lugar do termo de pesquisa.
+Search engine: {}	Motor de búsqueda: {}	Mecanismo de busca: {}
+custom URL	URL personalizada	URL personalizada
+Title Bar	Barra de título	Barra de título
+Show only filename in title bar	Mostrar solo el nombre del archivo en la barra de título	Mostrar apenas o nome do arquivo na barra de título
+Title bar shows filename only	La barra de título muestra solo el nombre del archivo	A barra de título mostra apenas o nome do arquivo
+Title bar shows full path	La barra de título muestra la ruta completa	A barra de título mostra o caminho completo
+Enable Save All confirm dialog	Pedir confirmación al guardar todo	Pedir confirmação ao salvar tudo
+Save All confirm dialog enabled	Guardar todo pide confirmación	Salvar tudo pede confirmação
+Save All confirm dialog disabled	Guardar todo no pide confirmación	Salvar tudo não pede confirmação
+Document switcher enabled	Selector de documentos activado	Seletor de documentos ativado
+Document switcher disabled	Selector de documentos desactivado	Seletor de documentos desativado
+Enable MRU behaviour	Ordenar por uso más reciente	Ordenar pelo uso mais recente
+Ctrl+TAB uses MRU order	Ctrl+TAB sigue el orden de uso más reciente	Ctrl+TAB segue a ordem de uso mais recente
+Ctrl+TAB uses positional order	Ctrl+TAB sigue el orden de las pestañas	Ctrl+TAB segue a ordem das abas
+Document Switcher (Ctrl+TAB)	Selector de documentos (Ctrl+TAB)	Seletor de documentos (Ctrl+TAB)

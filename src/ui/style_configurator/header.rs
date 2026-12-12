@@ -13,6 +13,7 @@ use gpui::{
     Styled, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::StyleConfiguratorDialog;
@@ -25,7 +26,7 @@ pub(super) fn render(
     let label = div()
         .min_w(rems(96. / 16.))
         .text_color(rgb(theme.text))
-        .child(SharedString::from("Select theme:"));
+        .child(SharedString::from(tr("Select theme:")));
 
     let combo = combo_button(theme, dialog, entity);
 
@@ -141,7 +142,7 @@ fn active_label_text(dialog: &StyleConfiguratorDialog) -> String {
         .themes
         .get(dialog.state.active_theme_idx)
         .map(|t| t.display_name.clone())
-        .unwrap_or_else(|| "(no themes)".to_string())
+        .unwrap_or_else(|| tr("(no themes)").to_string())
 }
 
 fn dropdown_panel(

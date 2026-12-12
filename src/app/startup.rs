@@ -204,7 +204,7 @@ fn failed(message: String, cx: &mut App) {
     cx.spawn(async move |cx| {
         let answer = rfd::AsyncMessageDialog::new().set_title(crate::consts::APP_NAME)
             .set_level(rfd::MessageLevel::Error).set_buttons(rfd::MessageButtons::YesNo)
-            .set_description(format!("Session recovery failed: {message}. Recovery backups have been retained. Retry recovery? Choosing No exits without changing recovery backups."))
+            .set_description(crate::i18n::format("Session recovery failed: {}. Recovery backups have been retained. Retry recovery? Choosing No exits without changing recovery backups.", &[&message]))
             .show().await;
         cx.update(|cx| answer_failure(&failure, answer == rfd::MessageDialogResult::Yes, cx));
     }).detach();

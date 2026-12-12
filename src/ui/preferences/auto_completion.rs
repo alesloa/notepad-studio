@@ -15,6 +15,7 @@
 
 use gpui::{IntoElement, ParentElement, Styled, WeakEntity, div, rems};
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, AutocompletionMode};
 use crate::theme::Theme;
 
@@ -47,6 +48,7 @@ fn autocompletion_group(
     let modes_row = div()
         .flex()
         .flex_row()
+        .flex_wrap()
         .gap(rems(20. / 16.))
         .child(mode_radio(
             theme,
@@ -349,9 +351,9 @@ fn pair_toggle(
             *field(&mut next) = new;
             settings::replace_and_save(next);
             this.last_action = Some(if new {
-                format!("Auto-insert {label}: on")
+                i18n::format("Auto-insert {}: on", &[&tr(label)])
             } else {
-                format!("Auto-insert {label}: off")
+                i18n::format("Auto-insert {}: off", &[&tr(label)])
             });
             cx.notify();
         });
@@ -372,7 +374,7 @@ fn mode_radio(
             let mut next = settings::snapshot();
             next.autocompletion_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!("Auto-completion mode: {} (engine pending)", mode_label(target)));
+            this.last_action = Some(i18n::format("Auto-completion mode: {}", &[&tr(mode_label(target))]));
             cx.notify();
         });
     })

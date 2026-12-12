@@ -10,6 +10,7 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::settings;
 use crate::theme::Theme;
 
@@ -98,12 +99,14 @@ pub(super) fn render(
                 .text_color(rgb(theme.chrome_text))
                 .text_size(rems(11. / 16.))
                 .child(SharedString::from(
-                    "Cloud sync is not yet implemented in Notepad Studio.",
+                    tr("Cloud sync is not yet implemented in Notepad Studio."),
                 ))
                 .into_any_element(),
         ],
     );
 
+    // workspace/mouse.rs::link_click uses the platform's primary modifier.
+    let modifier = if cfg!(target_os = "macos") { "Cmd" } else { "Ctrl" };
     body.child(
         div()
             .flex()
@@ -116,9 +119,10 @@ pub(super) fn render(
         div()
             .text_color(rgb(theme.chrome_text))
             .text_size(rems(11. / 16.))
-            .child(SharedString::from(
-                "URLs (http://, https://, ftp://, file://) become underlined when clickable links are on. Cmd+click opens in your default browser. Turn on No underline to drop the line while keeping the link colour.",
-            )),
+            .child(SharedString::from(i18n::format(
+                "URLs (http://, https://, ftp://, file://) become underlined when clickable links are on. {}+click opens in your default browser. Turn on No underline to drop the line while keeping the link colour.",
+                &[&modifier],
+            ))),
     )
     .into_any_element()
 }

@@ -1,0 +1,481 @@
+&File	&Archivo	&Arquivo
+&Edit	&Editar	&Editar
+&Search	&Buscar	&Pesquisar
+&View	&Ver	&Ver
+E&ncoding	&Codificación	&Codificação
+&Language	&Lenguaje	&Linguagem
+Se&ttings	Co&nfiguración	Co&nfigurações
+T&ools	&Herramientas	&Ferramentas
+&Macro	&Macro	&Macro
+&Run	E&jecutar	E&xecutar
+&Plugins	Com&plementos	Plu&gins
+Help	Ayuda	Ajuda
+About	Acerca de	Sobre
+About Notepad Studio	Acerca de Notepad Studio	Sobre o Notepad Studio
+Quit	Salir	Sair
+New Window	Nueva ventana	Nova janela
+New	Nuevo	Novo
+Open	Abrir	Abrir
+Open…	Abrir…	Abrir…
+Open Containing &Folder	Abrir &carpeta contenedora	Abrir &pasta do arquivo
+Open Containing Folder	Abrir carpeta contenedora	Abrir pasta do arquivo
+Explorer	Explorador de archivos	Explorador de Arquivos
+File Manager	Gestor de archivos	Gerenciador de arquivos
+Open containing folder in Command Prompt	Abrir carpeta en el símbolo del sistema	Abrir pasta no Prompt de Comando
+Open containing folder in PowerShell	Abrir carpeta en PowerShell	Abrir pasta no PowerShell
+Folder as Workspace	Carpeta como espacio de trabajo	Pasta como área de trabalho
+Containing Folder as Workspace	Carpeta contenedora como espacio de trabajo	Pasta do arquivo como área de trabalho
+Open in &Default Viewer	Abrir con el &visor predeterminado	Abrir no &visualizador padrão
+Open in Default Viewer	Abrir con el visor predeterminado	Abrir no visualizador padrão
+Open Folder as Workspace…	Abrir carpeta como espacio de trabajo…	Abrir pasta como área de trabalho…
+Open Folder as Workspace	Abrir carpeta como espacio de trabajo	Abrir pasta como área de trabalho
+Re&load from Disk	Vo&lver a cargar del disco	Recarregar do &disco
+Reload from Disk	Volver a cargar del disco	Recarregar do disco
+Open Recent (Empty)	Abrir recientes (vacío)	Abrir recentes (vazio)
+Clear Recent List	Limpiar lista de recientes	Limpar lista de recentes
+Save	Guardar	Salvar
+Save As…	Guardar como…	Salvar como…
+Save As	Guardar como	Salvar como
+Save a Cop&y As…	Guardar una co&pia como…	Salvar uma cóp&ia como…
+Save a Copy As	Guardar una copia como	Salvar uma cópia como
+Save As .docx…	Guardar como .docx…	Salvar como .docx…
+Save As .docx	Guardar como .docx	Salvar como .docx
+Save All	Guardar todo	Salvar tudo
+&Rename…	Cambiar &nombre…	&Renomear…
+Rename	Cambiar nombre	Renomear
+Close	Cerrar	Fechar
+Close All	Cerrar todo	Fechar tudo
+Close Tab	Cerrar pestaña	Fechar aba
+Close All Tabs	Cerrar todas las pestañas	Fechar todas as abas
+Close &Multiple Documents	Cerrar varios docu&mentos	Fechar vários docu&mentos
+Close All but Active Document	Cerrar todos menos el documento activo	Fechar todos exceto o documento ativo
+Close All to the Left	Cerrar todos a la izquierda	Fechar todos à esquerda
+Close All to the Right	Cerrar todos a la derecha	Fechar todos à direita
+Close All Unchanged	Cerrar todos sin cambios	Fechar todos sem alterações
+Move to Recycle &Bin	Mover a la papelera de &reciclaje	Mover para a &lixeira
+Move to &Trash	Mover a la papele&ra	Mover para a &lixeira
+Move to Recycle Bin	Mover a la papelera de reciclaje	Mover para a lixeira
+Move to Trash	Mover a la papelera	Mover para a lixeira
+Restore Recent Closed Tab	Reabrir última pestaña cerrada	Reabrir última aba fechada
+Exit	Salir	Sair
+(Empty)	(Vacío)	(Vazio)
+Clear List	Limpiar lista	Limpar lista
+Open Recent	Abrir recientes	Abrir recentes
+Could not find {}.\nRemove from recent list?	No se encontró {}.\n¿Quitar de la lista de recientes?	Não foi possível encontrar {}.\nRemover da lista de recentes?
+Undo	Deshacer	Desfazer
+Redo	Rehacer	Refazer
+Cut	Cortar	Recortar
+Copy	Copiar	Copiar
+Paste	Pegar	Colar
+Delete	Eliminar	Excluir
+Select All	Seleccionar todo	Selecionar tudo
+Begin/End Select	Iniciar o terminar selección	Iniciar ou terminar seleção
+Begin/End Select in Column Mode	Iniciar o terminar selección en columna	Iniciar ou terminar seleção em coluna
+Text Tools…	Herramientas de texto…	Ferramentas de texto…
+Clipboard History…	Historial del portapapeles…	Histórico da área de transferência…
+Character Panel…	Panel de caracteres…	Painel de caracteres…
+Spelling and Grammar	Ortografía y gramática	Ortografia e gramática
+Check Spelling	Revisar ortografía	Verificar ortografia
+Check Grammar	Revisar gramática	Verificar gramática
+Set Read-Only	Activar solo lectura	Definir como somente leitura
+Clear Read-Only Flag	Quitar atributo de solo lectura	Remover atributo de somente leitura
+Insert	Insertar	Inserir
+Date Time (short)	Fecha y hora (corta)	Data e hora (curta)
+Date Time (long)	Fecha y hora (larga)	Data e hora (longa)
+Date Time (customized)	Fecha y hora (personalizada)	Data e hora (personalizada)
+Copy to Clipboard	Copiar al portapapeles	Copiar para a área de transferência
+Current Full File path to Clipboard	Copiar ruta completa del archivo actual	Copiar caminho completo do arquivo atual
+Current Filename to Clipboard	Copiar nombre del archivo actual	Copiar nome do arquivo atual
+Current Dir. Path to Clipboard	Copiar ruta de la carpeta actual	Copiar caminho da pasta atual
+Copy All Filenames	Copiar todos los nombres de archivo	Copiar todos os nomes de arquivo
+Copy All File Paths	Copiar todas las rutas de archivo	Copiar todos os caminhos de arquivo
+Indent	Sangría	Recuo
+Increase Line Indent	Aumentar sangría de línea	Aumentar recuo da linha
+Decrease Line Indent	Reducir sangría de línea	Diminuir recuo da linha
+Convert Case to	Cambiar mayúsculas y minúsculas	Alterar maiúsculas e minúsculas
+UPPERCASE	MAYÚSCULAS	MAIÚSCULAS
+lowercase	minúsculas	minúsculas
+Proper Case	Inicial De Cada Palabra En Mayúscula	Iniciais Maiúsculas
+Proper Case (blend)	Inicial Mayúscula (conservar el resto)	Iniciais Maiúsculas (manter o restante)
+Sentence case	Tipo oración	Início de frase
+Sentence case (blend)	Tipo oración (conservar el resto)	Início de frase (manter o restante)
+iNVERT cASE	iNVERTIR mAYÚSCULAS Y mINÚSCULAS	iNVERTER mAIÚSCULAS E mINÚSCULAS
+rANdOm cASe	mAyÚsCuLaS aL aZaR	mAiÚsCuLaS aLeAtÓrIaS
+Line Operations	Operaciones de línea	Operações de linha
+Duplicate Current Line	Duplicar línea actual	Duplicar linha atual
+Remove Duplicate Lines	Eliminar líneas duplicadas	Remover linhas duplicadas
+Remove Consecutive Duplicate Lines	Eliminar líneas duplicadas consecutivas	Remover linhas duplicadas consecutivas
+Split Lines	Dividir líneas	Dividir linhas
+Join Lines	Unir líneas	Unir linhas
+Move Up Current Line	Subir línea actual	Mover linha atual para cima
+Move Down Current Line	Bajar línea actual	Mover linha atual para baixo
+Remove Empty Lines	Eliminar líneas vacías	Remover linhas vazias
+Remove Empty Lines (Containing Blank chars)	Eliminar líneas vacías o con solo espacios	Remover linhas vazias ou só com espaços
+Insert Blank Line Above Current	Insertar línea en blanco encima de la actual	Inserir linha em branco acima da atual
+Insert Blank Line Below Current	Insertar línea en blanco debajo de la actual	Inserir linha em branco abaixo da atual
+Reverse Line Order	Invertir orden de las líneas	Inverter ordem das linhas
+Randomize Line Order	Mezclar líneas al azar	Embaralhar linhas
+Sort Lines Lexicographically Ascending	Ordenar líneas por texto (ascendente)	Ordenar linhas por texto (crescente)
+Sort Lines Lex. Ascending Ignoring Case	Ordenar líneas por texto sin distinguir mayúsculas (ascendente)	Ordenar linhas por texto sem diferenciar caixa (crescente)
+Sort Lines In Locale Order Ascending	Ordenar líneas por orden regional (ascendente)	Ordenar linhas por ordem regional (crescente)
+Sort Lines As Integers Ascending	Ordenar líneas por enteros (ascendente)	Ordenar linhas por inteiros (crescente)
+Sort Lines as Integers Ascending	Ordenar líneas por enteros (ascendente)	Ordenar linhas por inteiros (crescente)
+Sort Lines As Decimals (Comma) Ascending	Ordenar líneas por decimales con coma (ascendente)	Ordenar linhas por decimais com vírgula (crescente)
+Sort Lines as Decimals (Comma) Ascending	Ordenar líneas por decimales con coma (ascendente)	Ordenar linhas por decimais com vírgula (crescente)
+Sort Lines As Decimals (Dot) Ascending	Ordenar líneas por decimales con punto (ascendente)	Ordenar linhas por decimais com ponto (crescente)
+Sort Lines as Decimals (Dot) Ascending	Ordenar líneas por decimales con punto (ascendente)	Ordenar linhas por decimais com ponto (crescente)
+Sort Lines By Length Ascending	Ordenar líneas por longitud (ascendente)	Ordenar linhas por comprimento (crescente)
+Sort Lines Lexicographically Descending	Ordenar líneas por texto (descendente)	Ordenar linhas por texto (decrescente)
+Sort Lines Lex. Descending Ignoring Case	Ordenar líneas por texto sin distinguir mayúsculas (descendente)	Ordenar linhas por texto sem diferenciar caixa (decrescente)
+Sort Lines In Locale Order Descending	Ordenar líneas por orden regional (descendente)	Ordenar linhas por ordem regional (decrescente)
+Sort Lines As Integers Descending	Ordenar líneas por enteros (descendente)	Ordenar linhas por inteiros (decrescente)
+Sort Lines as Integers Descending	Ordenar líneas por enteros (descendente)	Ordenar linhas por inteiros (decrescente)
+Sort Lines As Decimals (Comma) Descending	Ordenar líneas por decimales con coma (descendente)	Ordenar linhas por decimais com vírgula (decrescente)
+Sort Lines as Decimals (Comma) Descending	Ordenar líneas por decimales con coma (descendente)	Ordenar linhas por decimais com vírgula (decrescente)
+Sort Lines As Decimals (Dot) Descending	Ordenar líneas por decimales con punto (descendente)	Ordenar linhas por decimais com ponto (decrescente)
+Sort Lines as Decimals (Dot) Descending	Ordenar líneas por decimales con punto (descendente)	Ordenar linhas por decimais com ponto (decrescente)
+Sort Lines By Length Descending	Ordenar líneas por longitud (descendente)	Ordenar linhas por comprimento (decrescente)
+Comment/Uncomment	Comentar o descomentar	Comentar ou descomentar
+Toggle Block Comment	Alternar comentario de bloque	Alternar comentário de bloco
+Block Comment	Comentar bloque	Comentar bloco
+Block Uncomment	Descomentar bloque	Descomentar bloco
+Toggle Stream Comment	Alternar comentario de selección	Alternar comentário da seleção
+Stream Uncomment	Descomentar selección	Descomentar seleção
+Auto-Completion	Autocompletado	Preenchimento automático
+Function Completion	Completar función	Completar função
+Word Completion	Completar palabra	Completar palavra
+Function and Word Completion	Completar función y palabra	Completar função e palavra
+Function Parameters Hint	Mostrar parámetros de función	Mostrar parâmetros da função
+Function Parameters Previous Hint	Ver parámetros de la firma anterior	Ver parâmetros da assinatura anterior
+Function Parameters Next Hint	Ver parámetros de la firma siguiente	Ver parâmetros da próxima assinatura
+EOL Conversion	Convertir finales de línea	Converter finais de linha
+Blank Operations	Operaciones con espacios	Operações com espaços
+Trim Trailing Space	Quitar espacios finales	Remover espaços finais
+Trim Leading Space	Quitar espacios iniciales	Remover espaços iniciais
+Trim Leading and Trailing Space	Quitar espacios iniciales y finales	Remover espaços iniciais e finais
+EOL to Space	Convertir finales de línea en espacios	Converter finais de linha em espaços
+Remove Unnecessary Blank and EOL	Quitar espacios y saltos de línea innecesarios	Remover espaços e quebras de linha desnecessários
+TAB to Space	Convertir tabulaciones en espacios	Converter tabulações em espaços
+Space to TAB (All)	Convertir espacios en tabulaciones (todos)	Converter espaços em tabulações (todos)
+Space to TAB (Leading)	Convertir espacios en tabulaciones (iniciales)	Converter espaços em tabulações (iniciais)
+Insert Blank Line Above	Insertar línea en blanco arriba	Inserir linha em branco acima
+Insert Blank Line Below	Insertar línea en blanco abajo	Inserir linha em branco abaixo
+On Selection	En la selección	Na seleção
+Open File	Abrir archivo	Abrir arquivo
+Open in New Instance	Abrir en otra instancia	Abrir em nova instância
+Open Containing Folder in Explorer	Abrir carpeta en el Explorador	Abrir pasta no Explorador
+Open Containing Folder in cmd	Abrir carpeta en cmd	Abrir pasta no cmd
+Search on Internet	Buscar en Internet	Pesquisar na internet
+Send via Email	Enviar por correo electrónico	Enviar por e-mail
+Find…	Buscar…	Localizar…
+Find Next	Buscar siguiente	Localizar próxima ocorrência
+Find Previous	Buscar anterior	Localizar ocorrência anterior
+Find All in Current Document	Buscar todo en el documento actual	Localizar tudo no documento atual
+Count	Contar	Contar
+Replace…	Reemplazar…	Substituir…
+Go to Line…	Ir a la línea…	Ir para a linha…
+Go to Matching Brace	Ir al delimitador correspondiente	Ir para o delimitador correspondente
+Select All In-between {} [] or ()	Seleccionar todo entre {} [] o ()	Selecionar tudo entre {} [] ou ()
+Find in Files…	Buscar en archivos…	Localizar em arquivos…
+Find in Projects…	Buscar en proyectos…	Localizar em projetos…
+Mark…	Marcar…	Marcar…
+Clear all marks	Borrar todas las marcas	Limpar todas as marcas
+Copy Marked Text	Copiar texto marcado	Copiar texto marcado
+Bookmark	Marcadores	Favoritos
+Toggle Bookmark	Alternar marcador	Alternar favorito
+Next Bookmark	Marcador siguiente	Próximo favorito
+Previous Bookmark	Marcador anterior	Favorito anterior
+Clear All Bookmarks	Borrar todos los marcadores	Limpar todos os favoritos
+Cut Bookmarked Lines	Cortar líneas con marcador	Recortar linhas favoritas
+Copy Bookmarked Lines	Copiar líneas con marcador	Copiar linhas favoritas
+Paste to (Replace) Bookmarked Lines	Pegar y reemplazar líneas con marcador	Colar e substituir linhas favoritas
+Remove Bookmarked Lines	Eliminar líneas con marcador	Remover linhas favoritas
+Remove Non-Bookmarked Lines	Eliminar líneas sin marcador	Remover linhas sem favorito
+Inverse Bookmarks	Invertir marcadores	Inverter favoritos
+Toggle Theme	Cambiar tema	Alternar tema
+Zoom In	Acercar	Ampliar
+Zoom Out	Alejar	Reduzir
+Reset Zoom	Restablecer zoom	Redefinir zoom
+Word Wrap	Ajuste de línea	Quebra automática de linha
+Show Whitespace	Mostrar espacios en blanco	Mostrar espaços em branco
+Toggle Full Screen	Alternar pantalla completa	Alternar tela cheia
+Ta&b	&Pestaña	&Aba
+First Tab	Primera pestaña	Primeira aba
+Last Tab	Última pestaña	Última aba
+Next Tab	Pestaña siguiente	Próxima aba
+Previous Tab	Pestaña anterior	Aba anterior
+Move to Start	Mover al principio	Mover para o início
+Move to End	Mover al final	Mover para o fim
+Move Tab Forward	Adelantar pestaña	Avançar aba
+Move Tab Backward	Retroceder pestaña	Recuar aba
+Remove Color	Quitar color	Remover cor
+None (Normal Text)	Ninguno (texto normal)	Nenhuma (texto normal)
+Preferences​…	Preferencias​…	Preferências​…
+Style Configurator…	Configurador de estilos…	Configurador de estilos…
+Shortcut Mapper…	Atajos de teclado…	Atalhos de teclado…
+Generate...	Generar...	Gerar...
+Generate from files...	Generar a partir de archivos...	Gerar a partir de arquivos...
+Generate from selection into clipboard	Generar a partir de la selección y copiar	Gerar a partir da seleção e copiar
+Start/Stop Recording	Iniciar o detener grabación	Iniciar ou parar gravação
+Playback	Reproducir	Reproduzir
+Run a Macro Multiple Times…	Ejecutar una macro varias veces…	Executar uma macro várias vezes…
+Save Currently Recorded Macro…	Guardar la macro grabada…	Salvar a macro gravada…
+&Run...	&Ejecutar...	&Executar...
+Validate shortcuts.xml	Validar shortcuts.xml	Validar shortcuts.xml
+Open Plugins Folder	Abrir carpeta de complementos	Abrir pasta de plugins
+No plugins installed	No hay complementos instalados	Nenhum plugin instalado
+Drop a .dylib / .so / .dll in the plugins folder	Coloca un archivo .dylib, .so o .dll en la carpeta de complementos	Coloque um arquivo .dylib, .so ou .dll na pasta de plugins
+1st Tab	Pestaña 1	Aba 1
+Go to Tab 1	Ir a la pestaña 1	Ir para a aba 1
+Apply Color 1	Aplicar color 1	Aplicar cor 1
+2nd Tab	Pestaña 2	Aba 2
+Go to Tab 2	Ir a la pestaña 2	Ir para a aba 2
+Apply Color 2	Aplicar color 2	Aplicar cor 2
+3rd Tab	Pestaña 3	Aba 3
+Go to Tab 3	Ir a la pestaña 3	Ir para a aba 3
+Apply Color 3	Aplicar color 3	Aplicar cor 3
+4th Tab	Pestaña 4	Aba 4
+Go to Tab 4	Ir a la pestaña 4	Ir para a aba 4
+Apply Color 4	Aplicar color 4	Aplicar cor 4
+5th Tab	Pestaña 5	Aba 5
+Go to Tab 5	Ir a la pestaña 5	Ir para a aba 5
+Apply Color 5	Aplicar color 5	Aplicar cor 5
+6th Tab	Pestaña 6	Aba 6
+Go to Tab 6	Ir a la pestaña 6	Ir para a aba 6
+7th Tab	Pestaña 7	Aba 7
+Go to Tab 7	Ir a la pestaña 7	Ir para a aba 7
+8th Tab	Pestaña 8	Aba 8
+Go to Tab 8	Ir a la pestaña 8	Ir para a aba 8
+9th Tab	Pestaña 9	Aba 9
+Go to Tab 9	Ir a la pestaña 9	Ir para a aba 9
+Language: C	Lenguaje: C	Linguagem: C
+Language: C#	Lenguaje: C#	Linguagem: C#
+Language: C++	Lenguaje: C++	Linguagem: C++
+Language: CSS	Lenguaje: CSS	Linguagem: CSS
+Language: Go	Lenguaje: Go	Linguagem: Go
+Language: HTML	Lenguaje: HTML	Linguagem: HTML
+Language: Java	Lenguaje: Java	Linguagem: Java
+Language: JavaScript	Lenguaje: JavaScript	Linguagem: JavaScript
+Language: JSON	Lenguaje: JSON	Linguagem: JSON
+Language: Lua	Lenguaje: Lua	Linguagem: Lua
+Language: Markdown	Lenguaje: Markdown	Linguagem: Markdown
+Language: PHP	Lenguaje: PHP	Linguagem: PHP
+Language: PowerShell	Lenguaje: PowerShell	Linguagem: PowerShell
+Language: Python	Lenguaje: Python	Linguagem: Python
+Language: Ruby	Lenguaje: Ruby	Linguagem: Ruby
+Language: Rust	Lenguaje: Rust	Linguagem: Rust
+Language: SCSS	Lenguaje: SCSS	Linguagem: SCSS
+Language: Shell	Lenguaje: Shell	Linguagem: Shell
+Language: SQL	Lenguaje: SQL	Linguagem: SQL
+Language: Swift	Lenguaje: Swift	Linguagem: Swift
+Language: TOML	Lenguaje: TOML	Linguagem: TOML
+Language: TSX	Lenguaje: TSX	Linguagem: TSX
+Language: TypeScript	Lenguaje: TypeScript	Linguagem: TypeScript
+Language: XML	Lenguaje: XML	Linguagem: XML
+Language: YAML	Lenguaje: YAML	Linguagem: YAML
+MD5: Generate...	MD5: Generar...	MD5: Gerar...
+MD5: Generate from files...	MD5: Generar a partir de archivos...	MD5: Gerar a partir de arquivos...
+MD5: Generate from selection into clipboard	MD5: Generar a partir de la selección y copiar	MD5: Gerar a partir da seleção e copiar
+SHA-1: Generate...	SHA-1: Generar...	SHA-1: Gerar...
+SHA-1: Generate from files...	SHA-1: Generar a partir de archivos...	SHA-1: Gerar a partir de arquivos...
+SHA-1: Generate from selection into clipboard	SHA-1: Generar a partir de la selección y copiar	SHA-1: Gerar a partir da seleção e copiar
+SHA-256: Generate...	SHA-256: Generar...	SHA-256: Gerar...
+SHA-256: Generate from files...	SHA-256: Generar a partir de archivos...	SHA-256: Gerar a partir de arquivos...
+SHA-256: Generate from selection into clipboard	SHA-256: Generar a partir de la selección y copiar	SHA-256: Gerar a partir da seleção e copiar
+SHA-512: Generate...	SHA-512: Generar...	SHA-512: Gerar...
+SHA-512: Generate from files...	SHA-512: Generar a partir de archivos...	SHA-512: Gerar a partir de arquivos...
+SHA-512: Generate from selection into clipboard	SHA-512: Generar a partir de la selección y copiar	SHA-512: Gerar a partir da seleção e copiar
+Backspace	Borrar hacia atrás	Apagar para trás
+Delete Word Left	Eliminar palabra a la izquierda	Excluir palavra à esquerda
+Delete Word Right	Eliminar palabra a la derecha	Excluir palavra à direita
+Delete to Line Start	Eliminar hasta el inicio de línea	Excluir até o início da linha
+Delete to Line End	Eliminar hasta el final de línea	Excluir até o fim da linha
+Scroll Line Up	Desplazar una línea hacia arriba	Rolar uma linha para cima
+Scroll Line Down	Desplazar una línea hacia abajo	Rolar uma linha para baixo
+Toggle Overtype	Alternar modo sobrescritura	Alternar modo de sobrescrita
+Insert Newline	Insertar salto de línea	Inserir quebra de linha
+Insert Tab	Insertar tabulación	Inserir tabulação
+Backward Tab	Tabulación inversa	Tabulação inversa
+Duplicate Selection or Line	Duplicar selección o línea	Duplicar seleção ou linha
+CSV: Fill Right	CSV: Rellenar a la derecha	CSV: Preencher à direita
+CSV: Insert Today's Date	CSV: Insertar fecha de hoy	CSV: Inserir data de hoje
+CSV: Insert Now Time	CSV: Insertar hora actual	CSV: Inserir hora atual
+Move Line Up	Subir línea	Mover linha para cima
+Move Line Down	Bajar línea	Mover linha para baixo
+Delete Line	Eliminar línea	Excluir linha
+Character Panel	Panel de caracteres	Painel de caracteres
+Clipboard History	Historial del portapapeles	Histórico da área de transferência
+On Selection: Open Containing Folder	Selección: Abrir carpeta contenedora	Seleção: Abrir pasta do arquivo
+On Selection: Open Containing Folder in Terminal	Selección: Abrir carpeta en la terminal	Seleção: Abrir pasta no terminal
+Text Tools	Herramientas de texto	Ferramentas de texto
+Check Spelling and Grammar	Revisar ortografía y gramática	Verificar ortografia e gramática
+Move Left	Mover a la izquierda	Mover para a esquerda
+Move Right	Mover a la derecha	Mover para a direita
+Move Up	Mover hacia arriba	Mover para cima
+Move Down	Mover hacia abajo	Mover para baixo
+Select Left	Seleccionar a la izquierda	Selecionar à esquerda
+Select Right	Seleccionar a la derecha	Selecionar à direita
+Select Up	Seleccionar hacia arriba	Selecionar para cima
+Select Down	Seleccionar hacia abajo	Selecionar para baixo
+Page Up	Retroceder página	Página anterior
+Page Down	Avanzar página	Próxima página
+Select Page Up	Seleccionar una página hacia arriba	Selecionar uma página acima
+Select Page Down	Seleccionar una página hacia abajo	Selecionar uma página abaixo
+Move to Line Start	Ir al inicio de línea	Ir para o início da linha
+Move to Line End	Ir al final de línea	Ir para o fim da linha
+Select to Line Start	Seleccionar hasta el inicio de línea	Selecionar até o início da linha
+Select to Line End	Seleccionar hasta el final de línea	Selecionar até o fim da linha
+Move Word Left	Mover una palabra a la izquierda	Mover uma palavra à esquerda
+Move Word Right	Mover una palabra a la derecha	Mover uma palavra à direita
+Select Word Left	Seleccionar palabra a la izquierda	Selecionar palavra à esquerda
+Select Word Right	Seleccionar palabra a la derecha	Selecionar palavra à direita
+Move to Document Start	Ir al inicio del documento	Ir para o início do documento
+Move to Document End	Ir al final del documento	Ir para o fim do documento
+Select to Document Start	Seleccionar hasta el inicio del documento	Selecionar até o início do documento
+Select to Document End	Seleccionar hasta el final del documento	Selecionar até o fim do documento
+Extend Block Up	Extender bloque hacia arriba	Estender bloco para cima
+Extend Block Down	Extender bloque hacia abajo	Estender bloco para baixo
+Extend Block Left	Extender bloque a la izquierda	Estender bloco à esquerda
+Extend Block Right	Extender bloque a la derecha	Estender bloco à direita
+Find	Buscar	Localizar
+Close Find	Cerrar búsqueda	Fechar pesquisa
+Replace	Reemplazar	Substituir
+Go to Line	Ir a la línea	Ir para a linha
+Find in Files	Buscar en archivos	Localizar em arquivos
+Find in Projects	Buscar en proyectos	Localizar em projetos
+Mark	Marcar	Marcar
+Next Tab (Visual)	Pestaña siguiente (orden visual)	Próxima aba (ordem visual)
+Previous Tab (Visual)	Pestaña anterior (orden visual)	Aba anterior (ordem visual)
+CSV: Toggle Filter Row	CSV: Alternar fila de filtros	CSV: Alternar linha de filtros
+Language: None (Normal Text)	Lenguaje: Ninguno (texto normal)	Linguagem: Nenhuma (texto normal)
+Run a Macro Multiple Times	Ejecutar una macro varias veces	Executar uma macro várias vezes
+Save Currently Recorded Macro	Guardar la macro grabada	Salvar a macro gravada
+Run...	Ejecutar...	Executar...
+Open Preferences	Abrir preferencias	Abrir preferências
+Open Style Configurator	Abrir configurador de estilos	Abrir configurador de estilos
+Shortcut Mapper	Atajos de teclado	Atalhos de teclado
+Rich-doc: Promote Heading	Texto enriquecido: Subir nivel del título	Texto formatado: Promover título
+Rich-doc: Demote Heading	Texto enriquecido: Bajar nivel del título	Texto formatado: Rebaixar título
+Start Recording	Iniciar grabación	Iniciar gravação
+Stop Recording	Detener grabación	Parar gravação
+Run Macro Multiple Times…	Ejecutar macro varias veces…	Executar macro várias vezes…
+Save Current Macro…	Guardar macro actual…	Salvar macro atual…
+View Source	Ver código fuente	Ver código-fonte
+View Preview	Ver vista previa	Ver prévia
+Bold (whole paragraph)	Negrita (párrafo completo)	Negrito (parágrafo inteiro)
+Italic (whole paragraph)	Cursiva (párrafo completo)	Itálico (parágrafo inteiro)
+Underline (whole paragraph)	Subrayado (párrafo completo)	Sublinhado (parágrafo inteiro)
+Strikethrough (whole paragraph)	Tachado (párrafo completo)	Tachado (parágrafo inteiro)
+Font Color… (whole paragraph)	Color de letra… (párrafo completo)	Cor da fonte… (parágrafo inteiro)
+Hyperlink… (whole paragraph)	Hipervínculo… (párrafo completo)	Hiperlink… (parágrafo inteiro)
+Align Left	Alinear a la izquierda	Alinhar à esquerda
+Align Center	Centrar	Centralizar
+Align Right	Alinear a la derecha	Alinhar à direita
+Justify	Justificar	Justificar
+Increase Indent	Aumentar sangría	Aumentar recuo
+Decrease Indent	Reducir sangría	Diminuir recuo
+Bulleted list	Lista con viñetas	Lista com marcadores
+Numbered list	Lista numerada	Lista numerada
+Promote heading (Paragraph → H3 → H2 → H1)	Subir nivel del título (párrafo → H3 → H2 → H1)	Promover título (parágrafo → H3 → H2 → H1)
+Demote heading (H1 → H2 → … → H6 → Paragraph)	Bajar nivel del título (H1 → H2 → … → H6 → párrafo)	Rebaixar título (H1 → H2 → … → H6 → parágrafo)
+Bold	Negrita	Negrito
+Markdown: Bold	Markdown: Negrita	Markdown: Negrito
+Italic	Cursiva	Itálico
+Markdown: Italic	Markdown: Cursiva	Markdown: Itálico
+Strikethrough	Tachado	Tachado
+Markdown: Strikethrough	Markdown: Tachado	Markdown: Tachado
+Inline Code	Código en línea	Código em linha
+Markdown: Inline Code	Markdown: Código en línea	Markdown: Código em linha
+Heading 1	Título 1	Título 1
+Markdown: Heading 1	Markdown: Título 1	Markdown: Título 1
+Heading 2	Título 2	Título 2
+Markdown: Heading 2	Markdown: Título 2	Markdown: Título 2
+Heading 3	Título 3	Título 3
+Markdown: Heading 3	Markdown: Título 3	Markdown: Título 3
+Bullet List	Lista con viñetas	Lista com marcadores
+Markdown: Bullet List	Markdown: Lista con viñetas	Markdown: Lista com marcadores
+Numbered List	Lista numerada	Lista numerada
+Markdown: Ordered List	Markdown: Lista numerada	Markdown: Lista numerada
+Task List	Lista de tareas	Lista de tarefas
+Markdown: Task List	Markdown: Lista de tareas	Markdown: Lista de tarefas
+Block Quote	Bloque de cita	Bloco de citação
+Markdown: Block Quote	Markdown: Bloque de cita	Markdown: Bloco de citação
+Code Block	Bloque de código	Bloco de código
+Markdown: Code Block	Markdown: Bloque de código	Markdown: Bloco de código
+Link	Enlace	Link
+Markdown: Link	Markdown: Enlace	Markdown: Link
+Image	Imagen	Imagem
+Markdown: Image	Markdown: Imagen	Markdown: Imagem
+Horizontal Rule	Línea horizontal	Linha horizontal
+Markdown: Horizontal Rule	Markdown: Línea horizontal	Markdown: Linha horizontal
+Remove	Quitar	Remover
+Add to Dictionary	Añadir al diccionario	Adicionar ao dicionário
+Ignore Word for This Session	Omitir palabra durante esta sesión	Ignorar palavra nesta sessão
+Close Multiple Tabs	Cerrar varias pestañas	Fechar várias abas
+Open into	Abrir en	Abrir em
+Reload	Volver a cargar	Recarregar
+Print	Imprimir	Imprimir
+Read-Only	Solo lectura	Somente leitura
+Move Document	Mover documento	Mover documento
+Apply Color to Tab	Aplicar color a la pestaña	Aplicar cor à aba
+Open Containing Folder in Finder	Abrir carpeta en Finder	Abrir pasta no Finder
+Open Containing Folder in File Manager	Abrir carpeta en el gestor de archivos	Abrir pasta no gerenciador de arquivos
+Open Containing Folder in Terminal	Abrir carpeta en la terminal	Abrir pasta no terminal
+Close All BUT This	Cerrar todas menos esta	Fechar todas exceto esta
+Open Containing Folder as Workspace	Abrir carpeta como espacio de trabajo	Abrir pasta como área de trabalho
+Copy Full File Path	Copiar ruta completa del archivo	Copiar caminho completo do arquivo
+Copy Filename	Copiar nombre del archivo	Copiar nome do arquivo
+Copy Current Dir. Path	Copiar ruta de la carpeta actual	Copiar caminho da pasta atual
+Move to Other View	Mover a la otra vista	Mover para a outra exibição
+Clone to Other View	Duplicar en la otra vista	Clonar na outra exibição
+Move to New Instance	Mover a otra instancia	Mover para nova instância
+Reveal in Tab	Mostrar en pestaña	Mostrar na aba
+Copy Full Path	Copiar ruta completa	Copiar caminho completo
+New File…	Nuevo archivo…	Novo arquivo…
+New Folder…	Nueva carpeta…	Nova pasta…
+Refresh	Actualizar	Atualizar
+Collapse All Below	Contraer todo a partir de aquí	Recolher tudo abaixo
+Remove from Workspace	Quitar del espacio de trabajo	Remover da área de trabalho
+Hide Hidden Files	Ocultar archivos ocultos	Ocultar arquivos ocultos
+Show Hidden Files	Mostrar archivos ocultos	Mostrar arquivos ocultos
+Open in Finder	Abrir en Finder	Abrir no Finder
+Open in Explorer	Abrir en el Explorador	Abrir no Explorador
+Open in File Manager	Abrir en el gestor de archivos	Abrir no gerenciador de arquivos
+Open in Terminal	Abrir en la terminal	Abrir no terminal
+Open in cmd	Abrir en cmd	Abrir no cmd
+Reveal failed: {}	No se pudo mostrar el archivo: {}	Não foi possível mostrar o arquivo: {}
+Open terminal failed: {}	No se pudo abrir la terminal: {}	Não foi possível abrir o terminal: {}
+Added '{}' as workspace root ({} total)	Se añadió «{}» al espacio de trabajo ({} en total)	“{}” foi adicionado à área de trabalho ({} no total)
+Open in default viewer failed: {}	No se pudo abrir con el visor predeterminado: {}	Não foi possível abrir no visualizador padrão: {}
+Copied full path	Ruta completa copiada	Caminho completo copiado
+Copied filename	Nombre del archivo copiado	Nome do arquivo copiado
+Copied directory path	Ruta de la carpeta copiada	Caminho da pasta copiado
+Print not yet implemented	La impresión aún no está disponible	A impressão ainda não está disponível
+Cannot transfer a tab whose file is still loading	No se puede transferir una pestaña mientras se carga el archivo	Não é possível transferir a aba enquanto o arquivo é carregado
+Document kept in this window: {}	El documento se conservó en esta ventana: {}	O documento foi mantido nesta janela: {}
+Could not open a destination window: {}. Try Open in New Instance again.	No se pudo abrir la ventana de destino: {}. Vuelve a intentar «Abrir en otra instancia».	Não foi possível abrir a janela de destino: {}. Tente “Abrir em nova instância” novamente.
+Document copy kept in this window: {}	La copia del documento se conservó en esta ventana: {}	A cópia do documento foi mantida nesta janela: {}
+Main menu	Menú principal	Menu principal
+Action	Acción	Ação
+Shortcut	Atajo	Atalho
+Press a key…	Pulsa una tecla…	Pressione uma tecla…
+Override	Reasignar	Substituir
+Cancel	Cancelar	Cancelar
+Cancel Capture	Cancelar captura	Cancelar captura
+Modify	Modificar	Modificar
+Clear	Borrar	Limpar
+Reset Row	Restaurar fila	Restaurar linha
+Reset All	Restaurar todo	Restaurar tudo
+{} is already mapped to {}. Override?	{} ya está asignado a {}. ¿Reasignar?	{} já está atribuído a {}. Substituir?
+Press a key combination… (Esc to cancel)	Pulsa una combinación de teclas… (Esc para cancelar)	Pressione uma combinação de teclas… (Esc para cancelar)
+Conflict owner no longer in catalog; aborted.	La acción en conflicto ya no está en el catálogo. Se canceló el cambio.	A ação em conflito não está mais no catálogo. Alteração cancelada.
+Overrode {}. Click Save to persist.	Se reasignó {}. Haz clic en Guardar para aplicar los cambios.	{} foi substituído. Clique em Salvar para aplicar as alterações.
+{} unbound. Click Save to persist.	Se quitó el atajo de {}. Haz clic en Guardar para aplicar los cambios.	Atalho de {} removido. Clique em Salvar para aplicar as alterações.
+Reset {} to default. Click Save to persist.	Se restauró el atajo de {}. Haz clic en Guardar para aplicar los cambios.	Atalho padrão de {} restaurado. Clique em Salvar para aplicar as alterações.
+All shortcuts reset to defaults. Click Save to persist.	Se restauraron los atajos predeterminados. Haz clic en Guardar para aplicar los cambios.	Atalhos padrão restaurados. Clique em Salvar para aplicar as alterações.
+Cannot record {}. Try a different chord.	No se puede registrar {}. Prueba otra combinación.	Não foi possível registrar {}. Tente outra combinação.
+Captured {}. Click Save to persist.	Se registró {}. Haz clic en Guardar para aplicar los cambios.	{} registrado. Clique em Salvar para aplicar as alterações.
+Saved.	Guardado.	Salvo.
+Save failed: {}	No se pudo guardar: {}	Falha ao salvar: {}
+(none)	(ninguno)	(nenhum)
+(unknown)	(desconocido)	(desconhecido)

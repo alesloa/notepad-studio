@@ -150,7 +150,7 @@ impl Workspace {
         let buffer = match read_buffer(&path) {
             Ok(buffer) => buffer,
             Err(err) => {
-                self.set_status(format!("Failed to open {display}: {err}"));
+                self.set_status(crate::i18n::format("Failed to open {}: {}", &[&display, &err]));
                 cx.notify();
                 return;
             }
@@ -183,7 +183,7 @@ impl Workspace {
         if lossy_decode {
             self.set_status(lossy_decode_status(&basename, enc));
         } else {
-            self.set_status(format!("Opened {basename}"));
+            self.set_status(crate::i18n::format("Opened {}", &[&basename]));
         }
         self.last_lines.clear();
         self.caret_visible = true;
@@ -212,7 +212,7 @@ impl Workspace {
         let raw_bytes = match std::fs::read(&path) {
             Ok(b) => b,
             Err(err) => {
-                self.set_status(format!("Failed to open change.log: {err}"));
+                self.set_status(crate::i18n::format("Failed to open {}: {}", &[&"change.log", &err]));
                 cx.notify();
                 return;
             }
@@ -233,7 +233,7 @@ impl Workspace {
             highlights: std::sync::Arc::new(Vec::new()),
             loading: None,
             new_label: None,
-            new_label_is_custom: false,
+            new_label_is_custom: false, new_label_is_numbered: false,
             read_only: true,
             tab_color: None,
             is_changelog: true,
@@ -278,7 +278,7 @@ impl Workspace {
             .or_else(dirs::home_dir);
 
         cx.spawn_in(window, async move |this, cx| {
-            let mut dialog = rfd::AsyncFileDialog::new().set_title("Open File");
+            let mut dialog = rfd::AsyncFileDialog::new().set_title(crate::i18n::tr("Open File"));
             if let Some(dir) = starting {
                 dialog = dialog.set_directory(dir);
             }
@@ -316,7 +316,7 @@ impl Workspace {
 
         cx.spawn_in(window, async move |this, cx| {
             let mut dialog =
-                rfd::AsyncFileDialog::new().set_title("Open Folder as Workspace");
+                rfd::AsyncFileDialog::new().set_title(crate::i18n::tr("Open Folder as Workspace"));
             if let Some(dir) = starting {
                 dialog = dialog.set_directory(dir);
             }
@@ -370,9 +370,9 @@ impl Workspace {
 
         if dir_count > 0 {
             let msg = if dir_count == 1 {
-                "Cannot open folder. Drop a file instead.".to_string()
+                crate::i18n::tr("Cannot open folder. Drop a file instead.").to_string()
             } else {
-                format!("Cannot open {dir_count} folders. Drop files instead.")
+                crate::i18n::format("Cannot open {} folders. Drop files instead.", &[&dir_count])
             };
             cx.spawn_in(window, async move |_this, _cx| {
                 rfd::AsyncMessageDialog::new()
@@ -469,10 +469,10 @@ impl Workspace {
         match self.write_active_to_disk() {
             Ok(()) => {
                 let name = self.buffer().display_short_name().to_string();
-                self.set_status(format!("Saved {name}"));
+                self.set_status(crate::i18n::format("Saved {}", &[&name]));
             }
             Err(err) => {
-                self.set_status(format!("Save failed: {err}"));
+                self.set_status(crate::i18n::format("Save failed: {}", &[&err]));
             }
         }
         self.save_session(cx);
@@ -529,15 +529,15 @@ impl Workspace {
                 });
                 let saved = match outcome {
                     Some(Ok(name)) => {
-                        w.set_status(format!("Saved {name}"));
+                        w.set_status(crate::i18n::format("Saved {}", &[&name]));
                         true
                     }
                     Some(Err(err)) => {
-                        w.set_status(format!("Save failed: {err}"));
+                        w.set_status(crate::i18n::format("Save failed: {}", &[&err]));
                         false
                     }
                     None => {
-                        w.set_status("Not saved: the tab was closed".to_string());
+                        w.set_status("Not saved: the tab was closed");
                         false
                     }
                 };
@@ -799,10 +799,10 @@ fn write_file_safely_with_restore(
 /// Status line for a file whose bytes didn't decode cleanly. Shared by the
 /// synchronous and streaming open paths.
 pub(crate) fn lossy_decode_status(name: &str, enc: Encoding) -> String {
-    format!(
-        "Opened {name} read-only: it has malformed {} data, shown as U+FFFD. \
+    crate::i18n::format(
+        "Opened {} read-only: it has malformed {} data, shown as U+FFFD. \
          Saving would replace those bytes; clear Read-Only to edit anyway.",
-        enc.label()
+        &[&name, &enc.label()]
     )
 }
 
@@ -849,22 +849,27 @@ fn suggested_save_name(buffer: &Buffer) -> String {
 }
 
 pub(crate) async fn show_dirty_close_dialog(name: String) -> CloseDecision {
+    // Keep the labels used to construct the native dialog across the await.
+    let save = crate::i18n::tr("Save");
+    let discard = crate::i18n::tr("Don't Save");
     let result = rfd::AsyncMessageDialog::new()
         .set_level(rfd::MessageLevel::Warning)
         .set_title(APP_NAME)
-        .set_description(format!(
-            "{name} has unsaved changes. Save before closing?"
-        ))
+        .set_description(crate::i18n::format("{} has unsaved changes. Save before closing?", &[&name]))
         .set_buttons(rfd::MessageButtons::YesNoCancelCustom(
-            "Save".to_string(),
-            "Don't Save".to_string(),
-            "Cancel".to_string(),
+            save.to_string(),
+            discard.to_string(),
+            crate::i18n::tr("Cancel").to_string(),
         ))
         .show()
         .await;
+    dirty_close_decision(result, save, discard)
+}
+
+fn dirty_close_decision(result: rfd::MessageDialogResult, save: &str, discard: &str) -> CloseDecision {
     match result {
-        rfd::MessageDialogResult::Custom(ref s) if s == "Save" => CloseDecision::Save,
-        rfd::MessageDialogResult::Custom(ref s) if s == "Don't Save" => CloseDecision::DontSave,
+        rfd::MessageDialogResult::Custom(ref s) if s == save => CloseDecision::Save,
+        rfd::MessageDialogResult::Custom(ref s) if s == discard => CloseDecision::DontSave,
         rfd::MessageDialogResult::Yes => CloseDecision::Save,
         rfd::MessageDialogResult::No => CloseDecision::DontSave,
         _ => CloseDecision::Cancel,
@@ -1003,6 +1008,18 @@ pub(crate) fn read_buffer(path: &Path) -> Result<Buffer, String> {
 #[cfg(test)]
 mod tests {
     use gpui::VisualContext;
+
+    #[test]
+    fn localized_close_uses_the_buttons_shown_even_after_the_language_changes() {
+        use rfd::MessageDialogResult::{Cancel, Custom};
+        for (save, discard) in [("Guardar", "No guardar"), ("Salvar", "Não salvar")] {
+            let reply = |label: &str| dirty_close_decision(Custom(label.into()), save, discard);
+            assert!(matches!(reply(save), CloseDecision::Save));
+            assert!(matches!(reply(discard), CloseDecision::DontSave));
+            assert!(matches!(reply("Don't Save"), CloseDecision::Cancel));
+            assert!(matches!(dirty_close_decision(Cancel, save, discard), CloseDecision::Cancel));
+        }
+    }
 
     fn with_saved_file(
         name: &str,

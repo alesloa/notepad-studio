@@ -27,6 +27,7 @@ use gpui::{
     StatefulInteractiveElement, Styled, div, px, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings;
 use crate::theme::{
     PaletteColors, SLOT_ACTIVE, SLOT_COUNT, SLOT_DARKER_TEXT, SLOT_DISABLED_TEXT, SLOT_EDGE,
@@ -124,7 +125,7 @@ fn theme_radio(
         settings::propagate_theme_to_all_workspaces(target, cx);
         let _ = weak.update(cx, |this, cx| {
             this.set_theme_mode(target);
-            this.last_action = Some(format!("Theme: {}", target.label()));
+            this.last_action = Some(i18n::format("Theme: {}", &[&tr(target.label())]));
             cx.notify();
         });
     })
@@ -210,11 +211,11 @@ fn render_tones_group(
 
     let caveat = if !group_enabled {
         Some(SharedString::from(
-            "Tones apply only when Follow Windows is selected",
+            tr("Tones apply only when Follow Windows is selected"),
         ))
     } else if !slots_enabled {
         Some(SharedString::from(
-            "Select Customized to override individual slot colors",
+            tr("Select Customized to override individual slot colors"),
         ))
     } else {
         None
@@ -305,7 +306,7 @@ fn tone_radio(
             }
         }
         let _ = weak.update(cx, |this, cx| {
-            this.last_action = Some(format!("Tone: {}", target.label()));
+            this.last_action = Some(i18n::format("Tone: {}", &[&tr(target.label())]));
             cx.notify();
         });
     })
@@ -343,7 +344,7 @@ fn slot_swatch(
             let (ax, ay) = super::color_picker::fallback_anchor();
             this.open_color_picker(slot, ax, ay, cx);
             // Echo the slot in the footer for confirmation.
-            this.last_action = Some(format!("Pick color for: {}", label));
+            this.last_action = Some(i18n::format("Pick color for: {}", &[&tr(label)]));
         });
     })
 }
@@ -368,7 +369,7 @@ fn reset_button(
             .border_color(border)
             .text_size(rems(11. / 16.))
             .text_color(text_color)
-            .child(SharedString::from("Reset"));
+            .child(SharedString::from(tr("Reset")));
         let caret = div()
             .px(rems(6. / 16.))
             .py(rems(2. / 16.))
@@ -403,7 +404,7 @@ fn reset_button(
         .cursor(CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child(SharedString::from("Reset"))
+        .child(SharedString::from(tr("Reset")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             let mut next = settings::snapshot();
             next.tone_palette = TonePalette::Black;

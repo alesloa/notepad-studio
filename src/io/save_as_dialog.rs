@@ -31,9 +31,9 @@ fn pick_filtered(starting: Option<PathBuf>, suggested: String, title: &'static s
     async move {
         #[cfg(test)]
         if let Some(reply) = reply { return reply.await.ok().flatten(); }
-        let mut dialog = rfd::AsyncFileDialog::new().set_title(title).set_file_name(&suggested);
+        let mut dialog = rfd::AsyncFileDialog::new().set_title(crate::i18n::tr(title)).set_file_name(&suggested);
         if let Some(directory) = starting { dialog = dialog.set_directory(directory); }
-        if let Some(extension) = extension { dialog = dialog.add_filter("Word Document (.docx)", &[extension]); }
+        if let Some(extension) = extension { dialog = dialog.add_filter(crate::i18n::tr("Word Document (.docx)"), &[extension]); }
         dialog.save_file().await.map(|file| file.path().to_path_buf())
     }
 }

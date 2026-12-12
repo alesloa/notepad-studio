@@ -46,14 +46,21 @@ pub(crate) fn register_menu_bar_keys(cx: &mut App) {
 }
 
 /// Alt tap, F10 and Alt+<access key> for every top-level menu title.
-fn menu_bar_chords() -> Vec<(String, Box<dyn Action>)> {
+pub(super) fn menu_bar_chords() -> Vec<(String, Box<dyn Action>)> {
     let mut chords: Vec<(String, Box<dyn Action>)> = vec![
         ("alt".into(), act(MenuBarAltTap)),
         ("f10".into(), act(MenuBarActivate)),
         ("alt-shift-/".into(), act(MenuBarOpen { key: '?' })),
     ];
-    for key in ['f', 'e', 's', 'v', 'n', 'l', 't', 'o', 'm', 'r', 'p', 'w'] {
-        chords.push((format!("alt-{key}"), act(MenuBarOpen { key })));
+    // At startup the keymap precedes publication of the native tree. Read
+    // the same translated title markers as the in-window bar.
+    for title in [
+        "&File", "&Edit", "&Search", "&View", "E&ncoding", "&Language",
+        "Se&ttings", "T&ools", "&Macro", "&Run", "&Plugins", "&Window",
+    ] {
+        if let Some(key) = crate::ui::menu_bar::mnemonic::parse(crate::i18n::tr(title)).key {
+            chords.push((format!("alt-{key}"), act(MenuBarOpen { key })));
+        }
     }
     chords
 }

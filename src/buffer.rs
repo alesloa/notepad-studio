@@ -107,6 +107,9 @@ pub(crate) struct Buffer {
     /// untitled tabs keep their original label across launches.
     pub(crate) new_label: Option<SharedString>,
     pub(crate) new_label_is_custom: bool,
+    /// Only labels allocated by next_new_label_for can be translated.
+    /// First-line titles can have the very same spelling as a numbered tab.
+    pub(crate) new_label_is_numbered: bool,
     /// Notepad++ "Read-Only" flag. When `true`, every edit op short-circuits
     /// at `Workspace::replace_byte_range` and the status bar reports
     /// "Buffer is read-only". Set by the tab right-click menu; persisted in
@@ -191,6 +194,7 @@ impl Buffer {
             loading: None,
             new_label: None,
             new_label_is_custom: false,
+            new_label_is_numbered: false,
             read_only: false,
             tab_color: None,
             is_changelog: false,
@@ -222,6 +226,7 @@ impl Buffer {
             loading: None,
             new_label: self.new_label.clone(),
             new_label_is_custom: self.new_label_is_custom,
+            new_label_is_numbered: self.new_label_is_numbered,
             read_only: self.read_only,
             tab_color: self.tab_color,
             is_changelog: self.is_changelog,
@@ -247,6 +252,7 @@ impl Buffer {
             loading: None,
             new_label: None,
             new_label_is_custom: false,
+            new_label_is_numbered: false,
             read_only: false,
             tab_color: None,
             is_changelog: false,
@@ -335,13 +341,33 @@ impl Buffer {
             .unwrap_or_else(|| SharedString::from("new"))
     }
 
+    /// Localize only generated tab captions. Keep the canonical "new N"
+    /// string for numbering, session files, clipboard and Save As.
+    pub(crate) fn tab_caption(&self) -> SharedString {
+        let label = self.display_short_name();
+        if self.file_path.is_none() && !self.new_label_is_custom
+            && crate::i18n::current() != crate::i18n::Language::English
+        {
+            if self.new_label.is_none() {
+                return crate::i18n::tr("new").into();
+            }
+            if !self.new_label_is_numbered { return label; }
+            if let Some(number) = label.strip_prefix("new ").and_then(|s| s.parse::<usize>().ok()) {
+                if number > 0 && label.as_ref() == format!("new {number}") {
+                    return format!("{} {number}", crate::i18n::tr("new")).into();
+                }
+            }
+        }
+        label
+    }
+
     /// Absolute path string for the OS title bar. Returns the file's full
     /// path when saved, otherwise the "new N" label.
     pub(crate) fn title_bar_label(&self) -> String {
         if let Some(p) = self.file_path.as_ref() {
             return p.display().to_string();
         }
-        let label = self.display_short_name();
+        let label = self.tab_caption();
         #[cfg(test)] automatic_title_work::record_copy(label.len());
         label.to_string()
     }
@@ -1039,6 +1065,32 @@ mod tests {
 
     /// "aé中😀" is 1 + 2 + 3 + 4 bytes: boundaries at 0, 1, 3, 6, 10.
     const MIXED: &str = "aé中😀";
+
+    #[test]
+    fn translated_tab_captions_preserve_names_and_numbering() {
+        let mut b = Buffer::untitled();
+        b.new_label = Some("new 1".into());
+        for (language, expected) in [
+            (crate::i18n::Language::Spanish, "nuevo 1"),
+            (crate::i18n::Language::PortugueseBrazil, "novo 1"),
+        ] {
+            crate::i18n::with_language(language, || {
+                b.new_label_is_numbered = false;
+                assert_eq!(b.tab_caption().as_ref(), "new 1", "first-line titles are data");
+                b.new_label_is_numbered = true;
+                assert_eq!(b.tab_caption().as_ref(), expected);
+                assert_eq!(b.title_bar_label(), expected);
+                assert_eq!(b.display_short_name().as_ref(), "new 1");
+                assert_eq!(next_new_label_for([b.new_label.as_ref()]).as_ref(), "new 2");
+                b.new_label_is_custom = true;
+                assert_eq!(b.tab_caption().as_ref(), "new 1");
+                b.new_label_is_custom = false;
+                b.file_path = Some("new 1".into());
+                assert_eq!(b.tab_caption().as_ref(), "new 1");
+                b.file_path = None;
+            });
+        }
+    }
 
     #[test]
     fn floor_char_boundary_snaps_into_range() {

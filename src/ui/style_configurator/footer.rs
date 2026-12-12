@@ -19,6 +19,7 @@ use gpui::{
     Styled, div, prelude::*, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::StyleConfiguratorDialog;
@@ -151,7 +152,7 @@ pub(super) fn render<C>(
                     .px(rems(2. / 16.))
                     .text_size(rems(11. / 16.))
                     .text_color(rgb(theme.error))
-                    .child(SharedString::from(format!("Save failed: {msg}"))),
+                    .child(SharedString::from(crate::i18n::format("Save failed: {}", &[&msg]))),
             )
             .child(buttons)
             .into_any_element()
@@ -210,7 +211,7 @@ where
         .text_size(rems(11.5 / 16.))
         .text_color(rgb(fg))
         .cursor(cursor)
-        .child(label);
+        .child(tr(label));
 
     if enabled {
         node.hover(move |s| s.bg(rgb(hover_bg)))

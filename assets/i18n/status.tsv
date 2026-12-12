@@ -1,0 +1,137 @@
+Document changed while waiting for its automatic title; repeat the command for the current document	El documento cambió mientras se generaba el título. Repite el comando para el documento actual.	O documento mudou enquanto o título era gerado. Repita o comando para o documento atual.
+Brace navigation cancelled	Navegación entre llaves cancelada	Navegação entre chaves cancelada
+Brace navigation cancelled because the editor changed	Se canceló la navegación entre llaves porque el editor cambió	A navegação entre chaves foi cancelada porque o editor mudou
+Focus Source or Raw View and finish loading or composition before navigating braces	Activa la vista de código fuente o de texto sin formato y termina la carga o la composición antes de navegar entre llaves	Ative a exibição do código-fonte ou do texto bruto e conclua o carregamento ou a composição antes de navegar entre chaves
+Finish or cancel the running macro before navigating braces	Termina o cancela la macro en curso antes de navegar entre llaves	Conclua ou cancele a macro em execução antes de navegar entre chaves
+Function hint: the application config directory is unavailable.	La ayuda de funciones no puede acceder a la carpeta de configuración de la aplicación.	A ajuda de funções não consegue acessar a pasta de configurações do aplicativo.
+Function hint: scanning is limited to 8 MiB of text before the caret.	La ayuda de funciones solo analiza los 8 MiB de texto anteriores al cursor.	A ajuda de funções analisa apenas os 8 MiB de texto anteriores ao cursor.
+Function hint: scanning is limited to 8 MiB before the caret.	La ayuda de funciones solo analiza los 8 MiB anteriores al cursor.	A ajuda de funções analisa apenas os 8 MiB anteriores ao cursor.
+Function hint: call nesting exceeds the safe scan limit.	La ayuda de funciones no puede analizar tantas llamadas anidadas de forma segura.	A ajuda de funções não consegue analisar tantas chamadas aninhadas com segurança.
+Function hint: a literal delimiter exceeds the safe scan limit.	Un delimitador de literal supera el límite de análisis seguro de la ayuda de funciones.	Um delimitador de literal excede o limite de análise segura da ajuda de funções.
+Function hint: there is no open function call at the caret.	No hay ninguna llamada a función abierta en la posición del cursor.	Não há nenhuma chamada de função aberta na posição do cursor.
+Function hint: this call has no function signature in the language API definitions.	La API del lenguaje no incluye la firma de esta función.	A API da linguagem não inclui a assinatura desta função.
+Macro completion skipped: editor context changed	Se omitió el autocompletado de la macro porque cambió el contexto del editor	O preenchimento automático da macro foi ignorado porque o contexto do editor mudou
+Macro completion skipped: prefix changed or event is invalid	Se omitió el autocompletado de la macro porque cambió el prefijo o el evento no es válido	O preenchimento automático da macro foi ignorado porque o prefixo mudou ou o evento é inválido
+Buffer is read-only	El búfer es de solo lectura	O buffer é somente leitura
+Typing exceeds the document size limit; no changes applied	El texto supera el límite de tamaño del documento. No se aplicaron cambios.	O texto excede o limite de tamanho do documento. Nenhuma alteração foi aplicada.
+Use the Undo action to prepare this large indentation change	Usa Deshacer para preparar este cambio de sangría de gran tamaño	Use Desfazer para preparar esta alteração de recuo de grande porte
+Undo history no longer matches this document; no changes applied	El historial de Deshacer ya no corresponde a este documento. No se aplicaron cambios.	O histórico de Desfazer não corresponde mais a este documento. Nenhuma alteração foi aplicada.
+Use the Redo action to prepare this large indentation change	Usa Rehacer para preparar este cambio de sangría de gran tamaño	Use Refazer para preparar esta alteração de recuo de grande porte
+Redo history no longer matches this document; no changes applied	El historial de Rehacer ya no corresponde a este documento. No se aplicaron cambios.	O histórico de Refazer não corresponde mais a este documento. Nenhuma alteração foi aplicada.
+Search cleanup is in progress; try again	Se están liberando recursos de búsqueda. Vuelve a intentarlo.	Os recursos da pesquisa estão sendo liberados. Tente novamente.
+Go to Line needs a positive line number	Ir a la línea requiere un número de línea positivo	Ir para a linha exige um número de linha positivo
+Rename cancelled; original file and destination unchanged	Se canceló el cambio de nombre. El archivo original y el destino no cambiaron.	A renomeação foi cancelada. O arquivo original e o destino permanecem inalterados.
+Preparing file move…	Preparando el traslado del archivo…	Preparando para mover o arquivo…
+Rename cancelled: the original document or saved file changed	Se canceló el cambio de nombre porque cambió el documento original o el archivo guardado	A renomeação foi cancelada porque o documento original ou o arquivo salvo mudou
+Current document has no file path	El documento actual no tiene una ruta de archivo	O documento atual não tem um caminho de arquivo
+Current file path is invalid	La ruta del archivo actual no es válida	O caminho do arquivo atual é inválido
+Containing folder does not exist	La carpeta que contiene el archivo no existe	A pasta que contém o arquivo não existe
+Rename cancelled: original document or file path changed	Se canceló el cambio de nombre porque cambió el documento original o la ruta del archivo	A renomeação foi cancelada porque o documento original ou o caminho do arquivo mudou
+Rename failed — file path contains a null character	No se pudo cambiar el nombre porque la ruta contiene un carácter nulo	Não foi possível renomear porque o caminho contém um caractere nulo
+Rename failed: choose a valid document name	No se pudo cambiar el nombre. Elige un nombre de documento válido.	Não foi possível renomear. Escolha um nome de documento válido.
+Rename failed: document names can contain at most 63 Windows characters	No se pudo cambiar el nombre. Se admiten hasta 63 caracteres de Windows.	Não foi possível renomear. O nome pode ter até 63 caracteres do Windows.
+Rename failed: that document name is already in use	No se pudo cambiar el nombre porque ya hay un documento con ese nombre	Não foi possível renomear porque já existe um documento com esse nome
+No active document for this File command	Este comando de Archivo requiere un documento activo	Este comando de Arquivo exige um documento ativo
+Current document has an invalid file path	La ruta del documento actual no es válida	O caminho do documento atual é inválido
+Copy Bookmarked Lines cancelled; clipboard unchanged	Se canceló la copia de líneas con marcador. El portapapeles no cambió.	A cópia das linhas favoritas foi cancelada. A área de transferência não mudou.
+Line indentation cancelled; no changes applied	Se canceló la sangría de las líneas. No se aplicaron cambios.	O recuo das linhas foi cancelado. Nenhuma alteração foi aplicada.
+Line edits cancelled; no changes applied	Se canceló la edición de líneas. No se aplicaron cambios.	A edição de linhas foi cancelada. Nenhuma alteração foi aplicada.
+This search result is out of date; run the search again	Este resultado ya no está actualizado. Repite la búsqueda.	Este resultado está desatualizado. Repita a pesquisa.
+This search result's document is closed; run the search again	El documento de este resultado está cerrado. Repite la búsqueda.	O documento deste resultado está fechado. Repita a pesquisa.
+This search result has no current document; run the search again	Este resultado ya no tiene un documento asociado. Repite la búsqueda.	Este resultado não tem mais um documento associado. Repita a pesquisa.
+This result is from Raw View; switch to Raw View to select it	Este resultado pertenece a la vista de texto sin formato. Actívala para seleccionarlo.	Este resultado pertence à exibição do texto bruto. Ative essa exibição para selecioná-lo.
+Cannot create here — parent is not a directory	No se puede crear aquí porque la ubicación superior no es una carpeta	Não é possível criar aqui porque o local superior não é uma pasta
+IME composition is unavailable in this view	La composición con IME no está disponible en esta vista	A composição com IME não está disponível nesta exibição
+IME composition changed; restart input to continue	La composición con IME cambió. Reinicia la entrada de texto para continuar.	A composição com IME mudou. Reinicie a entrada de texto para continuar.
+Cannot reserve recorded typing text; no changes applied	No se pudo reservar memoria para grabar el texto escrito. No se aplicaron cambios.	Não foi possível reservar memória para gravar o texto digitado. Nenhuma alteração foi aplicada.
+No active editor for macro playback	No hay un editor activo para ejecutar la macro	Não há um editor ativo para executar a macro
+A macro replacement is preparing; finish or cancel it first	Se está preparando un reemplazo de macro. Termínalo o cancélalo primero.	Uma substituição de macro está sendo preparada. Conclua ou cancele a operação primeiro.
+Large indentation Undo/Redo is unavailable during macro playback	No se pueden deshacer ni rehacer cambios de sangría grandes durante la ejecución de una macro	Não é possível desfazer nem refazer grandes alterações de recuo durante a execução de uma macro
+Already recording — press Stop to finish	Ya se está grabando. Pulsa Detener para terminar.	A gravação já está em andamento. Pressione Parar para concluir.
+Recording macro — press Stop to finish	Grabando macro. Pulsa Detener para terminar.	Gravando macro. Pressione Parar para concluir.
+Not recording	No hay ninguna grabación en curso	Não há gravação em andamento
+No macro to play — record one first	No hay ninguna macro para ejecutar. Graba una primero.	Não há nenhuma macro para executar. Grave uma primeiro.
+Nothing to save — record a macro first	No hay nada que guardar. Graba una macro primero.	Não há nada para salvar. Grave uma macro primeiro.
+Macro count must be a positive integer	El número de repeticiones de la macro debe ser un entero positivo	O número de repetições da macro deve ser um inteiro positivo
+Macro count must be greater than zero	El número de repeticiones de la macro debe ser mayor que cero	O número de repetições da macro deve ser maior que zero
+No macro to play	No hay ninguna macro para ejecutar	Não há nenhuma macro para executar
+Macro name can't be empty	El nombre de la macro no puede estar vacío	O nome da macro não pode estar vazio
+Nothing to save	No hay nada que guardar	Não há nada para salvar
+Rename cancelled: original document is no longer open	Se canceló el cambio de nombre porque el documento original ya no está abierto	A renomeação foi cancelada porque o documento original não está mais aberto
+Rename cancelled: file path changed while the prompt was open	Se canceló el cambio de nombre porque la ruta cambió mientras el cuadro de diálogo estaba abierto	A renomeação foi cancelada porque o caminho mudou enquanto a caixa de diálogo estava aberta
+Line edits cancelled because the editor changed; no changes applied	Se canceló la edición de líneas porque el editor cambió. No se aplicaron cambios.	A edição de linhas foi cancelada porque o editor mudou. Nenhuma alteração foi aplicada.
+Focus an editable Source or Raw View before preparing line edits; finish active edits or composition first	Termina la edición o composición y activa una vista editable de código fuente o texto sin formato para editar las líneas	Conclua a edição ou composição e ative uma exibição editável de código-fonte ou texto bruto para editar as linhas
+Rectangular line operation rows no longer match the document	Las filas de la selección rectangular ya no corresponden al documento	As linhas da seleção retangular não correspondem mais ao documento
+Not enough memory to combine macro history; Undo remains in separate steps	No hay memoria suficiente para agrupar el historial de la macro. Deshacer seguirá usando pasos separados.	Não há memória suficiente para agrupar o histórico da macro. Desfazer continuará em etapas separadas.
+Indentation history no longer matches this document; no changes applied	El historial de sangría ya no corresponde a este documento. No se aplicaron cambios.	O histórico de recuo não corresponde mais a este documento. Nenhuma alteração foi aplicada.
+Not enough memory to publish line indentation	No hay memoria suficiente para aplicar la sangría a las líneas	Não há memória suficiente para aplicar o recuo às linhas
+Not enough memory to publish line edits	No hay memoria suficiente para aplicar los cambios a las líneas	Não há memória suficiente para aplicar as alterações às linhas
+Indentation history changed; no changes applied	El historial de sangría cambió. No se aplicaron cambios.	O histórico de recuo mudou. Nenhuma alteração foi aplicada.
+Spelling and grammar checking is paused for documents over 1 MiB	La revisión ortográfica y gramatical se pausa en documentos de más de 1 MiB	A verificação ortográfica e gramatical fica pausada em documentos com mais de 1 MiB
+This suggestion is out of date	Esta sugerencia ya no está actualizada	Esta sugestão está desatualizada
+Document is read-only	El documento es de solo lectura	O documento é somente leitura
+The session's ignored-word list is full	La lista de palabras omitidas de esta sesión está llena	A lista de palavras ignoradas nesta sessão está cheia
+The dictionary is full	El diccionario está lleno	O dicionário está cheio
+Reload cancelled: finish the current file load or CSV draft first	Se canceló la recarga. Termina primero la carga del archivo o el borrador CSV.	O recarregamento foi cancelado. Conclua primeiro o carregamento do arquivo ou o rascunho CSV.
+Reload cancelled: document changed or reload was cancelled; original contents kept	El documento cambió o se canceló la recarga. Se conservó el contenido original.	O documento mudou ou o recarregamento foi cancelado. O conteúdo original foi mantido.
+Reloaded document read-only	Documento recargado en modo de solo lectura	Documento recarregado no modo somente leitura
+Reloaded document	Documento recargado	Documento recarregado
+Reload cancelled; original contents kept	Se canceló la recarga. Se conservó el contenido original.	O recarregamento foi cancelado. O conteúdo original foi mantido.
+Save As .docx cancelled	Se canceló el guardado como .docx	O salvamento como .docx foi cancelado
+Save As .docx cancelled: the document changed	Se canceló el guardado como .docx porque el documento cambió	O salvamento como .docx foi cancelado porque o documento mudou
+This saved Run command was removed. Open Run... to choose or save a command.	Se eliminó este comando guardado. Abre Ejecutar... para elegir o guardar un comando.	Este comando salvo foi removido. Abra Executar... para escolher ou salvar um comando.
+Launching saved command…	Iniciando el comando guardado…	Iniciando o comando salvo…
+Notepad Studio uses shortcuts.toml, loaded with validation by the Shortcut Mapper. Notepad++'s shortcuts.xml machine authentication does not apply.	Notepad Studio usa shortcuts.toml, que Atajos de teclado valida al cargar. No se aplica la autenticación del equipo de shortcuts.xml de Notepad++.	O Notepad Studio usa shortcuts.toml, validado por Atalhos de teclado ao carregar. A autenticação da máquina do shortcuts.xml do Notepad++ não se aplica.
+Search macro recording requires Source or Raw View	Para grabar una macro de búsqueda, activa la vista de código fuente o de texto sin formato	Para gravar uma macro de pesquisa, ative a exibição de código-fonte ou de texto bruto
+Search macro not recorded: search and replacement must each be at most 1 MiB	No se grabó la macro de búsqueda. La búsqueda y el reemplazo admiten hasta 1 MiB cada uno.	A macro de pesquisa não foi gravada. A pesquisa e a substituição aceitam até 1 MiB cada uma.
+Macro search and replacement must each be at most 1 MiB	La búsqueda y el reemplazo de la macro admiten hasta 1 MiB cada uno	A pesquisa e a substituição da macro aceitam até 1 MiB cada uma
+Search macro In Selection requires a linear selection	La opción En la selección de la macro de búsqueda requiere una selección lineal	A opção Na seleção da macro de pesquisa exige uma seleção linear
+Macro replacement could not start	No se pudo iniciar el reemplazo de la macro	Não foi possível iniciar a substituição da macro
+Finish the active edit or composition before playing a search macro	Termina la edición o la composición en curso antes de ejecutar una macro de búsqueda	Conclua a edição ou composição em andamento antes de executar uma macro de pesquisa
+Preparing macro replacement; Escape cancels	Preparando el reemplazo de la macro. Pulsa Esc para cancelar.	Preparando a substituição da macro. Pressione Esc para cancelar.
+Close cancelled: a CSV cell edit started while confirmation was open; commit or cancel it before closing	Se canceló el cierre porque se empezó a editar una celda CSV durante la confirmación. Confirma o cancela la edición antes de cerrar.	O fechamento foi cancelado porque a edição de uma célula CSV começou durante a confirmação. Confirme ou cancele a edição antes de fechar.
+Close cancelled: document changed while confirmation was open; close again to confirm the current contents	Se canceló el cierre porque el documento cambió durante la confirmación. Vuelve a cerrarlo para confirmar el contenido actual.	O fechamento foi cancelado porque o documento mudou durante a confirmação. Feche novamente para confirmar o conteúdo atual.
+Close cancelled	Cierre cancelado	Fechamento cancelado
+Read-only flag cleared	Se quitó el atributo de solo lectura	Atributo de somente leitura removido
+Read-only flag cleared (in-memory only)	Se quitó el atributo de solo lectura solo en memoria	Atributo de somente leitura removido apenas na memória
+Cannot reload while the file is still loading	No se puede recargar el archivo mientras se está cargando	Não é possível recarregar o arquivo enquanto ele está sendo carregado
+Cannot reload — tab has no file path	No se puede recargar porque la pestaña no tiene una ruta de archivo	Não é possível recarregar porque a aba não tem um caminho de arquivo
+Open the recovered CSV grid, copy any needed cell text, then commit or cancel the edit before reloading	Abre la tabla CSV recuperada, copia el texto que necesites y confirma o cancela la edición antes de recargar	Abra a tabela CSV recuperada, copie o texto necessário e confirme ou cancele a edição antes de recarregar
+Reload cancelled: a CSV cell edit started while confirmation was open; commit or cancel it before reloading	Se canceló la recarga porque se empezó a editar una celda CSV durante la confirmación. Confirma o cancela la edición antes de recargar.	O recarregamento foi cancelado porque a edição de uma célula CSV começou durante a confirmação. Confirme ou cancele a edição antes de recarregar.
+Reload cancelled: document changed while confirmation was open; reload again to confirm the current contents	Se canceló la recarga porque el documento cambió durante la confirmación. Vuelve a cargarlo para confirmar el contenido actual.	O recarregamento foi cancelado porque o documento mudou durante a confirmação. Recarregue para confirmar o conteúdo atual.
+Cannot rename — tab has no file path	No se puede cambiar el nombre porque la pestaña no tiene una ruta de archivo	Não é possível renomear porque a aba não tem um caminho de arquivo
+Rename cancelled — empty name	Se canceló el cambio de nombre porque el nombre está vacío	A renomeação foi cancelada porque o nome está vazio
+Rename failed — name contains path separator	No se pudo cambiar el nombre porque contiene un separador de ruta	Não foi possível renomear porque o nome contém um separador de caminho
+Rename failed — file has no parent dir	No se pudo cambiar el nombre porque el archivo no tiene una carpeta contenedora	Não foi possível renomear porque o arquivo não tem uma pasta de origem
+Tab has no path — use Save As	La pestaña no tiene una ruta. Usa Guardar como.	A aba não tem um caminho. Use Salvar como.
+Reopened recovered raw source; Doc View recovery was missing or damaged. Save As keeps the original native document safe.	Se abrió el texto recuperado porque faltaba la copia de la vista de documento o estaba dañada. Usa Guardar como para proteger el original.	O texto recuperado foi aberto porque a cópia da exibição de documento estava ausente ou danificada. Use Salvar como para proteger o original.
+Cannot move to trash: this document has no file path	No se puede enviar a la papelera porque el documento no tiene una ruta de archivo	Não é possível mover para a lixeira porque o documento não tem um caminho de arquivo
+Move to trash cancelled: finish the file load or current document edit first	Se canceló el envío a la papelera. Termina primero la carga del archivo o la edición del documento.	A transferência para a lixeira foi cancelada. Conclua primeiro o carregamento do arquivo ou a edição do documento.
+Move to trash cancelled: the document changed while confirmation was open	Se canceló el envío a la papelera porque el documento cambió durante la confirmación	A transferência para a lixeira foi cancelada porque o documento mudou durante a confirmação
+Switch to Source or Raw View to trim leading space	Activa la vista de código fuente o de texto sin formato para quitar los espacios iniciales	Ative a exibição de código-fonte ou de texto bruto para remover os espaços iniciais
+Trim Leading Space skipped: not enough memory	No se quitaron los espacios iniciales por falta de memoria	Os espaços iniciais não foram removidos por falta de memória
+Not enough memory to copy bookmarked lines	No hay memoria suficiente para copiar las líneas con marcador	Não há memória suficiente para copiar as linhas favoritas
+Copy Bookmarked Lines cancelled because the editor changed; clipboard unchanged	Se canceló la copia de líneas con marcador porque el editor cambió. El portapapeles no cambió.	A cópia das linhas favoritas foi cancelada porque o editor mudou. A área de transferência não mudou.
+Copied bookmarked lines	Líneas con marcador copiadas	Linhas favoritas copiadas
+Bookmark paste supports at most 4,096 clipboard entries	Se pueden pegar hasta 4096 entradas del portapapeles en las líneas con marcador	É possível colar até 4.096 entradas da área de transferência nas linhas favoritas
+Document names changed while waiting to copy them; repeat the command for the current names	Los nombres de los documentos cambiaron antes de copiarlos. Repite el comando para copiar los nombres actuales.	Os nomes dos documentos mudaram antes da cópia. Repita o comando para copiar os nomes atuais.
+Copied all file paths	Se copiaron todas las rutas de archivo	Todos os caminhos de arquivo foram copiados
+Copied all filenames	Se copiaron todos los nombres de archivo	Todos os nomes de arquivo foram copiados
+Document changed while waiting to copy its name; repeat the command for the current document	El documento cambió antes de copiar su nombre. Repite el comando para el documento actual.	O documento mudou antes da cópia do nome. Repita o comando para o documento atual.
+Large line indentation is unavailable during macro recording, playback or an open edit group	No se pueden aplicar cambios de sangría grandes al grabar o ejecutar una macro ni con un grupo de edición abierto	Não é possível aplicar grandes alterações de recuo ao gravar ou executar uma macro ou com um grupo de edição aberto
+No selection	No hay selección	Nenhuma seleção
+Composing email	Redactando correo electrónico	Redigindo e-mail
+Switch to Source or Raw View to trim leading and trailing space	Activa la vista de código fuente o de texto sin formato para quitar los espacios iniciales y finales	Ative a exibição de código-fonte ou de texto bruto para remover os espaços iniciais e finais
+Trim Leading and Trailing Space skipped: not enough memory	No se quitaron los espacios iniciales y finales por falta de memoria	Os espaços iniciais e finais não foram removidos por falta de memória
+Switch to Source or Raw View to trim trailing space	Activa la vista de código fuente o de texto sin formato para quitar los espacios finales	Ative a exibição de código-fonte ou de texto bruto para remover os espaços finais
+Trim Trailing Space skipped: not enough memory	No se quitaron los espacios finales por falta de memoria	Os espaços finais não foram removidos por falta de memória
+Plugins not initialised	No se inicializaron los complementos	Os plugins não foram inicializados
+Plugin registry unavailable	El registro de complementos no está disponible	O registro de plugins não está disponível
+Save All cancelled	Se canceló Guardar todo	Salvar tudo foi cancelado
+Save a Copy As cancelled	Se canceló Guardar una copia como	Salvar uma cópia como foi cancelado
+Save a Copy As cancelled: finish the file load or current document edit first	Se canceló el guardado de la copia. Termina primero la carga del archivo o la edición del documento.	O salvamento da cópia foi cancelado. Conclua primeiro o carregamento do arquivo ou a edição do documento.
+Save a Copy As cancelled: the document changed while the dialog was open	Se canceló el guardado de la copia porque el documento cambió mientras el cuadro de diálogo estaba abierto	O salvamento da cópia foi cancelado porque o documento mudou enquanto a caixa de diálogo estava aberta
+Save a Copy As cancelled: the document changed while capturing the copy	Se canceló el guardado de la copia porque el documento cambió durante la captura	O salvamento da cópia foi cancelado porque o documento mudou durante a captura
+Save a Copy As cancelled: the document changed while preparing the copy	Se canceló el guardado de la copia porque el documento cambió durante la preparación	O salvamento da cópia foi cancelado porque o documento mudou durante a preparação
+Copy saved; the original changed while saving, so the copy was not opened	La copia se guardó, pero no se abrió porque el original cambió durante el guardado	A cópia foi salva, mas não foi aberta porque o original mudou durante o salvamento
+Not saved: the tab was closed	No se guardó porque se cerró la pestaña	Não foi possível salvar porque a aba foi fechada

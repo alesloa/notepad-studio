@@ -10,6 +10,7 @@ use gpui::{
     WeakEntity, div, prelude::*, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, DirectoryMode};
 use crate::theme::Theme;
 
@@ -51,13 +52,13 @@ pub(super) fn render(
 
     let last_used_label = if matches!(mode, DirectoryMode::RememberLast) {
         let s = snap.last_used_directory.trim();
-        let display = if s.is_empty() { "(none yet)".to_string() } else { s.to_string() };
+        let display = if s.is_empty() { tr("(none yet)").to_string() } else { s.to_string() };
         Some(
             div()
                 .pl(rems(28. / 16.))
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child(SharedString::from(format!("Last picked: {display}"))),
+                .child(SharedString::from(i18n::format("Last picked: {}", &[&display]))),
         )
     } else {
         None
@@ -96,7 +97,7 @@ fn mode_radio(
             let mut next = settings::snapshot();
             next.default_directory_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!("Default directory: {}", radio_status(target)));
+            this.last_action = Some(i18n::format("Default directory: {}", &[&tr(radio_status(target))]));
             cx.notify();
         });
     })
@@ -146,7 +147,7 @@ fn custom_path_row(
             let weak = weak_browse.clone();
             cx.spawn(async move |cx: &mut AsyncApp| {
                 let Some(handle) = rfd::AsyncFileDialog::new()
-                    .set_title("Default Directory")
+                    .set_title(tr("Default Directory"))
                     .pick_folder()
                     .await
                 else {

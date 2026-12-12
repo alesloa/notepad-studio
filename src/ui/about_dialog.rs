@@ -101,21 +101,21 @@ fn panel_body(theme: &Theme) -> impl IntoElement {
         .child(
             div()
                 .text_color(rgb(theme.chrome_text))
-                .child(format!("Version {VERSION}")),
+                .child(crate::i18n::format("Version {}", &[&VERSION])),
         )
         .child(div().h(px(6.)))
-        .child(div().text_color(rgb(theme.text)).child(TAGLINE))
+        .child(div().text_color(rgb(theme.text)).child(crate::i18n::tr(TAGLINE)))
         .child(div().h(px(4.)))
-        .child(div().text_color(rgb(theme.chrome_text)).child(CREDIT))
+        .child(div().text_color(rgb(theme.chrome_text)).child(crate::i18n::tr(CREDIT)))
         .child(
             div()
                 .text_color(rgb(theme.chrome_text))
-                .child(format!("License: {LICENSE}")),
+                .child(crate::i18n::format("License: {}", &[&LICENSE])),
         )
         .child(
             div()
                 .text_color(rgb(theme.chrome_text))
-                .child(format!("Repo: {REPO}")),
+                .child(crate::i18n::format("Repo: {}", &[&REPO])),
         )
 }
 
@@ -132,7 +132,7 @@ fn panel_footer(theme: &Theme, workspace: Entity<Workspace>) -> impl IntoElement
         .cursor(gpui::CursorStyle::PointingHand)
         .hover(|s| s.bg(rgb(theme.button_hover_bg)))
         .active(|s| s.bg(rgb(theme.button_pressed_bg)))
-        .child("OK")
+        .child(crate::i18n::tr("OK"))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             workspace.update(cx, |w, cx| w.hide_about_dialog(cx));
         });

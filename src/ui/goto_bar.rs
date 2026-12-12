@@ -30,7 +30,7 @@ pub(crate) fn goto_bar(
             div()
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child("Go to line"),
+                .child(crate::i18n::tr("Go to line")),
         )
         .child(
             div()
@@ -57,7 +57,7 @@ pub(crate) fn goto_bar(
                 .child(InputFieldElement {
                     workspace: workspace.clone(),
                     target: InputFocus::Goto,
-                    placeholder: Some("e.g. 42".to_string()),
+                    placeholder: Some(crate::i18n::tr("e.g. 42").to_string()),
                     rename_prompt: None,
                 }),
         )

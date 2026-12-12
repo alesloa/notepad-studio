@@ -1,0 +1,166 @@
+Codepoint U+{} is not valid.	El punto de código U+{} no es válido.	O ponto de código U+{} é inválido.
+No editor window to insert into.	No hay una ventana donde insertar el carácter.	Não há uma janela para inserir o caractere.
+Inserted {} (U+{}, decimal {}).	Se insertó {} (U+{}, decimal {}).	Caractere inserido – {} (U+{}, decimal {}).
+Active tab can't accept a character insertion right now.	No se puede insertar el carácter en la pestaña activa.	Não é possível inserir o caractere na aba ativa.
+Showing ASCII + Latin-1 Supplement (160-255).	Se muestran ASCII y el suplemento Latin-1 (160-255).	Exibindo ASCII e suplemento Latin-1 (160-255).
+Showing printable ASCII only (32-126).	Solo se muestra ASCII imprimible (32-126).	Exibindo apenas ASCII imprimível (32-126).
+Click a row to insert at caret — {} characters	Haz clic para insertar uno de los {} caracteres en el cursor	Clique para inserir um dos {} caracteres no cursor
+Char	Car.	Car.
+HTML name	Nombre HTML	Nome HTML
+Hide Latin-1	Ocultar Latin-1	Ocultar Latin-1
+Show Latin-1	Mostrar Latin-1	Mostrar Latin-1
+No editor window to paste into.	No hay una ventana donde pegar.	Não há uma janela para colar.
+Pasted entry {} ({} chars).	Se pegó la entrada {} ({} caracteres).	Entrada {} colada ({} caracteres).
+Active tab can't accept a plain-text paste right now.	No se puede pegar texto plano en la pestaña activa.	Não é possível colar texto simples na aba ativa.
+History cleared.	Se borró el historial.	Histórico limpo.
+Recent clipboard entries — {}/{}	Entradas recientes del portapapeles — {}/{}	Itens recentes da área de transferência — {}/{}
+No clipboard history yet. Copy or cut something in any editor tab to start filling it.	El historial está vacío. Copia o corta texto en cualquier pestaña para verlo aquí.	O histórico está vazio. Copie ou recorte texto em qualquer aba para vê-lo aqui.
+{} ch	{} car.	{} car.
+Clear History	Borrar historial	Limpar histórico
+Style Configurator	Configurador de estilos	Configurador de estilos
+Select theme:	Elegir tema:	Usar tema:
+(no themes)	(sin temas)	(sem temas)
+Global Styles	Estilos globales	Estilos globais
+(no styles)	(sin estilos)	(sem estilos)
+(no style)	(sin estilo)	(sem estilo)
+Language :	Lenguaje:	Linguagem:
+Style :	Estilo:	Estilo:
+Default ext. :	Ext. predet.:	Ext. padrão:
+User ext. :	Ext. propias:	Ext. do usuário:
+(no user extensions)	(sin extensiones)	(sem extensões)
+Foreground colour	Color del texto	Cor do texto
+Background colour	Color de fondo	Cor de fundo
+Colour Style	Colores	Cores
+Font name:	Fuente:	Fonte:
+Font size:	Tamaño:	Tamanho:
+Underline	Subrayado	Sublinhado
+Font Style	Fuente	Fonte
+Enable global foreground colour	Color de texto global	Cor do texto global
+Enable global background colour	Color de fondo global	Cor de fundo global
+Enable global font	Fuente global	Fonte global
+Enable global font size	Tamaño de fuente global	Tamanho de fonte global
+Enable global bold font style	Negrita global	Negrito global
+Enable global italic font style	Cursiva global	Itálico global
+Enable global underline font style	Subrayado global	Sublinhado global
+Global override	Anulación global	Substituição global
+Hex:	Hex:	Hex:
+(inherit)	(heredar)	(herdar)
+(inherit Default Style)	(heredar el estilo predeterminado)	(herdar estilo padrão)
+Unsaved changes will be lost. Save, discard, or cancel the switch?	Se perderán los cambios sin guardar. ¿Guardar, descartar o cancelar el cambio?	As alterações não salvas serão perdidas. Salvar, descartar ou cancelar a troca?
+Discard	Descartar	Descartar
+Cancel switch	Cancelar cambio	Cancelar troca
+Save & Close	Guardar y cerrar	Salvar e fechar
+active theme has no writable location	No hay una ubicación donde guardar el tema activo.	Não há um local para salvar o tema ativo.
+failed to create user data directory: {}	No se pudo crear la carpeta de datos del usuario. {}	Não foi possível criar a pasta de dados do usuário. {}
+failed to create {}: {}	No se pudo crear {}. {}	Não foi possível criar {}. {}
+write {} failed: {}	No se pudo escribir {}. {}	Não foi possível gravar {}. {}
+Loading recent commands…	Cargando comandos recientes…	Carregando comandos recentes…
+The editor window was closed.	Se cerró la ventana del editor.	A janela do editor foi fechada.
+Open a document before running a command.	Abre un documento antes de ejecutar un comando.	Abra um documento antes de executar um comando.
+Launching…	Ejecutando…	Executando…
+Command launched; Run history could not be saved: {}	Se inició el comando. No se pudo guardar el historial de ejecución. {}	O comando foi iniciado. Não foi possível salvar o histórico de execução. {}
+Command launched.	Se inició el comando.	Comando iniciado.
+The Program to Run	Programa que se ejecutará	Programa a executar
+This program path cannot be represented in the command input.	La ruta del programa no es válida en el campo del comando.	O campo de comando não aceita este caminho de programa.
+Choose a new name for this copy.	Elige otro nombre para esta copia.	Escolha outro nome para esta cópia.
+Run	Ejecutar	Executar
+Save...	Guardar...	Salvar...
+No recent commands	No hay comandos recientes	Nenhum comando recente
+Could not open Run dialog: {}	No se pudo abrir el cuadro Ejecutar. {}	Não foi possível abrir a janela Executar. {}
+Enter a program or document to run before saving.	Indica un programa o documento antes de guardar.	Informe um programa ou documento antes de salvar.
+Selected {}. Use Save... to rename, update, copy or delete it.	Se seleccionó {}. Usa Guardar... para cambiar el nombre, actualizar, copiar o eliminar el comando.	Comando selecionado – {}. Use Salvar... para renomear, atualizar, copiar ou excluir.
+Saving command…	Guardando comando…	Salvando comando…
+Saved {} in the Run menu.	Se guardó {} en el menú Ejecutar.	Comando {} salvo no menu Executar.
+Deleting command…	Eliminando comando…	Excluindo comando…
+Deleted saved command.	Se eliminó el comando guardado.	Comando salvo excluído.
+Saved commands — select to edit or remove	Comandos guardados — selecciona uno para editarlo o eliminarlo	Comandos salvos — selecione um para editar ou excluir
+Save a Copy	Guardar una copia	Salvar uma cópia
+Save Run Command	Guardar comando	Salvar comando
+Name:	Nombre:	Nome:
+No keyboard shortcut is assigned. Launch this command from the Run menu.	No se ha asignado ningún atajo. Inicia el comando desde el menú Ejecutar.	Nenhum atalho de teclado atribuído. Inicie o comando pelo menu Executar.
+Command names must be at most 256 bytes.	El nombre del comando admite hasta 256 bytes.	O nome do comando aceita até 256 bytes.
+Run commands must be a single line of at most 32 KB.	El comando debe ocupar una sola línea de hasta 32 KB.	O comando deve ocupar uma única linha de até 32 KB.
+Wait for the document to finish loading before running a command.	Espera a que termine de cargar el documento antes de ejecutar el comando.	Aguarde o carregamento do documento antes de executar o comando.
+Current word is too long for a Run variable.	La palabra actual es demasiado larga para una variable de Ejecutar.	A palavra atual é longa demais para uma variável de Executar.
+This path cannot be represented in a Run command. Browse to a program instead.	No se puede usar esta ruta en el comando. Elige un programa en el explorador.	Não é possível usar este caminho no comando. Procure um programa.
+Run variable text exceeds 8192 bytes. Use a smaller selection or line.	La variable supera los 8192 bytes. Usa una selección o línea más corta.	A variável excede 8192 bytes. Use uma seleção ou linha menor.
+Run command exceeds 32 KB.	El comando supera los 32 KB.	O comando excede 32 KB.
+Run command contains a NUL character.	El comando contiene un carácter NUL.	O comando contém um caractere NUL.
+Close the double quote in the Run command.	Cierra las comillas dobles del comando.	Feche as aspas duplas no comando.
+Run command ends with an escape character.	El comando termina con un carácter de escape.	O comando termina com um caractere de escape.
+Close the quote in the Run command.	Cierra las comillas del comando.	Feche as aspas no comando.
+Run variable contains a NUL character.	La variable contiene un carácter NUL.	A variável contém um caractere NUL.
+Expanded Run command exceeds 32 KB.	El comando expandido supera los 32 KB.	O comando expandido excede 32 KB.
+Enter the program to run.	Indica el programa que quieres ejecutar.	Informe o programa a executar.
+Batch files need an explicit interpreter. Run cmd.exe /c with a command you control, or choose an .exe program.	Los archivos por lotes requieren un intérprete. Usa cmd.exe /c con un comando que controles o elige un programa .exe.	Arquivos em lote precisam de um interpretador. Use cmd.exe /c com um comando que você controle ou escolha um programa .exe.
+This saved command was removed. Save it as a new command instead.	Este comando se eliminó. Guárdalo como comando nuevo.	Este comando foi removido. Salve-o como um novo comando.
+A saved command already has this name. Choose another name.	Ya hay un comando con ese nombre. Elige otro.	Já existe um comando com esse nome. Escolha outro.
+At most 100 Run commands can be saved. Delete a command first.	Puedes guardar hasta 100 comandos. Elimina uno primero.	É possível salvar até 100 comandos. Exclua um primeiro.
+This saved command was already removed.	Este comando ya se había eliminado.	Este comando já foi removido.
+Run history exceeds 1 MB; reduce or remove run.toml.	El historial supera 1 MB. Reduce o elimina run.toml.	O histórico excede 1 MB. Reduza ou remova run.toml.
+Run history is damaged and could not be preserved as run.toml.corrupt.	El historial está dañado y no se pudo conservar como run.toml.corrupt.	O histórico está danificado e não foi possível preservá-lo como run.toml.corrupt.
+Run settings exceed 1 MB. Delete a saved command or shorten its text.	La configuración de Ejecutar supera 1 MB. Elimina un comando guardado o acorta su texto.	As configurações de Executar excedem 1 MB. Exclua um comando salvo ou encurte o texto.
+Command names must be nonempty, at most 256 bytes, and contain no control characters.	El nombre es obligatorio, admite hasta 256 bytes y no puede contener caracteres de control.	O nome é obrigatório, aceita até 256 bytes e não pode conter caracteres de controle.
+Saved Run commands must be a single nonempty line of at most 32 KB.	El comando guardado debe ocupar una línea no vacía de hasta 32 KB.	O comando salvo deve ocupar uma linha não vazia de até 32 KB.
+run.toml contains more than 100 saved commands. Reduce its saved list.	run.toml contiene más de 100 comandos guardados. Reduce la lista.	run.toml contém mais de 100 comandos salvos. Reduza a lista.
+run.toml has an invalid or repeated saved command id. Correct its saved list before saving.	run.toml contiene un identificador de comando no válido o repetido. Corrige la lista antes de guardar.	run.toml contém um identificador de comando inválido ou repetido. Corrija a lista antes de salvar.
+run.toml has repeated saved command names. Choose unique names before saving.	run.toml contiene comandos con el mismo nombre. Elige nombres distintos antes de guardar.	run.toml contém nomes de comandos repetidos. Escolha nomes diferentes antes de salvar.
+Saved Run command state is unavailable. Restart Notepad Studio.	No se puede acceder a los comandos guardados. Reinicia Notepad Studio.	Não é possível acessar os comandos salvos. Reinicie o Notepad Studio.
+No configuration directory is available for Run commands.	No hay una carpeta de configuración para los comandos.	Não há uma pasta de configuração para os comandos.
+Run settings are unavailable. Restart Notepad Studio.	No se puede acceder a la configuración de Ejecutar. Reinicia Notepad Studio.	Não é possível acessar as configurações de Executar. Reinicie o Notepad Studio.
+Run settings are unavailable.	No se puede acceder a la configuración de Ejecutar.	Não é possível acessar as configurações de Executar.
+Choose at most 4,096 files to hash	Elige hasta 4096 archivos para calcular sus hashes	Escolha até 4.096 arquivos para calcular os hashes
+Choose at most 4,096 files with at most 16 MiB of path metadata	Elige hasta 4096 archivos con un máximo de 16 MiB de metadatos de ruta	Escolha até 4.096 arquivos com até 16 MiB de metadados de caminho
+Choose files to hash	Elige los archivos para calcular sus hashes	Escolha os arquivos para calcular os hashes
+Choose files to generate {}...	Elegir archivos para generar {}...	Escolher arquivos para gerar {}...
+Copied hash text	Se copió el texto del hash	Texto do hash copiado
+Copied {} selection hash	Se copió el hash {} de la selección	Hash {} da seleção copiado
+Could not open hash dialog: {}	No se pudo abrir el cuadro de hashes. {}	Não foi possível abrir a janela de hashes. {}
+Could not hash	No se pudo calcular el hash de	Não foi possível calcular o hash de
+File changed while hashing; choose it again	El archivo cambió durante el cálculo. Vuelve a elegirlo	O arquivo mudou durante o cálculo. Selecione-o novamente
+Files	Archivos	Arquivos
+Hash	Hash	Hash
+Hashes	Hashes	Hashes
+Finished hashing files	Se calcularon los hashes de los archivos	Hashes dos arquivos calculados
+Generate {} digest	Generar hash {}	Gerar hash {}
+Generate {} digest from files	Generar hash {} de archivos	Gerar hash {} de arquivos
+Hash cancelled because the editor or clipboard request changed; clipboard unchanged	Se canceló el cálculo porque cambió el editor o la solicitud de copia. El portapapeles sigue igual	O cálculo foi cancelado porque o editor ou a solicitação de cópia mudou. A área de transferência não foi alterada
+Hash cancelled; clipboard unchanged	Se canceló el cálculo. El portapapeles sigue igual	Cálculo cancelado. A área de transferência não foi alterada
+Hash cancelled; previous results retained	Se canceló el cálculo. Se conservaron los resultados anteriores	Cálculo cancelado. Resultados anteriores mantidos
+Hash copy cancelled	Se canceló la copia del hash	Cópia do hash cancelada
+Hash copy cancelled because the input or clipboard request changed	Se canceló la copia del hash porque cambió el texto o la solicitud de copia	A cópia do hash foi cancelada porque o texto ou a solicitação de cópia mudou
+Hash file list/results exceed the 16 MiB metadata limit; choose fewer files	La lista de archivos o los resultados superan el límite de 16 MiB de metadatos. Elige menos archivos	A lista de arquivos ou os resultados excedem o limite de 16 MiB de metadados. Escolha menos arquivos
+Hash file results exceed the 16 MiB metadata limit; choose fewer files	Los resultados superan el límite de 16 MiB de metadatos. Elige menos archivos	Os resultados excedem o limite de 16 MiB de metadados. Escolha menos arquivos
+Hash paste cancelled	Se canceló el pegado	Colagem cancelada
+Hash paste cancelled because input or selection changed	Se canceló el pegado porque cambió el texto o la selección	A colagem foi cancelada porque o texto ou a seleção mudou
+Hash paste supports at most 4,096 clipboard entries	Se pueden pegar hasta 4096 entradas del portapapeles	É possível colar até 4.096 itens da área de transferência
+Hash path preparation cancelled	Se canceló la preparación de rutas	Preparação dos caminhos cancelada
+Hash paths exceed the 16 MiB metadata limit; choose fewer files	Las rutas superan el límite de 16 MiB de metadatos. Elige menos archivos	Os caminhos excedem o limite de 16 MiB de metadados. Escolha menos arquivos
+Hash queue is full; cancel a pending hash and try again	La cola de hashes está llena. Cancela un cálculo pendiente e inténtalo de nuevo	A fila de hashes está cheia. Cancele um cálculo pendente e tente novamente
+Hash selection is outside the current document; select the text again	La selección está fuera del documento actual. Vuelve a seleccionar el texto	A seleção está fora do documento atual. Selecione o texto novamente
+Hash text selection changed	Cambió la selección del texto para el hash	A seleção de texto do hash mudou
+Hash tools exceed the shared 128 MiB memory limit; clear a large hash input or choose fewer files	Se superó el límite de memoria compartida de 128 MiB. Borra una entrada grande o elige menos archivos	O limite de memória compartilhada de 128 MiB foi excedido. Limpe uma entrada grande ou escolha menos arquivos
+Hashing files; Cancel stops this operation	Calculando hashes de archivos. Pulsa Cancelar para detener el cálculo	Calculando hashes de arquivos. Clique em Cancelar para interromper
+Hashing text; Cancel stops this operation	Calculando el hash del texto. Pulsa Cancelar para detener el cálculo	Calculando o hash do texto. Clique em Cancelar para interromper
+Hashing {} selection: {} bytes; Escape cancels	Calculando el hash {} de la selección ({} bytes). Pulsa Esc para cancelar	Calculando o hash {} da seleção ({} bytes). Pressione Esc para cancelar
+Hashing {} selection; Escape cancels	Calculando el hash {} de la selección. Pulsa Esc para cancelar	Calculando o hash {} da seleção. Pressione Esc para cancelar
+Native text commit exceeds 64 KiB; paste large text instead	La entrada de texto supera los 64 KiB. Pega el texto en su lugar	A entrada de texto excede 64 KiB. Cole o texto
+Not enough memory for hash file results	No hay memoria suficiente para los resultados de los archivos	Memória insuficiente para os resultados dos arquivos
+Not enough memory to copy hash text	No hay memoria suficiente para copiar el texto del hash	Memória insuficiente para copiar o texto do hash
+Not enough memory to cut hash input	No hay memoria suficiente para cortar el texto del hash	Memória insuficiente para recortar o texto do hash
+Not enough memory to paste hash input	No hay memoria suficiente para pegar el texto del hash	Memória insuficiente para colar o texto do hash
+Not enough memory to prepare hash paths	No hay memoria suficiente para preparar las rutas	Memória insuficiente para preparar os caminhos
+One or more files exceed 2 GiB. Continue hashing?	Uno o más archivos superan los 2 GiB. ¿Continuar con el cálculo?	Um ou mais arquivos excedem 2 GiB. Continuar o cálculo?
+Preparing hash paths; Cancel stops this operation	Preparando rutas. Pulsa Cancelar para detener la operación	Preparando caminhos. Clique em Cancelar para interromper
+Preparing hash text copy; Cancel stops this operation	Preparando la copia del texto. Pulsa Cancelar para detener la operación	Preparando a cópia do texto. Clique em Cancelar para interromper
+Preparing pasted hash input; Cancel stops this operation	Preparando el texto pegado. Pulsa Cancelar para detener la operación	Preparando o texto colado. Clique em Cancelar para interromper
+Switch to a loaded Source or Raw View and finish composition before hashing a selection	Usa la vista de código fuente o de texto sin formato. Espera a que cargue el documento y termina la composición antes de calcular el hash	Use a visualização de código-fonte ou de texto bruto. Aguarde o carregamento e conclua a composição antes de calcular o hash
+Text to hash	Texto para calcular el hash	Texto para calcular o hash
+The selected path is not a regular file	La ruta seleccionada no corresponde a un archivo normal	O caminho selecionado não corresponde a um arquivo comum
+Too many file paths	Demasiadas rutas de archivos	Caminhos de arquivo em excesso
+Treat each line as a separate string	Tratar cada línea como una cadena independiente	Tratar cada linha como uma cadeia de texto separada
+U+{} cannot be hashed as Windows-1252; choose UTF-8 in the Encoding menu	No se puede calcular el hash de U+{} en Windows-1252. Elige UTF-8 en el menú Codificación	Não é possível calcular o hash de U+{} em Windows-1252. Escolha UTF-8 no menu Codificação
+Hash input positions are no longer valid; select the text again	Las posiciones del texto ya no son válidas. Vuelve a seleccionarlo	As posições do texto não são mais válidas. Selecione-o novamente
+Hash input exceeds the temporary 32 MiB limit; use a smaller input or hash a file	Se supera el límite temporal de 32 MiB. Usa menos texto o calcula el hash de un archivo	O limite temporário de 32 MiB foi excedido. Use menos texto ou calcule o hash de um arquivo
+Hash output exceeds the temporary 16 MiB limit; reduce the input or turn off per-line mode	El resultado supera el límite temporal de 16 MiB. Usa menos texto o desactiva el modo por línea	O resultado excede o limite temporário de 16 MiB. Use menos texto ou desative o modo por linha
+Not enough memory to prepare the hash; previous results retained	No hay memoria suficiente para calcular el hash. Se conservaron los resultados anteriores	Memória insuficiente para calcular o hash. Resultados anteriores mantidos

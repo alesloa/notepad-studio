@@ -28,6 +28,7 @@ use gpui::{
     SharedString, Styled, anchored, deferred, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 use crate::workspace::Workspace;
 
@@ -109,7 +110,7 @@ pub(crate) fn csv_filter_dropdown(
         .cursor(CursorStyle::PointingHand)
         .text_color(rgb(text))
         .hover(|s| s.bg(rgb(hover)).text_color(rgb(theme.bg)))
-        .child(SharedString::from("Sort Ascending"))
+        .child(SharedString::from(tr("Sort Ascending")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             ws_for_asc.update(cx, |w, cx| {
                 let tab_id = w.tabs[w.active].session_id;
@@ -129,7 +130,7 @@ pub(crate) fn csv_filter_dropdown(
         .cursor(CursorStyle::PointingHand)
         .text_color(rgb(text))
         .hover(|s| s.bg(rgb(hover)).text_color(rgb(theme.bg)))
-        .child(SharedString::from("Sort Descending"))
+        .child(SharedString::from(tr("Sort Descending")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             ws_for_desc.update(cx, |w, cx| {
                 let tab_id = w.tabs[w.active].session_id;
@@ -170,7 +171,7 @@ pub(crate) fn csv_filter_dropdown(
                 .text_size(rems(12. / 16.))
                 .child(select_all_glyph),
         )
-        .child(SharedString::from("(Select All)"))
+        .child(SharedString::from(tr("(Select All)")))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             ws_for_select_all.update(cx, |w, cx| {
                 let tab_id = w.tabs[w.active].session_id;
@@ -203,7 +204,7 @@ pub(crate) fn csv_filter_dropdown(
         let ws_for_row = workspace.clone();
         let value_for_handler = value.clone();
         let label: SharedString = if value.is_empty() {
-            SharedString::from("(Blanks)")
+            SharedString::from(tr("(Blanks)"))
         } else {
             SharedString::from(value.clone())
         };
@@ -268,7 +269,7 @@ pub(crate) fn csv_filter_dropdown(
             .text_size(rems(11.5 / 16.))
             .cursor(CursorStyle::PointingHand)
             .hover(|s| s.bg(rgb(theme.toggle_active)).text_color(rgb(theme.bg)))
-            .child(SharedString::from(label))
+            .child(SharedString::from(tr(label)))
     };
 
     let cancel_btn = footer_button("Cancel", false, theme).on_mouse_down(

@@ -25,6 +25,7 @@ use gpui::{
 };
 
 use crate::clipboard_history;
+use crate::i18n::{self, tr};
 use crate::theme::{Theme, ThemeMode};
 use crate::workspace::Workspace;
 
@@ -94,11 +95,8 @@ impl ClipboardHistoryPanel {
             })
             .unwrap_or(false);
         self.status = Some(if pasted {
-            format!(
-                "Pasted entry {} ({} chars).",
-                index + 1,
-                text_for_status.chars().count()
-            )
+            i18n::format("Pasted entry {} ({} chars).",
+                &[&index.saturating_add(1), &text_for_status.chars().count()])
         } else {
             "Active tab can't accept a plain-text paste right now.".into()
         });
@@ -148,7 +146,7 @@ pub(crate) fn open_or_focus(cx: &mut App) {
             is_resizable: true,
             window_min_size: Some(size(px(360.), px(220.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Clipboard History".into()),
+                title: Some(tr("Clipboard History").into()),
                 appears_transparent: false,
                 traffic_light_position: Some(point(px(10.), px(10.))),
             }),
@@ -197,7 +195,7 @@ fn active_workspace(cx: &mut App) -> Option<WindowHandle<Workspace>> {
 }
 
 impl Render for ClipboardHistoryPanel {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = self.theme();
         let entries = clipboard_history::snapshot();
         let entity = cx.entity().clone();
@@ -226,11 +224,8 @@ impl Render for ClipboardHistoryPanel {
             .border_color(rgb(theme.border))
             .text_size(rems(11.5 / 16.))
             .text_color(rgb(theme.chrome_text))
-            .child(format!(
-                "Recent clipboard entries — {}/{}",
-                entries.len(),
-                clipboard_history_capacity()
-            ));
+            .child(i18n::format("Recent clipboard entries — {}/{}",
+                &[&entries.len(), &clipboard_history_capacity()]));
 
         // List body — newest entry first. Empty state takes over the whole
         // body region when there's nothing to show.
@@ -244,8 +239,8 @@ impl Render for ClipboardHistoryPanel {
                 .text_color(rgb(theme.chrome_text))
                 .text_size(rems(12. / 16.))
                 .child(
-                    "No clipboard history yet. Copy or cut something \
-                     in any editor tab to start filling it.",
+                    tr("No clipboard history yet. Copy or cut something \
+                        in any editor tab to start filling it."),
                 )
                 .into_any_element()
         } else {
@@ -265,7 +260,8 @@ impl Render for ClipboardHistoryPanel {
         let footer = self.render_footer(&theme, &entity);
         let status_bar = self.render_status_bar(&theme);
 
-        root.child(header).child(body).child(status_bar).child(footer).into_any_element()
+        let root = root.child(header).child(body).child(status_bar).child(footer);
+        crate::ui::window_frame::dialog(window, cx, theme, "Clipboard History", true, root)
     }
 }
 
@@ -313,13 +309,13 @@ impl ClipboardHistoryPanel {
                 div()
                     .text_color(rgb(theme.chrome_text))
                     .text_size(rems(11. / 16.))
-                    .child(format!("{char_count} ch")),
+                    .child(i18n::format("{} ch", &[&char_count])),
             )
             .into_any_element()
     }
 
     fn render_status_bar(&self, theme: &Theme) -> gpui::AnyElement {
-        let status = self.status.clone().unwrap_or_default();
+        let status = tr(self.status.as_deref().unwrap_or_default()).to_owned();
         div()
             .h(rems(20. / 16.))
             .px(rems(12. / 16.))
@@ -371,7 +367,7 @@ impl ClipboardHistoryPanel {
                             let _ = clear.update(cx, |this, cx| this.clear_history(cx));
                         });
                     })
-                    .child("Clear History"),
+                    .child(tr("Clear History")),
             )
             .child(
                 div()
@@ -392,7 +388,7 @@ impl ClipboardHistoryPanel {
                         let _ = entity_close.clone();
                         window.remove_window();
                     })
-                    .child("Close"),
+                    .child(tr("Close")),
             )
             .into_any_element()
     }

@@ -7,6 +7,7 @@
 
 use gpui::{IntoElement, ParentElement, SharedString, Styled, WeakEntity, div, rems, rgb};
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, MultiInstanceMode};
 use crate::theme::Theme;
 
@@ -56,7 +57,7 @@ pub(super) fn render(
         .text_size(rems(11. / 16.))
         .text_color(rgb(theme.chrome_text))
         .child(SharedString::from(
-            "* Restart required for changes to take effect.",
+            tr("* Restart required for changes to take effect."),
         ));
 
     let datetime_group = render_group_box(
@@ -75,7 +76,7 @@ pub(super) fn render(
         .text_color(rgb(theme.chrome_text))
         .text_size(rems(11. / 16.))
         .child(SharedString::from(
-            "e.g. %Y-%m-%d %H:%M:%S → 2026-05-08 13:45:22",
+            tr("e.g. %Y-%m-%d %H:%M:%S → 2026-05-08 13:45:22"),
         ));
 
     body.child(multi_group)
@@ -99,10 +100,7 @@ fn mode_radio(
             let mut next = settings::snapshot();
             next.multi_instance_mode = target;
             settings::replace_and_save(next);
-            this.last_action = Some(format!(
-                "Multi-instance: {} (restart to apply)",
-                radio_status(target)
-            ));
+            this.last_action = Some(i18n::format("Multi-instance: {} (restart to apply)", &[&tr(radio_status(target))]));
             cx.notify();
         });
     })

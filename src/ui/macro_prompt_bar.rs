@@ -36,7 +36,7 @@ pub(crate) fn macro_prompt_bar(
             div()
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child(label),
+                .child(crate::i18n::tr(label)),
         )
         .child(
             div()
@@ -63,7 +63,7 @@ pub(crate) fn macro_prompt_bar(
                 .child(InputFieldElement {
                     workspace: workspace.clone(),
                     target: InputFocus::MacroPrompt,
-                    placeholder: Some(placeholder.to_string()),
+                    placeholder: Some(crate::i18n::tr(placeholder).to_string()),
                     rename_prompt: None,
                 }),
         )

@@ -49,7 +49,7 @@ pub(super) fn render(
             workspace.find_focus.clone(),
             InputFocus::FindQuery,
             state.error.is_some(),
-            state.query.is_empty().then(|| "Search…".to_string()),
+            state.query.is_empty().then(|| crate::i18n::tr("Search…").to_string()),
         ),
     );
     let replace_row = labeled_row(
@@ -65,7 +65,7 @@ pub(super) fn render(
             state
                 .replacement
                 .is_empty()
-                .then(|| "(empty deletes match)".to_string()),
+                .then(|| crate::i18n::tr("(empty deletes match)").to_string()),
         ),
     );
 

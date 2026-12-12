@@ -18,6 +18,7 @@ use gpui::{
     Styled, div, prelude::*, px, rems, rgb,
 };
 
+use crate::i18n::tr;
 use crate::theme::Theme;
 
 use super::StyleConfiguratorDialog;
@@ -52,7 +53,7 @@ pub(super) fn render(
                 .text_color(rgb(theme.text))
                 .text_size(rems(12. / 16.))
                 .child(SharedString::from(
-                    "Unsaved changes will be lost. Save, discard, or cancel the switch?",
+                    tr("Unsaved changes will be lost. Save, discard, or cancel the switch?"),
                 )),
         )
         .child(buttons_row(theme, entity));
@@ -172,7 +173,7 @@ where
         .cursor(CursorStyle::PointingHand)
         .hover(move |s| s.bg(rgb(hover_bg)))
         .active(move |s| s.bg(rgb(pressed_bg)))
-        .child(label)
+        .child(tr(label))
         .on_mouse_down(MouseButton::Left, move |_e, _w, cx| {
             (handler)(cx);
         })

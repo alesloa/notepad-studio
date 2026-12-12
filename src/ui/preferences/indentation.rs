@@ -19,6 +19,7 @@ use gpui::{
     prelude::*, rems, rgb,
 };
 
+use crate::i18n::{self, tr};
 use crate::settings::{self, AutoIndentMode, IndentOverride};
 use crate::syntax::LanguageId;
 use crate::theme::Theme;
@@ -185,7 +186,7 @@ fn lang_override_section(
                 .min_w(rems(80. / 16.))
                 .text_color(rgb(theme.text))
                 .text_size(rems(11. / 16.))
-                .child(SharedString::from("Indent size:")),
+                .child(SharedString::from(tr("Indent size:"))),
         )
         .child(lang_width_cycler(theme, weak, selected_lang, effective.width));
 
@@ -197,10 +198,7 @@ fn lang_override_section(
             next.language_indent_overrides.remove(lang_for_reset.key());
             settings::replace_and_save(next);
             let _ = weak_reset.update(cx, |this, cx| {
-                this.last_action = Some(format!(
-                    "{}: reset to default indent",
-                    lang_for_reset.label()
-                ));
+                this.last_action = Some(i18n::format("{}: reset to default indent", &[&lang_for_reset.label()]));
                 cx.notify();
             });
         })
@@ -212,9 +210,9 @@ fn lang_override_section(
         .text_color(rgb(theme.disabled_text))
         .text_size(rems(10.5 / 16.))
         .child(SharedString::from(if has_override {
-            format!("{} uses its own indent.", selected_lang.label())
+            i18n::format("{} uses its own indent.", &[&selected_lang.label()])
         } else {
-            format!("{} follows the global default.", selected_lang.label())
+            i18n::format("{} follows the global default.", &[&selected_lang.label()])
         }));
 
     let right = div()
@@ -308,9 +306,9 @@ fn lang_indent_radio(
         settings::replace_and_save(next);
         let _ = weak.update(cx, |this, cx| {
             this.last_action = Some(if target_uses_tabs {
-                format!("{}: tab character", lang.label())
+                i18n::format("{}: tab character", &[&lang.label()])
             } else {
-                format!("{}: space character(s)", lang.label())
+                i18n::format("{}: space character(s)", &[&lang.label()])
             });
             cx.notify();
         });
@@ -360,7 +358,7 @@ fn lang_width_cycler(
                 .insert(key.to_string(), entry);
             settings::replace_and_save(next);
             let _ = weak_click.update(cx, |this, cx| {
-                this.last_action = Some(format!("{}: indent size {}", lang.label(), new_width));
+                this.last_action = Some(i18n::format("{}: indent size {}", &[&lang.label(), &new_width]));
                 cx.notify();
             });
         })

@@ -3,6 +3,7 @@
 use std::{ops::Range, sync::{Arc, atomic::{AtomicBool, AtomicU64, Ordering}}};
 use gpui::{App, Context, WeakEntity, Window, WindowHandle};
 use uuid::Uuid;
+use crate::i18n::{self, tr};
 use crate::{buffer::ContentRevision, clipboard_ownership, hash_tools::{self, Algorithm, EditorFormat},
     tab::TabViewMode, workspace::Workspace};
 use super::jobs::{self, Budget};
@@ -63,7 +64,7 @@ fn range(w: &Workspace) -> Result<Option<Range<usize>>, &'static str> {
 impl Workspace {
     pub(crate) fn cancel_hash_selection(&mut self, cx: &mut Context<Self>) -> bool {
         if self.pending_hash_selection.take().is_none() { return false; }
-        self.set_status("Hash cancelled; clipboard unchanged"); cx.notify(); true
+        self.set_status(tr("Hash cancelled; clipboard unchanged")); cx.notify(); true
     }
     pub(crate) fn hash_selection(&mut self, algorithm: Algorithm, window: &mut Window, cx: &mut Context<Self>) {
         self.hash_selection_from(algorithm, None, window, cx);
@@ -72,11 +73,11 @@ impl Workspace {
         let Some(tab) = self.tabs.get(self.active) else { return; };
         if self.window_closed || (origin.is_none() && !window.is_window_active()) || tab.view_mode != TabViewMode::Edit
             || tab.buffer.loading.is_some() || tab.edit_transaction.is_some() || self.is_composing_text(window) {
-            self.set_status("Switch to a loaded Source or Raw View and finish composition before hashing a selection"); cx.notify(); return;
+            self.set_status(tr("Switch to a loaded Source or Raw View and finish composition before hashing a selection")); cx.notify(); return;
         }
         let selected = match range(self) {
             Ok(Some(range)) => range, Ok(None) => return,
-            Err(message) => { self.set_status(message); cx.notify(); return; }
+            Err(message) => { self.set_status(tr(message)); cx.notify(); return; }
         };
         self.sync_source_input_caret();
         let Some(tab) = self.tabs.get(self.active) else { return; };
@@ -88,7 +89,7 @@ impl Workspace {
         let rope = tab.buffer.rope.clone(); let format = stamp.format;
         let budget = cx.default_global::<Budget>().clone();
         let permit = match budget.reserve(2 * hash_tools::CHUNK + 4096) {
-            Ok(permit) => permit, Err(message) => { self.set_status(message); cx.notify(); return; }
+            Ok(permit) => permit, Err(message) => { self.set_status(tr(message)); cx.notify(); return; }
         };
         self.cancel_bookmark_copy(cx);
         self.pending_hash_selection = None;
@@ -108,15 +109,19 @@ impl Workspace {
                     if !w.pending_hash_selection.as_ref().is_some_and(|pending| pending.id == id) { return; }
                     w.pending_hash_selection = None;
                     if !stamp.valid(w, window, cx) || !clipboard_ownership::is_current(&owner) {
-                        w.set_status("Hash cancelled because the editor or clipboard request changed; clipboard unchanged"); cx.notify(); return;
+                        w.set_status(tr("Hash cancelled because the editor or clipboard request changed; clipboard unchanged")); cx.notify(); return;
                     }
                     match delivery.take() {
                         Some(Ok(Some((text, history)))) => {
                             jobs::dispose(crate::clipboard_history::record_copy_owned(history), &executor);
                             clipboard_ownership::publish(&owner, cx, gpui::ClipboardItem::new_string(text));
-                            w.set_status(format!("Copied {} selection hash", algorithm.label()));
+                            w.set_status(i18n::format("Copied {} selection hash", &[&algorithm.label()]));
                         }
-                        Some(Err(error)) => w.set_status(error.to_string()),
+                        Some(Err(hash_tools::HashError::Unmappable { ch })) => w.set_status(i18n::format(
+                            "U+{} cannot be hashed as Windows-1252; choose UTF-8 in the Encoding menu",
+                            &[&format_args!("{:04X}", ch as u32)],
+                        )),
+                        Some(Err(error)) => w.set_status(tr(&error.to_string())),
                         _ => {},
                     }
                     cx.notify();
@@ -126,16 +131,16 @@ impl Workspace {
                 let _ = weak.update(cx, |w, cx| { if w.pending_hash_selection.as_ref().is_some_and(|pending| pending.id == id) { w.cancel_hash_selection(cx); } });
             }
         });
-        if let Err(message) = result { self.set_status(message); cx.notify(); return; }
+        if let Err(message) = result { self.set_status(tr(message)); cx.notify(); return; }
         self.pending_hash_selection = Some(Pending { id, cancel, progress });
-        self.set_status(format!("Hashing {} selection; Escape cancels", algorithm.label())); cx.notify();
+        self.set_status(i18n::format("Hashing {} selection; Escape cancels", &[&algorithm.label()])); cx.notify();
         cx.spawn(async move |this, cx| {
             loop {
                 cx.background_executor().timer(std::time::Duration::from_millis(100)).await;
                 let active = this.update(cx, |w, cx| {
                     if let Some(pending) = w.pending_hash_selection.as_ref().filter(|pending| pending.id == id) {
                         let bytes = pending.progress.load(Ordering::Relaxed);
-                        w.set_status(format!("Hashing {} selection: {bytes} bytes; Escape cancels", algorithm.label())); cx.notify(); true
+                        w.set_status(i18n::format("Hashing {} selection: {} bytes; Escape cancels", &[&algorithm.label(), &bytes])); cx.notify(); true
                     } else { false }
                 }).unwrap_or(false);
                 if !active { break; }

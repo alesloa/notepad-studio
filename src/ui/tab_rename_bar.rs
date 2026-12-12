@@ -34,7 +34,7 @@ pub(crate) fn tab_rename_bar(
             div()
                 .text_size(rems(11. / 16.))
                 .text_color(rgb(theme.chrome_text))
-                .child("Rename file"),
+                .child(crate::i18n::tr("Rename file")),
         )
         .child(
             div()
@@ -65,7 +65,7 @@ pub(crate) fn tab_rename_bar(
                 .child(InputFieldElement {
                     workspace: workspace.clone(),
                     target: InputFocus::TabRename,
-                    placeholder: Some("New filename".to_string()),
+                    placeholder: Some(crate::i18n::tr("New filename").to_string()),
                     rename_prompt: Some(prompt_id),
                 }),
         )

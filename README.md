@@ -5,6 +5,8 @@ A lightweight, cross-platform text editor inspired by Notepad++, written in Rust
 ![Notepad Studio, a lightweight cross-platform text editor for macOS, Windows, and Linux](docs/screenshot.png)
 
 **Status:** v0.0.7. The core editor works on macOS, Linux and Windows.
+The next update adds Spanish and Brazilian Portuguese and restores window
+controls on Wayland desktops that leave the frame to the app.
 Currently in flight: making it behave like Notepad++ in the details. That means
 checking input methods (IME) and auto-completion, fixing focus bugs, speeding up
 very large edits, replaying old macros that save files, and filling the gaps in
@@ -23,6 +25,12 @@ the [menu inventory](docs/notepadpp-parity-inventory.md).
 - Native plugins (see [Plugins](#plugins)).
 - English spell and grammar check in plain text and Markdown.
 - MD5, SHA-1, SHA-256 and SHA-512 hashes of text, files or a selection.
+
+Choose **Settings → Preferences → General → Interface language** to switch
+between English (the default), Español and Português (Brasil). The change
+applies immediately and is saved for the next launch. It leaves document
+contents, syntax highlighting and English proofreading unchanged. Some
+diagnostics still appear in English. System dialogs use the desktop language.
 
 Slow jobs like sorting lines, indenting big selections, reloading and Find All
 run in the background, so the window keeps working while they run.
@@ -65,6 +73,10 @@ More detail on some features:
 | Windows  | builds         | Default line ending: CRLF. Closing the last window quits the app. `File ▸ Exit` and `Alt+F4` both work. |
 
 Shortcuts use `Ctrl` on Linux and Windows and `Cmd` on macOS.
+
+On Wayland, when the desktop leaves window controls to the app, drag the
+title bar to move a window and its edges or corners to resize it. The title
+bar also provides minimize, maximize, restore and close controls where supported.
 
 If the app crashes, it writes a report to:
 

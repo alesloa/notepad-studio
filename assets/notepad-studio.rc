@@ -3,8 +3,8 @@
 1 ICON "icon.ico"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,0,5,0
-PRODUCTVERSION 0,0,5,0
+FILEVERSION 0,0,8,0
+PRODUCTVERSION 0,0,8,0
 FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
 FILEFLAGS 0
 FILEOS VOS_NT_WINDOWS32
@@ -17,11 +17,11 @@ FILESUBTYPE 0
     {
       VALUE "CompanyName", "Notepad Studio contributors"
       VALUE "FileDescription", "Notepad Studio"
-      VALUE "FileVersion", "0.0.5"
+      VALUE "FileVersion", "0.0.8"
       VALUE "InternalName", "notepad-studio"
       VALUE "OriginalFilename", "notepad-studio.exe"
       VALUE "ProductName", "Notepad Studio"
-      VALUE "ProductVersion", "0.0.5"
+      VALUE "ProductVersion", "0.0.8"
     }
   }
   BLOCK "VarFileInfo"

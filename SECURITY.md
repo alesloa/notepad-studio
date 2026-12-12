@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Notepad Studio is pre-1.0 (currently version `0.0.5`). Only the latest release on
+Notepad Studio is pre-1.0. Only the latest release on
 the `main` branch is supported — security fixes land there. Older snapshots are
 not maintained.
 

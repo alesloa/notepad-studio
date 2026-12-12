@@ -14,8 +14,8 @@
 #
 # Assets are EMBEDDED into the binary at compile time (include_bytes! for icons,
 # include_str! for themes; fonts come from the OS text system). So the Linux
-# tarball and Windows zip ship ONLY the binary — there is no assets/ folder to
-# carry alongside it. macOS ships the `cargo bundle`-produced `Notepad Studio.app`.
+# tarball and Windows zip ship the binary and change.log. macOS includes the
+# notes in the Resources directory of the `cargo bundle`-produced app.
 #
 # macOS builds are UNSIGNED for now. The signing / notarization steps are left
 # commented out below; uncomment and add the referenced secrets when ready.
@@ -129,6 +129,7 @@ jobs:
       # `ditto` preserves the .app bundle structure / symlinks better than `zip`.
       - name: Zip the .app
         run: |
+          cmp change.log "target/${{ matrix.target }}/release/bundle/osx/Notepad Studio.app/Contents/Resources/change.log"
           ditto -c -k --keepParent \
             "target/${{ matrix.target }}/release/bundle/osx/Notepad Studio.app" \
             "Notepad-Studio-macos-${{ matrix.arch }}.zip"
@@ -142,7 +143,7 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Linux x86_64. Installs gpui's build-system deps, builds release, tars the
-  # bare binary (assets are embedded — no assets/ dir to ship).
+  # binary and the release notes.
   # ---------------------------------------------------------------------------
   linux:
     needs: qa
@@ -177,11 +178,10 @@ jobs:
       - name: Build release
         run: cargo build --release
 
-      # Bare binary only — assets are compiled into it.
       - name: Package tarball
         run: |
           tar -czf Notepad-Studio-linux-x86_64.tar.gz \
-            -C target/release notepad-studio
+            change.log -C target/release notepad-studio
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -191,8 +191,8 @@ jobs:
           if-no-files-found: error
 
   # ---------------------------------------------------------------------------
-  # Windows x86_64. Builds release, zips the bare .exe (assets embedded; the
-  # app icon is link-time-embedded into the .exe via build.rs).
+  # Windows x86_64. Zip the .exe and release notes. The app icon is
+  # embedded into the .exe via build.rs.
   # ---------------------------------------------------------------------------
   windows:
     needs: qa
@@ -222,12 +222,11 @@ jobs:
       - name: Build release
         run: cargo build --release
 
-      # Bare .exe only — assets are compiled into it.
       - name: Package zip
         shell: pwsh
         run: |
           Compress-Archive `
-            -Path target\release\notepad-studio.exe `
+            -Path target\release\notepad-studio.exe, change.log `
             -DestinationPath Notepad-Studio-windows-x86_64.zip
 
       - name: Upload artifact
@@ -273,7 +272,7 @@ jobs:
             gh release upload "$TAG" $FILES --clobber
           else
             gh release create "$TAG" \
-              --title "$TAG" \
+              --title "Notepad Studio $TAG" \
               --generate-notes \
               $FILES
           fi

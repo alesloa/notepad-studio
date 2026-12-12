@@ -29,7 +29,7 @@ authors = ["Notepad Studio contributors"]
 
 [package]
 name = "notepad-studio"
-version = "0.0.7"
+version = "0.0.8"
 edition = "2021"
 license = "Apache-2.0"
 description = "Lightweight cross-platform text editor inspired by Notepad++, written in Rust."
@@ -58,6 +58,7 @@ embed-resource = "3"
 name = "Notepad Studio"
 identifier = "io.alesloa.notepad-studio"
 icon = ["assets/icon.icns"]
+resources = ["change.log"]
 category = "public.app-category.developer-tools"
 short_description = "Lightweight cross-platform text editor inspired by Notepad++."
 

@@ -8,7 +8,7 @@ Notepad Studio is a lightweight cross-platform text editor inspired by
 Notepad++, written in Rust on GPUI. Apache-2.0.
 
 
-v0.0.7 — current
+v0.0.8 — current
 
   Choose English, Español or Português (Brasil) in Settings → Preferences →
   General → Interface language. Open menus and dialogs use the new language
@@ -20,6 +20,9 @@ v0.0.7 — current
 
   Dismissing the Save All prompt on Linux now cancels the save and keeps
   future confirmations enabled.
+
+
+v0.0.7
 
   When tabs no longer fit, the tab bar scrolls instead of running off the
   window. Arrows at its right end step through the hidden tabs, and the mouse

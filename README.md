@@ -4,8 +4,8 @@ A lightweight, cross-platform text editor inspired by Notepad++, written in Rust
 
 ![Notepad Studio, a lightweight cross-platform text editor for macOS, Windows, and Linux](docs/screenshot.png)
 
-**Status:** v0.0.7. The core editor works on macOS, Linux and Windows.
-The next update adds Spanish and Brazilian Portuguese and restores window
+**Status:** v0.0.8. The core editor works on macOS, Linux and Windows.
+This version adds Spanish and Brazilian Portuguese and restores window
 controls on Wayland desktops that leave the frame to the app.
 Currently in flight: making it behave like Notepad++ in the details. That means
 checking input methods (IME) and auto-completion, fixing focus bugs, speeding up
@@ -93,11 +93,12 @@ Download a build from the
 | -------- | -------- | -------- |
 | macOS (Apple Silicon) | `Notepad-Studio-macos-arm64.zip`   | `Notepad Studio.app` |
 | macOS (Intel)         | `Notepad-Studio-macos-x86_64.zip`  | `Notepad Studio.app` |
-| Linux x86_64          | `Notepad-Studio-linux-x86_64.tar.gz` | `notepad-studio` binary |
-| Windows x86_64        | `Notepad-Studio-windows-x86_64.zip`  | `notepad-studio.exe` |
+| Linux x86_64          | `Notepad-Studio-linux-x86_64.tar.gz` | `notepad-studio` and `change.log` |
+| Windows x86_64        | `Notepad-Studio-windows-x86_64.zip`  | `notepad-studio.exe` and `change.log` |
 
-Icons and themes are built into the binary. On Linux and Windows you only need
-the one executable.
+Icons and themes are built into the binary. On Linux and Windows, keep
+`change.log` next to the executable to see release notes on the first launch
+after an update. On macOS the app bundle includes the notes.
 
 > **macOS:** the app is **not signed yet**, so macOS blocks the first launch.
 > Right-click the app and choose **Open**, then confirm. Or move it to

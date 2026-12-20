@@ -111,6 +111,9 @@ sudo dnf install notepad-studio
 ```
 
 The packages are not GPG-signed yet; GitHub Pages serves them over HTTPS.
+If you installed from source with `sudo scripts/install-linux.sh --system`,
+delete `/usr/local/bin/notepad-studio` first: it comes before the RPM's
+`/usr/bin/notepad-studio` on `PATH`.
 
 > **macOS:** the app is **not signed yet**, so macOS blocks the first launch.
 > Right-click the app and choose **Open**, then confirm. Or move it to

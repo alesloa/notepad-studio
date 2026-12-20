@@ -15,3 +15,6 @@ enabled=1
 gpgcheck=0
 repo_gpgcheck=0
 metadata_expire=6h
+# If this repository is ever unreachable, dnf skips it instead of failing
+# every install and upgrade on the machine.
+skip_if_unavailable=True

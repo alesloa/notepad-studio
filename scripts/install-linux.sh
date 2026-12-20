@@ -37,11 +37,14 @@ fi
 
 if [[ "$SCOPE" == "system" ]]; then
   BIN_DIR="/usr/local/bin"
+  # <prefix>/share/notepad-studio beside <prefix>/bin: src/changelog.rs looks there.
+  DATA_DIR="/usr/local/share/notepad-studio"
   APPS_DIR="/usr/share/applications"
   ICONS_DIR="/usr/share/icons/hicolor"
   echo "==> System install (scope: every user)"
 else
   BIN_DIR="$HOME/.local/bin"
+  DATA_DIR="$HOME/.local/share/notepad-studio"
   APPS_DIR="$HOME/.local/share/applications"
   ICONS_DIR="$HOME/.local/share/icons/hicolor"
   echo "==> User install (scope: $USER only)"
@@ -72,7 +75,7 @@ fi
 
 # Make the destination directories so install -m below doesn't trip on a
 # missing parent on a fresh user profile.
-mkdir -p "$BIN_DIR" "$APPS_DIR"
+mkdir -p "$BIN_DIR" "$DATA_DIR" "$APPS_DIR"
 for size in 16 32 48 64 128 256 512; do
   mkdir -p "$ICONS_DIR/${size}x${size}/apps"
 done
@@ -85,6 +88,9 @@ sleep 0.3
 
 echo "==> Installing binary to $BIN_DIR"
 install -m 0755 "$BIN_SRC" "$BIN_DIR/notepad-studio"
+
+echo "==> Installing release notes to $DATA_DIR"
+install -m 0644 "$REPO_ROOT/change.log" "$DATA_DIR/change.log"
 
 echo "==> Installing desktop entry to $APPS_DIR"
 install -m 0644 "$DESKTOP_SRC" "$APPS_DIR/notepad-studio.desktop"
@@ -114,6 +120,7 @@ fi
 echo ""
 echo "Installed:"
 echo "  binary:  $BIN_DIR/notepad-studio"
+echo "  notes:   $DATA_DIR/change.log"
 echo "  desktop: $APPS_DIR/notepad-studio.desktop"
 echo "  icons:   $ICONS_DIR/<size>/apps/notepad-studio.png"
 echo ""

@@ -59,6 +59,8 @@ fn save_marker(version: &str) {
 ///   2. macOS .app bundle: `<bundle>.app/Contents/Resources/change.log`.
 ///   3. Plain binary install (Linux/Windows or non-bundled mac): same dir
 ///      as the executable.
+///   4. Linux package layout (RPM, `scripts/install-linux.sh`):
+///      `<prefix>/share/notepad-studio/change.log`.
 ///
 /// Returns None when no candidate exists. Caller should then write the
 /// current version to the marker and bail — we do NOT want to retry the
@@ -77,11 +79,16 @@ pub(crate) fn changelog_path() -> Option<PathBuf> {
         }
     }
 
+    installed_changelog(&exe)
+}
+
+/// Steps 2–4 of `changelog_path`: where an installed copy keeps its notes.
+fn installed_changelog(exe: &Path) -> Option<PathBuf> {
     // macOS .app bundle: <…>/Notepad Studio.app/Contents/MacOS/notepad-studio → look
     // sideways for Resources/change.log.
     #[cfg(target_os = "macos")]
     {
-        if let Some(resources) = bundle_resources_dir(&exe) {
+        if let Some(resources) = bundle_resources_dir(exe) {
             let candidate = resources.join(CHANGELOG_FILENAME);
             if candidate.is_file() {
                 return Some(candidate);
@@ -97,7 +104,33 @@ pub(crate) fn changelog_path() -> Option<PathBuf> {
         }
     }
 
+    // Linux package install — /usr/bin/notepad-studio reads
+    // /usr/share/notepad-studio/change.log (FHS keeps data out of bin/).
+    #[cfg(target_os = "linux")]
+    {
+        if let Some(candidate) = share_dir_changelog(exe) {
+            return Some(candidate);
+        }
+    }
+
     None
+}
+
+/// `<prefix>/bin/notepad-studio` → `<prefix>/share/notepad-studio/change.log`,
+/// when that file exists. Covers the RPM (`/usr`) and both
+/// `scripts/install-linux.sh` scopes (`/usr/local`, `~/.local`).
+#[cfg(any(target_os = "linux", test))]
+fn share_dir_changelog(exe: &Path) -> Option<PathBuf> {
+    let bin_dir = exe.parent()?;
+    if bin_dir.file_name()?.to_str()? != "bin" {
+        return None;
+    }
+    let candidate = bin_dir
+        .parent()?
+        .join("share")
+        .join("notepad-studio")
+        .join(CHANGELOG_FILENAME);
+    candidate.is_file().then_some(candidate)
 }
 
 fn walk_to_cargo_root(start: &Path) -> Option<PathBuf> {
@@ -169,4 +202,58 @@ pub(crate) fn maybe_open_changelog(cx: &mut App) -> bool {
         save_marker(current_version);
     }
     opened
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn touch(path: &Path) {
+        std::fs::create_dir_all(path.parent().expect("test path has a parent"))
+            .expect("create test dirs");
+        std::fs::write(path, "notes").expect("write test file");
+    }
+
+    #[test]
+    fn share_dir_changelog_finds_package_layout() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let exe = tmp.path().join("usr/bin/notepad-studio");
+        let notes = tmp.path().join("usr/share/notepad-studio/change.log");
+        touch(&exe);
+        touch(&notes);
+        assert_eq!(share_dir_changelog(&exe), Some(notes));
+    }
+
+    #[test]
+    fn share_dir_changelog_needs_bin_dir_and_file() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        // Binary outside a `bin` directory: no share lookup.
+        let loose = tmp.path().join("opt/notepad-studio/notepad-studio");
+        touch(&tmp.path().join("opt/share/notepad-studio/change.log"));
+        assert_eq!(share_dir_changelog(&loose), None);
+        // `bin` directory, but no notes installed.
+        let exe = tmp.path().join("usr/bin/notepad-studio");
+        assert_eq!(share_dir_changelog(&exe), None);
+    }
+
+    #[test]
+    fn changelog_beside_binary_resolves() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let exe = tmp.path().join("Notepad-Studio/notepad-studio");
+        let notes = tmp.path().join("Notepad-Studio/change.log");
+        touch(&exe);
+        touch(&notes);
+        assert_eq!(installed_changelog(&exe), Some(notes));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn changelog_in_package_share_dir_resolves() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let exe = tmp.path().join("usr/bin/notepad-studio");
+        let notes = tmp.path().join("usr/share/notepad-studio/change.log");
+        touch(&exe);
+        touch(&notes);
+        assert_eq!(installed_changelog(&exe), Some(notes));
+    }
 }

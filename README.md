@@ -94,11 +94,26 @@ Download a build from the
 | macOS (Apple Silicon) | `Notepad-Studio-macos-arm64.zip`   | `Notepad Studio.app` |
 | macOS (Intel)         | `Notepad-Studio-macos-x86_64.zip`  | `Notepad Studio.app` |
 | Linux x86_64          | `Notepad-Studio-linux-x86_64.tar.gz` | `notepad-studio` and `change.log` |
+| Fedora x86_64         | `notepad-studio-<version>-1.x86_64.rpm` | binary, desktop entry, icons, `change.log` |
 | Windows x86_64        | `Notepad-Studio-windows-x86_64.zip`  | `notepad-studio.exe` and `change.log` |
 
 Icons and themes are built into the binary. On Linux and Windows, keep
 `change.log` next to the executable to see release notes on the first launch
 after an update. On macOS the app bundle includes the notes.
+
+**Fedora (44 or newer):** add the dnf repository once, then install. After
+that, `sudo dnf upgrade` installs each new release. The repository carries
+the releases after v0.0.8.
+
+```sh
+sudo dnf config-manager addrepo --from-repofile=https://alesloa.github.io/notepad-studio/rpm/notepad-studio.repo
+sudo dnf install notepad-studio
+```
+
+The packages are not GPG-signed yet; GitHub Pages serves them over HTTPS.
+If you installed from source with `sudo scripts/install-linux.sh --system`,
+delete `/usr/local/bin/notepad-studio` first: it comes before the RPM's
+`/usr/bin/notepad-studio` on `PATH`.
 
 > **macOS:** the app is **not signed yet**, so macOS blocks the first launch.
 > Right-click the app and choose **Open**, then confirm. Or move it to

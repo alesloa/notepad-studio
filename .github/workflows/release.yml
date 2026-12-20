@@ -7,6 +7,10 @@
 #   - macOS Intel (x86_64)         -> macos-15 runner (cross-compiled)
 #   - Linux x86_64                 -> ubuntu-latest   (native)
 #   - Windows x86_64               -> windows-latest  (native)
+#   - Fedora RPM x86_64            -> fedora container, repackages the Linux binary
+#
+# After this workflow succeeds, rpm-repo.yml publishes the RPM as a dnf
+# repository on GitHub Pages.
 #
 # Both macOS arches build on macos-15: the Intel/macos-13 runners are scarce and
 # being retired, so the x86_64 artifact is cross-compiled on Apple Silicon via
@@ -191,6 +195,47 @@ jobs:
           if-no-files-found: error
 
   # ---------------------------------------------------------------------------
+  # Fedora RPM x86_64. Repackages the Linux job's binary with the desktop
+  # entry, icons and release notes (packaging/rpm/). rpmbuild runs on Fedora,
+  # so Fedora's own generator writes the shared-library Requires. The smoke
+  # test installs the RPM with dnf and starts the app on a virtual X screen.
+  # ---------------------------------------------------------------------------
+  rpm:
+    needs: linux
+    name: Fedora RPM x86_64
+    runs-on: ubuntu-latest
+    # Pinned so a new Fedora cannot break a release by surprise. Bump it (and
+    # rpm-repo.yml) when a new Fedora ships; the smoke test runs on this one.
+    container: fedora:45
+    steps:
+      - name: Install packaging tools
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            git rpm-build desktop-file-utils tar gzip
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Linux tarball
+        uses: actions/download-artifact@v4
+        with:
+          name: notepad-studio-linux-x86_64
+          path: dist
+
+      - name: Build RPM
+        run: packaging/rpm/build-rpm.sh dist/Notepad-Studio-linux-x86_64.tar.gz rpm
+
+      - name: Install and start on Fedora
+        run: packaging/rpm/smoke-test.sh rpm/*.rpm
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notepad-studio-linux-x86_64-rpm
+          path: rpm/*.rpm
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
   # Windows x86_64. Zip the .exe and release notes. The app icon is
   # embedded into the .exe via build.rs.
   # ---------------------------------------------------------------------------
@@ -237,12 +282,12 @@ jobs:
           if-no-files-found: error
 
   # ---------------------------------------------------------------------------
-  # Publish: collect all four artifacts and create / update the GitHub Release
+  # Publish: collect all five artifacts and create / update the GitHub Release
   # using the official `gh` CLI (preferred over third-party release actions).
   # ---------------------------------------------------------------------------
   release:
     name: Publish release
-    needs: [macos, linux, windows]
+    needs: [macos, linux, windows, rpm]
     runs-on: ubuntu-latest
     # Manual `workflow_dispatch` runs have no tag to release against; only run
     # this job for actual tag pushes.

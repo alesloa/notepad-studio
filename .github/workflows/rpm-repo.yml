@@ -1,0 +1,99 @@
+# Publish the Fedora dnf repository on GitHub Pages.
+#
+# Runs after every successful Release workflow, or by hand from the Actions
+# tab. It takes the .rpm attached to the two newest GitHub Releases, writes the
+# repository metadata with createrepo_c and deploys it to
+#
+#   https://alesloa.github.io/notepad-studio/rpm/
+#
+# Users add packaging/rpm/notepad-studio.repo once; `dnf upgrade` then installs
+# each new release. The previous release stays in the repository so a client
+# whose cached metadata still names it (up to metadata_expire) does not 404.
+#
+# One-time setup: Settings -> Pages -> Build and deployment -> Source:
+# GitHub Actions.
+#
+# workflow_run jobs run on the default branch, which the github-pages
+# environment allows by default. A deploy from the tag-push Release run would
+# be refused by that environment's branch rule.
+
+name: RPM repository
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build repository
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    # Fedora's own createrepo_c (Ubuntu's build lacks rpm's rpmrc config).
+    # Pinned like the rpm job in release.yml; bump both together.
+    container: fedora:45
+    steps:
+      - name: Install tools
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            git createrepo_c gh tar gzip
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the RPMs of the two newest releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p site/rpm
+          mapfile -t tags < <(gh release list --repo "$GITHUB_REPOSITORY" \
+            --exclude-drafts --exclude-pre-releases --limit 2 \
+            --json tagName --jq '.[].tagName')
+          if [[ ${#tags[@]} -eq 0 ]]; then
+            echo "error: no published releases" >&2
+            exit 1
+          fi
+          # The newest release must carry an RPM; the one before may not.
+          gh release download "${tags[0]}" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'notepad-studio-*.x86_64.rpm' --dir site/rpm
+          if [[ ${#tags[@]} -gt 1 ]]; then
+            gh release download "${tags[1]}" --repo "$GITHUB_REPOSITORY" \
+              --pattern 'notepad-studio-*.x86_64.rpm' --dir site/rpm \
+              || echo "note: ${tags[1]} has no RPM"
+          fi
+          ls -l site/rpm
+
+      - name: Write repository metadata
+        run: |
+          createrepo_c site/rpm
+          cp packaging/rpm/notepad-studio.repo site/rpm/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

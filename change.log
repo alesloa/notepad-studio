@@ -10,6 +10,10 @@ Notepad++, written in Rust on GPUI. Apache-2.0.
 
 v0.0.8 — current
 
+  Fedora users can install Notepad Studio from a dnf repository and get new
+  versions with `sudo dnf upgrade`. The RPM adds the app to the application
+  menu with its icon. See "Installing a release" in README.md.
+
   Choose English, Español or Português (Brasil) in Settings → Preferences →
   General → Interface language. Open menus and dialogs use the new language
   without restarting, and your choice is saved for the next launch.
